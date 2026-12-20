@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0c0c0d">
+<title>360° Rundgang – Neubau Autowelt Prusseit</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d7303a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;font:15px/1.45 Barlow,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fade{position:fixed;inset:0;background:#000;opacity:1;pointer-events:none;transition:opacity .45s}
+.glass{background:rgba(12,12,13,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#top{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:8px;align-items:center;z-index:5}
+#brand{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:7px;border-left:3px solid var(--red);text-decoration:none;color:#fff}
+#brand img{height:24px;background:#fff;border-radius:3px;padding:3px 5px}
+#brand b{font:800 16px/1 "Barlow Condensed"}
+#top .sp{flex:1}
+.tb{padding:9px 12px;border-radius:7px;font-weight:600;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff}
+.tb.on{background:var(--red)}
+#info{position:fixed;left:10px;bottom:calc(132px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 20px));border-radius:8px;padding:13px 15px 14px;border-top:3px solid var(--red);z-index:5;transition:opacity .3s,transform .3s}
+#info.min p{display:none}
+#info .ar{font-size:12px;color:#ff6b73;font-weight:700}
+#info h1{margin:1px 0 4px;font:800 27px/1.05 "Barlow Condensed"}
+#info p{margin:0;color:#d6d6d9;font-size:14.5px}
+#info .hd{display:flex;align-items:flex-start;gap:10px}
+#info .hd div{flex:1}
+#tog{background:transparent;padding:4px 6px;font-size:18px;line-height:1;color:#bbb;min-width:32px;min-height:32px}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;align-items:center}
+#strip{flex:1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
+#strip::-webkit-scrollbar{display:none}
+.st{flex:none;width:124px;scroll-snap-align:start;background:#151517;border-radius:7px;overflow:hidden;text-align:left;padding:0;border:2px solid transparent;transition:border-color .2s}
+.st img{display:block;width:100%;height:62px;object-fit:cover;background:#222}
+.st span{display:block;padding:5px 7px 6px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st small{display:block;padding:0 7px 6px;margin-top:-5px;font-size:11px;color:#9a9aa0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st.cur{border-color:var(--red)}
+.nav{width:44px;height:96px;border-radius:7px;font-size:22px;flex:none}
+.hs{position:fixed;left:0;top:0;z-index:4;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:auto;background:none;padding:0}
+.hs i{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 6px rgba(215,48,58,.35),0 6px 20px rgba(0,0,0,.4);display:grid;place-items:center;color:#d7303a;font-style:normal;font-size:22px;font-weight:800;transition:transform .2s}
+.hs:hover i{transform:scale(1.1)}
+.hs span{background:rgba(12,12,13,.8);padding:4px 9px;border-radius:5px;font-size:13px;font-weight:600;white-space:nowrap}
+#hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;padding:14px 18px;border-radius:9px;text-align:center;font-weight:600;transition:opacity .6s;pointer-events:none}
+#hint small{display:block;color:#bbb;font-weight:500;margin-top:3px}
+#load{position:fixed;right:12px;bottom:calc(122px + env(safe-area-inset-bottom));z-index:6;font-size:12px;padding:5px 9px;border-radius:5px;opacity:0;transition:opacity .3s}
+#load.on{opacity:1}
+@media(max-width:640px){#brand b{display:none}.tb{padding:8px 10px;font-size:13px}.nav{display:none}#info h1{font-size:23px}#info p{font-size:13.5px}#info{bottom:calc(122px + env(safe-area-inset-bottom))}.st{width:112px}.st img{height:56px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="top">
+ <a id="brand" class="glass" href="index.html"><img src="logo.png" alt="Autowelt Prusseit"><b>Neubau Horb</b></a>
+ <span class="sp"></span>
+ <button class="tb glass" id="bGyro" hidden>Bewegung</button>
+ <button class="tb glass" id="bAuto">Drehen</button>
+ <a class="tb glass" href="3d.html">3D begehen</a>
+</div>
+<div id="info" class="glass"><div class="hd"><div><div class="ar" id="iA"></div><h1 id="iT"></h1></div><button id="tog" aria-label="Text ein-/ausklappen">–</button></div><p id="iP"></p></div>
+<div id="bar" class="glass"><button class="nav glass" id="prev" aria-label="Vorherige Station">‹</button><div id="strip"></div><button class="nav glass" id="next" aria-label="Nächste Station">›</button></div>
+<div id="hint" class="glass">Wischen oder ziehen zum Umschauen<small>Unten Station wählen · Punkte im Bild antippen</small></div>
+<div id="load" class="glass">Lade Panorama …</div>
+<div id="fade"></div>
+<script src="stations.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const $ = id => document.getElementById(id);
+const S = window.STATIONS;
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const MAXTEX = renderer.capabilities.maxTextureSize;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, .1, 1100);
+const geo = new THREE.SphereGeometry(500, 96, 48); geo.scale(-1, 1, 1);
+const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const sphere = new THREE.Mesh(geo, mat); scene.add(sphere);
+const loader = new THREE.TextureLoader();
+const cache = {};
+const big = MAXTEX >= 4096;
+function load(st) {
+  if (cache[st.id]) return cache[st.id];
+  const p = new Promise((res, rej) => loader.load(`pano/${st.id}.jpg`, t => { t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.anisotropy = 4; res(t); }, undefined, rej));
+  cache[st.id] = p; return p;
+}
+let lon = 180, lat = 0, fov = 75, cur = -1, auto = true, lastUser = 0;
+let gyro = false, gyroQ = null, gyroOff = 0;
+function bearingTo(a, b) { return (Math.atan2(b.x - a.x, -(b.z - a.z)) * 180 / Math.PI + 360) % 360; }
+/* Stationsleiste */
+$('strip').innerHTML = S.map((s, i) => `<button class="st" data-i="${i}"><img src="pano/thumb_${s.id}.jpg" alt="" loading="lazy"><span>${s.name}</span><small>${s.area}</small></button>`).join('');
+$('strip').addEventListener('click', e => { const b = e.target.closest('.st'); if (b) go(+b.dataset.i); });
+$('prev').onclick = () => go((cur - 1 + S.length) % S.length);
+$('next').onclick = () => go((cur + 1) % S.length);
+$('tog').onclick = () => { const m = $('info').classList.toggle('min'); $('tog').textContent = m ? '+' : '–'; };
+/* Hotspots zu Nachbarstationen */
+const hsEls = [];
+function buildHotspots() {
+  hsEls.forEach(h => h.el.remove()); hsEls.length = 0;
+  const a = S[cur]; const ids = [(cur - 1 + S.length) % S.length, (cur + 1) % S.length];
+  for (const j of ids) {
+    const b = S[j]; const el = document.createElement('button'); el.className = 'hs';
+    const dist = Math.hypot(b.x - a.x, b.z - a.z), dy = b.y - a.y;
+    el.innerHTML = `<i>${j === ids[1] ? '›' : '‹'}</i><span>${b.name}</span>`;
+    el.onclick = () => go(j); document.body.appendChild(el);
+    const br = bearingTo(a, b); let el_ = Math.atan2(dy, dist) * 180 / Math.PI; el_ = Math.max(-35, Math.min(35, el_ - 8));
+    hsEls.push({ el, lon: 180 + br, lat: el_ });
+  }
+}
+const _v = new THREE.Vector3();
+function dirFrom(lonD, latD) { const phi = THREE.MathUtils.degToRad(90 - latD), th = THREE.MathUtils.degToRad(lonD); return new THREE.Vector3(Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th)); }
+function placeHotspots() {
+  for (const h of hsEls) {
+    _v.copy(dirFrom(h.lon, h.lat)).multiplyScalar(100).project(camera);
+    const vis = _v.z < 1 && Math.abs(_v.x) < 1.2 && Math.abs(_v.y) < 1.2;
+    h.el.style.display = vis ? 'flex' : 'none';
+    if (vis) h.el.style.transform = `translate(${(_v.x + 1) / 2 * innerWidth}px,${(1 - _v.y) / 2 * innerHeight}px) translate(-50%,-50%)`;
+  }
+}
+/* Wechseln */
+let busy = false;
+async function go(i, first) {
+  if (busy || i === cur) return; busy = true;
+  const st = S[i]; $('load').classList.add('on');
+  let tex; try { tex = await load(st); } catch (e) { $('load').textContent = 'Panorama konnte nicht geladen werden'; busy = false; return; }
+  $('load').classList.remove('on');
+  if (!first) { $('fade').style.opacity = 1; await new Promise(r => setTimeout(r, 380)); }
+  const old = mat.map; mat.map = tex; mat.needsUpdate = true;
+  cur = i; lon = 180 + st.look; lat = st.lat ?? 0; fov = innerWidth < innerHeight ? 85 : 75; gyroOff = 0;
+  $('iA').textContent = st.area; $('iT').textContent = st.name; $('iP').textContent = st.text;
+  document.querySelectorAll('.st').forEach((b, k) => b.classList.toggle('cur', k === i));
+  const sb = document.querySelector(`.st[data-i="${i}"]`); sb?.scrollIntoView({ behavior: first ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+  buildHotspots();
+  try { history.replaceState(null, '', '#' + st.id); } catch (_) { }
+  $('fade').style.opacity = 0; busy = false;
+  // Nachbarn vorladen
+  [i + 1, i - 1].forEach(k => load(S[(k + S.length) % S.length]).catch(() => { }));
+}
+/* Steuerung */
+let drag = null; const pts = new Map(); let pinch0 = 0, fov0 = 75;
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); drag = { x: e.clientX, y: e.clientY, lon, lat }; lastUser = performance.now(); hideHint(); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); fov0 = fov; } });
+canvas.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); lastUser = performance.now();
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); fov = THREE.MathUtils.clamp(fov0 * pinch0 / d, 30, 100); return; }
+  if (!drag) return; const k = fov / innerHeight * 1.15;
+  if (gyro) { gyroOff -= (e.clientX - drag.x) * k; drag.x = e.clientX; return; }
+  lon = drag.lon - (e.clientX - drag.x) * k; lat = THREE.MathUtils.clamp(drag.lat + (e.clientY - drag.y) * k, -85, 85);
+});
+const up = e => { pts.delete(e.pointerId); if (pts.size === 0) drag = null; else { const p = [...pts.values()][0]; drag = { x: p.x, y: p.y, lon, lat }; } };
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('wheel', e => { e.preventDefault(); fov = THREE.MathUtils.clamp(fov + e.deltaY * .04, 30, 100); lastUser = performance.now(); }, { passive: false });
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') go((cur + 1) % S.length); if (e.key === 'ArrowLeft') go((cur - 1 + S.length) % S.length); });
+$('bAuto').onclick = () => { auto = !auto; $('bAuto').classList.toggle('on', auto); lastUser = 0; };
+$('bAuto').classList.add('on');
+function hideHint() { $('hint').style.opacity = 0; }
+setTimeout(hideHint, 4500);
+/* Gyroskop (Handy) */
+if (window.DeviceOrientationEvent && matchMedia('(pointer:coarse)').matches) $('bGyro').hidden = false;
+const zee = new THREE.Vector3(0, 0, 1), euler = new THREE.Euler(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(-Math.sqrt(.5), 0, 0, Math.sqrt(.5));
+let ori = null;
+function onOri(e) { if (e.alpha == null) return; ori = e; }
+$('bGyro').onclick = async () => {
+  if (gyro) { gyro = false; $('bGyro').classList.remove('on'); return; }
+  try { if (typeof DeviceOrientationEvent.requestPermission === 'function') { const r = await DeviceOrientationEvent.requestPermission(); if (r !== 'granted') return; } } catch (_) { return; }
+  addEventListener('deviceorientation', onOri); gyro = true; auto = false; $('bAuto').classList.remove('on'); $('bGyro').classList.add('on'); gyroOff = 0;
+};
+function gyroQuat() {
+  const a = THREE.MathUtils.degToRad(ori.alpha), b = THREE.MathUtils.degToRad(ori.beta), g = THREE.MathUtils.degToRad(ori.gamma), o = THREE.MathUtils.degToRad(screen.orientation?.angle || window.orientation || 0);
+  euler.set(b, a, -g, 'YXZ'); const q = new THREE.Quaternion().setFromEuler(euler); q.multiply(q1); q.multiply(q0.setFromAxisAngle(zee, -o)); return q;
+}
+/* Loop */
+const look = new THREE.Vector3();
+let prevT = performance.now();
+function loop(t) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(.05, (t - prevT) / 1000); prevT = t;
+  if (auto && !drag && !gyro && t - lastUser > 2500) lon += dt * 3.2;
+  camera.fov += (fov - camera.fov) * .2; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  if (gyro && ori) {
+    const q = gyroQuat();
+    camera.quaternion.copy(q); camera.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), -THREE.MathUtils.degToRad(gyroOff));
+  } else {
+    look.copy(dirFrom(lon, lat)); camera.lookAt(look);
+  }
+  placeHotspots();
+  renderer.render(scene, camera);
+}
+addEventListener('resize', () => renderer.setSize(innerWidth, innerHeight));
+const startId = location.hash.slice(1); const si = Math.max(0, S.findIndex(s => s.id === startId));
+go(si, true).then(() => { $('fade').style.opacity = 0; });
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

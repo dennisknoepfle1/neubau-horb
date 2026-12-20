@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Autowelt Prusseit Sindelfingen – 3D-Rundgang</title>
+<meta name="claude:search" content="Begehbare 3D-Visualisierung eines geplanten Autohaus-Standorts in einem umgebauten Baumarkt mit Aufbereitungshalle, Förderband-Waschstraße, Fotostudio, Reifenhotel, Verkaufsraum, Großraumbüro und Chefetage. Man läuft in der Ich-Perspektive über den Fahrzeugstellplatz und durch alle Etagen oder betrachtet das Gelände aus der Vogelperspektive. Schwarz-weiß-rotes Design mit realistischer Beleuchtung, ähnlich einem virtuellen Architektur-Rundgang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d7303a;--ink:#fff;--bg:#0c0c0d;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0c0d;color:#fff;font:15px/1.45 Barlow,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 90% at 70% 10%,#2a0d10 0%,#0c0c0d 55%) ,#0c0c0d;transition:opacity .5s}
+#intro.hide{opacity:0;pointer-events:none}
+.ibox{width:min(980px,100%);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center}
+.ilogo{background:#fff;border-radius:6px;padding:14px 18px;display:inline-block;margin-bottom:22px}
+.ilogo img{height:46px;display:block}
+#intro h1{font-size:clamp(38px,6vw,64px);line-height:1;margin:0 0 14px;font-weight:800;text-transform:none}
+#intro h1 span{color:var(--red)}
+#intro p{margin:0 0 20px;color:#c9c9cc;max-width:52ch;font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#333;border:1px solid #333;margin:0 0 24px}
+.facts div{background:#141416;padding:12px 14px}
+.facts b{display:block;font:800 28px/1 "Barlow Condensed";color:#fff}
+.facts small{color:#a9a9ad;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.bp{background:var(--red);padding:14px 22px;font-weight:700;border-radius:4px;font-size:16px}
+.bs{background:#232326;padding:14px 22px;font-weight:600;border-radius:4px;font-size:16px}
+.bp:hover{background:#ef3c47}.bs:hover{background:#2e2e32}
+.keys{background:#141416;border:1px solid #2c2c30;border-radius:6px;padding:20px}
+.keys h3{margin:0 0 12px;font-size:22px}
+.keys ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.keys li{display:flex;gap:10px;align-items:baseline;color:#d0d0d3}
+.k{display:inline-block;min-width:30px;text-align:center;background:#2a2a2e;border:1px solid #3a3a3f;border-bottom-width:3px;border-radius:4px;padding:1px 7px;font:600 13px Barlow;color:#fff;white-space:nowrap}
+#load{margin-top:16px;color:#a9a9ad;font-size:13px}
+.note{margin-top:14px;font-size:13px;color:#8d8d92}
+@media(max-width:760px){.ibox{grid-template-columns:minmax(0,1fr);gap:18px}.keys{display:none}.facts b{font-size:22px}#intro{align-items:start;overflow:auto}}
+</style>
+<section id="intro">
+ <div class="ibox">
+  <div>
+   <div class="ilogo"><img id="logoImg" alt="Autowelt Prusseit"></div>
+   <h1>Standort Sindelfingen<br><span>Virtueller Rundgang</span></h1>
+   <p>Aus dem ehemaligen OBI-Markt an der Mahdentalstraße wird die Autowelt Prusseit: Aufbereitung am Förderband in der Nordhalle, Verkauf in der großen Halle, Bürotrakt als Haus-in-Haus und der Bestand auf zwei Parkdeck-Ebenen.</p>
+   <div class="facts">
+    <div><b>≈ 12.000 m²</b><small>Grundstück</small></div>
+    <div><b id="fBays">≈ 700</b><small>Stellplätze, GPS-geführt</small></div>
+    <div><b>2 Ebenen</b><small>Parkdeck mit GPS-Leitsystem</small></div>
+    <div><b>4 Etagen</b><small>Bürotrakt als Haus-in-Haus</small></div>
+    <div><b>15</b><small>Beratungsbüros</small></div>
+    <div><b id="fTires">≈ 2.000</b><small>Radsätze im Reifenhotel</small></div>
+   </div>
+   <div class="btns">
+    <button class="bp" id="bWalk" disabled>Welt wird gebaut …</button>
+    <button class="bs" id="bOrbit" disabled>Vogelperspektive</button>
+    <a class="bs" href="rundgang.html" style="color:#fff;text-decoration:none;display:inline-block">360° Foto-Rundgang</a>
+   </div>
+   <div id="load">Lade 3D-Engine …</div>
+   <div class="note">Konzept-Visualisierung: Maße, Ausstattung und Zahlen auf Bildschirmen sind geschätzt bzw. Beispielwerte.</div>
+  </div>
+  <div class="keys">
+   <h3>So bewegst du dich</h3>
+   <ul>
+    <li><span class="k">W A S D</span> laufen (oder Pfeiltasten)</li>
+    <li><span class="k">Maus</span> umschauen – einmal ins Bild klicken</li>
+    <li><span class="k">Shift</span> schneller gehen</li>
+    <li><span class="k">1 – 4</span> Etage wählen, wenn du im Aufzug stehst</li>
+    <li><span class="k">V</span> Vogelperspektive an/aus</li>
+    <li><span class="k">M</span> Karte an/aus · <span class="k">Esc</span> Maus freigeben</li>
+    <li>Tablet/Handy: links ziehen = laufen, rechts ziehen = schauen</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.hud{position:fixed;z-index:10}
+#brand{top:14px;left:14px;display:flex;align-items:center;gap:10px;background:rgba(12,12,13,.78);backdrop-filter:blur(8px);padding:7px 12px 7px 7px;border-radius:6px;border-left:3px solid var(--red)}
+#brand img{height:26px;background:#fff;border-radius:3px;padding:3px 5px}
+#brand b{font:700 17px/1 "Barlow Condensed"}#brand small{display:block;color:#a9a9ad;font-size:12px}
+#tools{top:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+#tools button{background:rgba(12,12,13,.78);backdrop-filter:blur(8px);padding:9px 13px;border-radius:5px;font-weight:600;font-size:14px;min-height:40px}
+#tools button.on{background:var(--red)}
+#mapw{top:14px;right:14px;background:rgba(12,12,13,.78);backdrop-filter:blur(8px);border-radius:6px;padding:8px}
+#map{display:block;width:220px;height:178px;cursor:crosshair}
+#mapw small{display:block;color:#a9a9ad;font-size:12px;margin-top:4px}
+#zone{left:14px;bottom:14px;width:min(430px,calc(100% - 28px));background:rgba(12,12,13,.84);backdrop-filter:blur(10px);border-radius:6px;padding:14px 16px 15px;border-top:3px solid var(--red);transition:opacity .3s}
+#zone .fl{font-size:12px;color:var(--red);font-weight:700}
+#zone h2{margin:2px 0 6px;font-size:26px;line-height:1.05}
+#zone p{margin:0;color:#d4d4d7;font-size:14.5px}
+#zone .bay{margin-top:8px;font-size:13px;color:#fff;background:#232326;display:inline-block;padding:3px 8px;border-radius:3px}
+#zone .bay:empty{display:none}
+#gps{top:66px;left:50%;transform:translate(-50%,-8px);opacity:0;background:#fff;color:#111;padding:9px 14px;border-radius:5px;font-weight:600;font-size:14px;transition:.35s;display:flex;gap:8px;align-items:center;max-width:calc(100% - 28px)}
+#gps.show{opacity:1;transform:translate(-50%,0)}
+#gps i{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none;box-shadow:0 0 0 4px rgba(215,48,58,.25)}
+#lift{right:14px;top:50%;transform:translateY(-50%);background:rgba(12,12,13,.88);backdrop-filter:blur(10px);border-radius:6px;padding:14px;width:230px;display:none;border-top:3px solid var(--red)}
+#lift.show{display:block}
+#lift h3{margin:0 0 10px;font-size:22px}
+#lift button{display:flex;width:100%;gap:10px;align-items:center;background:#232326;margin-bottom:6px;padding:10px 12px;border-radius:4px;text-align:left;min-height:44px}
+#lift button b{font:800 20px/1 "Barlow Condensed";width:34px}
+#lift button.cur{background:var(--red)}
+#menu{top:62px;left:14px;width:270px;max-height:calc(100% - 200px);overflow:auto;background:rgba(12,12,13,.9);backdrop-filter:blur(10px);border-radius:6px;padding:8px;display:none}
+#menu.show{display:block}
+#menu button{display:block;width:100%;text-align:left;background:transparent;padding:9px 10px;border-radius:4px;min-height:40px}
+#menu button:hover{background:#232326}
+#menu button small{color:#a9a9ad;margin-left:6px}
+#menu h4{margin:8px 10px 4px;font:700 13px Barlow;color:var(--red)}
+#cross{left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none}
+#hint{left:50%;bottom:22px;transform:translateX(-50%);background:rgba(12,12,13,.78);padding:8px 14px;border-radius:5px;font-size:14px;pointer-events:none;transition:opacity .4s}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:40;transition:opacity .25s}
+#joy{position:fixed;width:120px;height:120px;margin:-60px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);display:none;z-index:11;pointer-events:none}
+#joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgba(255,255,255,.55)}
+.hidden{display:none!important}
+@media(max-width:760px){#mapw{display:none}#brand small{display:none}#tools{top:auto;bottom:14px;left:auto;right:14px;transform:none;flex-direction:column}#zone{bottom:14px;width:calc(100% - 110px)}#zone p{font-size:13px}#zone h2{font-size:21px}#menu{top:58px}#hint{display:none}#lift{top:auto;bottom:170px;transform:none;width:200px}}
+</style>
+<div id="hudAll" class="hidden">
+ <div id="brand" class="hud"><img id="logoImg2" alt=""><div><b>Standort Sindelfingen</b><small>Konzept-Rundgang</small></div></div>
+ <div id="tools" class="hud">
+  <button id="tMenu">Stationen</button>
+  <button id="tView">Vogelperspektive</button>
+  <button id="tQ">Qualität</button>
+  <button id="tFull">Vollbild</button>
+  <a href="rundgang.html" style="background:rgba(12,12,13,.78);backdrop-filter:blur(8px);padding:9px 13px;border-radius:5px;font-weight:600;font-size:14px;min-height:40px;color:#fff;text-decoration:none;display:inline-flex;align-items:center">360° Fotos</a>
+ </div>
+ <div id="menu" class="hud"></div>
+ <div id="mapw" class="hud"><canvas id="map" width="440" height="356"></canvas><small id="mapFloor">Erdgeschoss · Klick auf Karte = hinspringen</small></div>
+ <div id="zone" class="hud"><div class="fl" id="zFl"></div><h2 id="zT"></h2><p id="zP"></p><div class="bay" id="zB"></div></div>
+ <div id="gps" class="hud"><i></i><span id="gpsT"></span></div>
+ <div id="lift" class="hud"><h3>Aufzug</h3><div id="liftBtns"></div></div>
+ <div id="cross" class="hud"></div>
+ <div id="hint" class="hud">Ins Bild klicken zum Umschauen · W A S D zum Laufen</div>
+</div>
+<div id="joy"><i></i></div>
+<div id="fade"></div>
+<canvas id="c" tabindex="0"></canvas>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script>window.LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA0gAAAD1CAIAAADlOUK6AAABUWlDQ1BJQ0MgUHJvZmlsZQAAeJx9kL9LAmEcxj+nhWA2RA0NDTdFwxWiQS0NahBFw2EFatN5/gS1l7uLENr6B4T+gwqa25IGGxsagqgpamtqKmgpeePuDI2oZ3k/PO/Dw5cHApOGELUhoN5wrPRKUs1kc2roGQUFT4Zpi4Sur7v8/f7U+72fvZ11u37//6twoWibwCcQNYXlgKIB+p4jXN4HJqxMNgdKy+Wyzycu530+9zKb6RQo14BqVowCKC+Alh/wywNcr+2avRvc6yPFxtaG2wNMsUwVG0ENgyYqOvE/8vNePsUOgiYWVcpUcFBJILyGIiqrNDCZQ0MlRpQYMXfn3n53vf20vnfwBEsdKeVF31vrwNkChNt9b2YRxkbgqi0My/CsIBAoleD1FEazMH4D4W27FI/510eSMPwo5ds0hA6h25Ly40jK7jEEH+Cy8QUDp2ITOrol5gAAqahJREFUeNrsvedzHEeW9pumfHvfjYYnKUo7s7Ozezfu/v8fbsTG7vuOH4kkCNfe2+qymXnuhwRaFA3QIOGZv1BwJA5Ml8t68pjnYABACoVCoVAoFIqnD1GnQKFQKBQKhUIJO4VCoVAoFAqFEnYKhUKhUCgUCiXsFAqFQqFQKBRK2CkUCoVCoVA8ZzR1Cj5kMBisVqvRaDQcDofD4Wg0Go/Hw+Gw3+/3er3BYMAYY4xhjA8u+fHHH1+/fr2/v18qleRPOD8/bzabi8XixYsXh4eH9XpdnViFQqFQKBRK2N03QgjOOWMsjuMoioIg8DzP8zzXdZfL5Xw+Xwu75XK5Wq2CIIiiiDEmhBgOh6VSSQjBGIuiKAxDxphyk1EoFAqFQqGE3Z3T7/eDIPB9PwzDIAjCMJTSbbFYzOfz2Wy2/vfFYrFcLhljjuPk8/lcLlcoFLYuKZVKhJDpdDqbzf7v//2/8/l8tVp5nkcI4Zx/KOxGo1GxWFT3nEKhUCgUCiXsbpNWqzWdTsfj8WQykeptPp9PLwk+IAzDMAzldyUSicPDwx9//PHVq1e5XC6Xy6XTaYwxAIzH4+Pj4+Pj406nk0wm0+l0oVAQQqyF3enpaRzHjLFqtapuO4VCoVAoFErY3Q7NZnM+n/d6vXa73W63B4PBcDgcDAajS4QQCKG1JsMYpy45ODj4r//6r//6r/8yTVOG3xqNhvzed+/e/e///u/JycmLFy9evHiRzWYBQP6QZrMp9SIhqltFoVAoFAqFEnbfzNnZ2Ww2+7ArQkbsZNZVplxd143jGGNMCNE0LXdJPp/P5/OFQuGHH37IZrNhGA6Hw19++WWxWMifMxwOG41GEATJZLJcLu/t7R0eHiaTyTAMG41Gu93udrtS2KVSqUqlou48hUKhUCgUSth9vao7PT2V/aqtVqvdbruu6/u+53nrGjv5JwBQSnVdN02zXq8fHh4eHByUy+VSqVQqlRzHcRxnsVicnJycnJycnZ2tRSHnnHOez+e3trYODw9fvHiBEAqCYDqdNptNKftSqZRKxSoUCoVCoVDC7ptYLBbNZvMf//jH0dHR8fGxrHiDS9BvE6+6rluWlUwmt7e3f/e73/3xj3+sVqvVanV3d7fT6cxms8FgcHx8/L//+79//etfXdeVcb5yuVytVovFohR2v//9709PTweDQafTaTabp6enYRjW6/V1xZ5CoVAoFAqFEnZXMRqNZBAuDMM4jhOJRDabLZfLjuNUKpXDw8MgCJbL5Xg8Xq1W8mvWks6yLNu25VdWKpVqtfrixYuXL19Wq1WM8WAw6PV6/X5farWjo6NGozGfz33flzlWmaj96aef9vb2kskkQqjb7b558+bk5GQ6nc7nc8Mw1jpSoVAoFAqFQgm7a5DlbtKgxPf9crksE6mpVGpra4tSGgTBfD4fDoeyjyGOY3QZqLNtO5fLFYvFHy4pFAqFQiGTyfT7felR3Gw2ZTJXlta5rssY45wbhlGpVH766af//M//lBnbdrvdarX+9re//fLLL5RSTdOU14lCoVAoFAol7Dbl/Py83+83Go3hcDiZTJbL5cHBgeM4pVJJ9iskk0nXdYfDYa/XQwgJIcIw5JwjhAghyWSyVCrt7OxIffZv//ZvlNJisTgajc7Ozs7Pz//xj3+cnp6enJw0m811Gld2WpimWa1WX79+/cc//lH+/WQykcnfv/71r+VyuVwuK2GnUCgUCoVCCTt09RAw13WlF1232202m+12ezabyYjdcrn0PG84HMrAWyKRyGQyr1+/Nk2z0+l0Op1erxfHsdR2u7u7BwcH+/v79XrdNE3pOfx//s//mUwmJycnp6enZ2dnvV5PmhXL304plT2z9Xp9b2+vUCiUSqWff/651+udn5+/e/duNBrJ0RRSAqobTqFQKBQKhRJ2n0dquF6vJxtdO51Ot9vtdrur1UrKqdFoNBgMTk9PDw4OXr16dXh4KIXd7u5us9k8OztrNptBEMRxLIR4+fLl69evX758KT2He73eycmJ7LQYj8ej0WgymaxWq9Vqtf4AlNJSqfTixYtXr17t7+9ns9nRaNTr9f72t7/985//fP/+/WQy+XD+hNJ2CoVCoVAolLBDn50JNplM+v3+6enp27dvj46OpNuwDJLJr+l2u+fn55lMZjKZUErz+XylUimXy9vb2//85z+lNZ0c+co5/+GHH37/+9//8Y9/PDk5kTLxl19++fOf//zXv/41umTd/YAxxhgbhlEul1+9evWHP/xhd3c3mUxGUdTtdv/xj3/8z//8z2w2m06nnHM5gkKpOoVCoVAoFErYfczx8fFkMhkMBt1uVyowyWQykc4jMrWKEIrj2PM8AGg2m7Zt+76/vb1drVa73S5jLJlMvnz5Uio2znm1Wk0kEgih0Wh0cnLyyy+/nJyc9Pt9z/Nkh4ScSCFVXSKRSCQSuVxOJnD39vYMw5hMJkEQNJvNXq83nU5Xq9U6aatQKBQKhUKhhN3HyFq3D92GpZ6TRXVhGK7lF0JI6iohRKvV8jyv1Wrt7u7u7+/v7e2Vy+VCoVCv1wFACCGEME3TNM12u93v94+Ojv7yl7/0+/3xeCwTtR/+WEJIIpEolUpbW1t7e3v7+/vb29ty+Kys8xsOh/P5XA6H1TRN3WcKhUKhUCiUsPuYXq83GAxOTk7+/ve/v3///vz8vNVqyaK3D92G1wghoiiK4zgIgn6/r2lav9+fz+dhGOq6vr29/cMPP6BPWjEmk0m32z07O5Ned5RSQohMp0rWk8GkRtze3n716tX//M//9Pv9d+/eybZc13Xlh1HCTqFQKBQKhRJ2vyKtgKVHXbPZPD4+Pjk5kUMgZHnc1d/+oeATQlBKDcMwDGMtuUajke/7hBBCiGVZOzs7//7v/25Z1nK5lLFAOV5CVuP5vg8A1Wr11atX//Iv/1KtVnVdb7VavV7v+Pj4l19+6XQ6q9XqUyNiZU2sUCgUCoXiexd2x8fHg8Gg1WrJJGyn0xkMBtKF2PO8a1XdR1BKTdO0bds0TUqp/MvJZDKdTpPJZCaT2d7elkNdX758KR1PZD2fnDkh/yaKokqlInsmHMchhEyn01ardXR09PPPP0sh+FllqbSdQqFQKBSK71fYyUZX6Qn3888/v3nzZjAYeJ4nGxo2l0qEEBmocxwnkUik02nTNOX3Hh8fd7vdfr9fKpXkOIrDw8PDw0OEULPZnE6nk8nk/Pz8/Pw8lUr1+33TND3Pk+nX169fyxieHCDbarWkd7EQYh0OpJTKZK5spFX3nEKhUCgUiu9O2LVardls1m63T05OTk5OZKvEesbrh+ZwVyMnQ2SzWeke/Pr16x9//HF/f98wjPXg11ar1e/35VTZn3/+OZvNZjKZTCaDELIsq1KpyLkUlUpFTn0NguAPf/hDrVarVqutVkvqS8dxyuXyzs6OuEQ20uq6nsvl0ul0IpEwDGMdJlQoFAqFQqH4LoRdv9+XFnQnJyfv3r17//59v9+XE2DXgxw2VHUYY+lg9/Lly1evXr169erFixd7e3vD4bDVaskYW6vV6na7qVQqm83mcrnt7e2dnZ3t7W05VSKfzycSiUqlIiOF0tC4UqnIMWUyyAcAyWSyVqvJUKIkjuM4jgkh+Xw+m80mk0nLslQvhUKhUCgUiu9L2E2n02az+ebNm7dv37579+74+Hg2m3227xVdV1Gn67pt2+Vy+eXLl3/84x93d3drtVqhUJDzKv70pz81Gg1pcWJZVjKZlNV1s9ksDMPd3V3LsmRaFn05ySv/zGQy9XqdUir1XBRFYRhKT+PcJYlEQkXsFAqFQqFQfC/C7v37971er9FovHv37ujo6Pz8XLas3rRJAiGEMU6n0+VyuVqt/vjjj69fv97b29N1fTgcyqkS79+/X1uTxHEsv4tz3mq1hBCLxaLRaBSLxT//+c+yMi+RSBSLRTm+An3gqGIYhlR1juPUajXO+YdBO4TQ2s24Wq06jqNuO4VCoVAoFM9f2LVarfPz87dv375//172wI5GI9d11yPCboSMoh0cHPz444+vXr364Ycfdnd3h8Ph+fn52dnZ0dHR+/fvm82m67pBEAAAYywIAsaYEGK5XLZaLcdxpKQrFoulUqlcLv/444+6rkthNxwOwzAEAMMwdF1PJBLVanXtZgwA62EVuq4bhmFZViqVKhaL6rZTKBQKhULxzIXdcDjs9/vSfPjdu3ftdrvb7Uqb35u6hBBCNE0zTbNcLh8eHv7hD3/Y29vb2trKZDKdTqfdbv/1r389OzuTGdh1xR7nnHMeRZHv++PxWHawyhK93d3dnZ2d/f39VCpVr9flp53NZovFQs6r0HVd6rZyuazuKoVCoVAoFN+vsJNGIdKpTlbU9Xo9OR/iw0Fe6CYZ2GKxWKlU1hlY27bn8/l0Oj06OpI9tjID+2l37WfHVyCEDMOQba1S8HU6HZkp1jSNUqppmmVZUuTRS6TjMaXUtm3bth3HSafT1WpV3XYKhUKhUCierbCbTCa//PLLn//8Z9n9OhgMpKWIdKr7CmEnM7A//PDD69evX79+vbu767puv9/vdDpv3rw5OTlptVqLxUJmYDf5mYZhJJPJbDYr7YgRQrLx4s9//rP8CYQQ+xKZeJXOJjJwKDsn5GhaJewUCoVCoVA8Z2Hnum673ZY9sMvlUnqayEo1dMMMLCHEMIx8Pn9wcPCv//qvh4eH9Xo9k8nM5/N+v//mzRsZZuv3+7JfdUMbPNu2s9lssVi0bVsIIWfU/vOf//zv//5vWUgnfewcx7Ftex260zRN13XHcaQ3Sr1etyyr0+lsbW2pO0+hUCgUCsXzFHbSJe7g4IAx1uv1CCHL5VKahmyu7TDGssotk8ns7+8fHBzs7++n0+kgCOR42Xfv3r19+7bZbM5msw2d8NY51mKxuLOz8/LlS13Xp9PpYDCQQynkpNr1h2SMhWGoaZocRCsTso7jyISvaZpbW1vr9luFQqFQKBSKZyjsUqnUzs6O53kyickY45zLObA3CtrZtl0sFuv1+uHh4cHBwd7eHud8PB4Ph8O3b9++efPmzZs30+l0tVpt+GPXU8iKxeLe3t6rV696vV6v12u321IgxnG8rsmLokj2Xsi6OhnqI4RYloUQIoQ4jvOhr4pCoVAoFArFMxF2jUaDc26apmxHyOfzL168oJQCgJzWMJ/PZaWdbFa9OsCGMdY0Tc5+ODw83N/fr1ar2Wx2PB6Px+Ojo6N3796dnJw0Gg1ZV7dhElaGAKVxXb1ef/ny5XA4HA6Hv/zyS7vdXiwWH7rrSeO6j6bBYoxlWta27UKhsB5xq1AoFAqFQvEchN1wODw7O2s0GqvVKpVKJZNJ27YppZlM5vDw0DCMQqEgvU663e5oNFosFvP5/IpAlxwvYVnW2tykVqthjKXR8Zs3b/75z3+en5+Px+Ob5nbz+bx0Odnf35ejYxeLRbvdPjo66vf7q9Xq0+/6bI/thzMzPlJ+CoVCoVAoFE9Y2M3n86Ojoz/96U+j0ahQKBQKhWq1uru7W6/XS6VSqVR68eKFNBN5//69bFPwPO9qYWeapizUe/Xq1R/+8AfLslzXbbVa7969++c///n3v/99PB4vl8sbja/AGBcKhVevXv3bv/3bwcFBOp1GCM1ms1ardXR05HneZ4Xd1VNrlapTKBQKhULxfIRdu92Wou0vf/lLr9eT4xykzW+xWMxkMnJ+Qz6fl+McNE3DGDPGptOpzHWuu1ABQNaxWZaVyWRkdd3u7u7+/r7neTIu+P79++Pj45OTE8/zNjc6JoTIFGqhUDg4OPjd736Xy+V0XW+32+PxWNbY3cg2ee11rG44hUKhUCgUz0HYDQaDTqcjo2jv378fDAaTyYQx5nleEARBEIxGIxm0KxQKAFAoFF6/fp3JZCqVys7OTr/fH4/Hk8lkuVz6vu/7PgDIJGyxWDw8PDw8PPzxxx9zuVwcx6PR6Ozs7Oeffz49PR2Px9I8ZfOPuh7/VSqVKpVKrVaLokgON+t2u4vF4itskxUKhUKhUCiej7CbzWbv37//+9///vbtWzkEVloEy4EQg8Hg5ORkZ2fn9evXr169KpVK2Wy2VCrJErfBYNBoNE5OTk5OTnq93nQ6lVpNepHIEa7//u//vr29nc1mPc+To8l+/vnnTqczmUxumoE1TTOdThcKhXK5XKlUSqWSHD7WaDTa7bbruuq+USgUCoVC8f0Ku5OTk3a7LYXdu3fvptPpbDYLgsDzPIyxFHbSN1i2xAJApVLJZrOZTCaXy9XrdWkOLMvpLMvSNI0xZpqm4zjb29uvXr36/e9/n0gkfN+XKvDs7Oz09HQymdyoYUIKO8dx8vn81tZWuVwuFAqlUuns7GwwGBwdHfV6vRuV1ikUCoVCoVA8K2H3l7/85fT09Ojo6M2bN+12WzrJrS2Cpb+J/JfhcHh0dBTHcb/fr9frtVqtUCik02nHcer1OkIonU7v7Oz0er3hcBjHsWyGffHixd7eXi6Xc1230WgcHx+/efOm1Wq5riu95TYvhpPCLpVKbW9v//DDD7VazXEchJDrunKg7WQy8X3/eVz7qDcUUQhRBIyDEMC5nLOBMMGGTnQN67pZqzzGTz6aiCAUYQiMI/SFiwsIgUAAxDRpKmmUiw/5gYdjEQTcDyAIEQKEMUKfFFxihAlBhGBNownns2c+bPdEFIkwAhYjeKo3HiYYYYIpIY5t7dRv8yRHEUSRiBjiHEAgcb/nCMujI5hSRCkxDGIZRrl094/DWPiBCAIRRkgAwujzdxfG0heKOLa1fYPhN2G3L4JARDEwhi42yfizh48xQRgT07jpExc02yKMgDHEOXz+qgEChDWKdQ3rBrVNo1L+inMVdvt85UEcIwAQ4uk8RIAAECBimjSbMas3u6nCTo8HgQhCxL8c4wAAITAhNGHbLw4e8FCDdlcEAcQMcQ5cfP5+fkJXjRCaSNgHu89K2EnPkT/96U8///xzq9XqdDrz+Vz2QHx4R0mdJx1JZN/D9vb29vb2wcHBq1evMplMtVqVPsayfWE4HEZRJGvsqtXqzs5OOp0ejUbHx8f//d//fXZ2NhwOfd+/qcXxetTszs7OTz/9tLW1Zds2QmixWAyHw3a7PZlMgiB48pJuNOErT7grvlpxdyWiGOIYYoYJwRpFlBLborZNErYIQ3t/91F9+LA74O6KL5d86Yow/OLXCQAhkOA0mTJqpQcUdmGnz1yXzxZsPueLpbzJ0CedNBhjRCnWNGKZejGPCTEqv1m+/dNzNl9ydyXcldh4zPGjU3UIIUoxpVjTtFwWuLD3d27jruhzdyX/EX4gWIxiDoIjuKeXAr6QNlJ8GNg0qGPTVFJEzNqu3eHd1RvwpcvmCzZfiKV78SL89O5CGBGCKcaWpedzGCFzM20XdvvxaMxmC+H7IlhvpfBnpCOWv4LSZFKvFDd/4vyzRjwc8+VK6nL4tHIGEJJeUYZOHZs4tpZJI0BG9WbaLhqM4uE4Hk+E7wMX6IZ7/gdVCIAEIACaSpq79c2FXTQcc9flC5fNFtxdijD+vCwHhACAc0yJVsgjjO3D/YdSdfFwxGYLEYQQhRDzC2GHn56oQwAIAGuaXipgSq3dOno2wk72Mfzyyy///Oc/157Dn5q9SRfiOI5Xq9VgMJCtFePxOAgC0zRlvZ1t24lEIpVKZbPZra0txpgc7ZDJZGSXw9u3b6W263a70iFF9s9uLukIIZqmpdPpWq12cHCQzWYppc1mcz6fj0ajfr/vum54hZh4ApJuzN0Vny/ZYsmXSz53+XIhwgjiGKJYhouwRonj0ESCJB0tk+ZLV8tmiGF8pDMe5vP3R3yxjKfTeDRhowlfrb685wbEOXCuFfJYp1Fu9FDajrkuG0/jwTDuD9l4ggQggj/VdhhjpGnE0HEygYSgCQeh0ofrHZvO4+GYTWdsMuXuCsFTDdlhSrGuYcMwtqrENG5B2SyWbLZgiwVfLPnCFStPxBGKGXDxJRVyh0en68Q0sGnQZFLLpmk2w+dzmkhYt6FfP4W7q3gyjQejuD/k0xmwGGFysXn4KJpGCaKUJB2IImJZ5oY/f+lG/WHcH/HlUng+RNHFKf3krGKMMaVI07R8Dms06g83XDHYbB51emwyFV4gAh8Y/4ysAUAIsGVpqSRJpyGKiXHjO4d7Xjwchc02X7oQM2AMPSFhxwUA6MU8cexoODZKhU2+T/g+my3i4TgeDNloIi6iEp88EQBICOAca7qx7Wvp1EMd6MX91huIlSd8H6L4SzvhJ3DJAJAQ2DRFFNFM+plE7JrNpmxiOD097fV6s9lMzl24QmlJhSeE8DxvPB5LS5EoiobDYbFYTCaT0s1Y+ptomiaHd9m2vbW1hRDSdd227XQ6LRtXZVBQCLFh0E7OeHUcJ5vN5vP5YrGIMfZ9f7FYjEaj2Wy2XC7DMHyKoyOCZpvNF2w6Z5Mpl5v7xVJ4vvADEXgo5sAZMI4IxoRiSpBhYNMkpknTSZpK03SK5jJaNqPlMlo6Ze1uP9hj763iyTTqdKNWN253+Hz+RWEHIJNxer1Gk0mjvoUeKFzHF8t4MAqbnbjVZt0eCIE+a2iIMTZMbBokkyZU0wr53yzQnh9PplGnF/f6rD/g8wUSHKGnGbPTKNZ1YlnAGE2nwu7ArN049MJdN54t2HTGZ3M2nfP5QiyXwvNFEEAYAuPAOQKBvpg4vP39OUYYEMKUYE3HuoYtiyQc4jg0k9YKOe/9iZ7PaYW8vbd9e9HrPpsv4v4wbLbjVpsNRhBFX7q7ENWwptFMGgHS8rkNhRebL6J2N2q0+HQmXFeE4RelMiFY05Gm6bUKSThGvbbpIYxnYbMdd/vgutxdIRZ/+oqUJ5jYFstmtXwOcU5Tya8QwVGnHx6f8ekUwgjieH2HPIWcHiCExKKqlYriINz4kD02mcXdfnjejLs9sVp9aZsDApAQ2DIRCGN766EOlMv77awhFkuxWokwWt+/Tw4AhEAQ20EYm/Uaeh7CrtfrvXv37s2bN6enp4PBYLlcfpSBvULehWEoY3vL5XIwGLx9+1ZaGZdKpe3t7RcvXpRKpWQyWS6XP1JmyWRSFtsJIeQgVyklN4nbSV2YSqVkx0Y+n18ul/P5fDKZSGHnuq6MLD6t28s/bcTjSdTuho1W3GixyVQsl2K5gDgCzpHgIARCAALwRRIHY0IRIYhSYjvEcYiT0GpVo14ztreMagVhfIulUTdcmr14NIla3fD4NDo7FfPpl68sIEAIgfB9rVoRD1QZKcKQz5fxcBi32tHpadxtA2f4s4srJkQ3sGmRXI6m0+ZvX/985bHxNOp040Yz7nT4fPpkhR3CmoY1A1s20nVjqypuGAKPRmMZowpbnajRirs9PpuJxUJ4HrAYcZmBvQjVP8DrAGOECb4UUljXaSarVSpatWLsbluHe9S2bit4LMKQzxfxQN5dZ6zfhSj6/DFjjImGNZ3kcti2jd1tEUUbJPJGbL6I293o5JSNJ2K1gDD8YlUrpljTsKaLINDKJeEHmx1CxCbTuNGKmi2xXAh3CSz67DsSY0Qsh2bzfF5Euq7fvPyXu17c60enZ2w0hCiEOHoywu7yFEAYmi8ONrl2F/uf1YpNp1G3F52fx82m8JZXvXcRENPBpslnrzcPuN4uF/fb6Rmfz4TrQhTIS4+eaIkdAmonSMJhix+eg7BrNpvdbvf9+/dv375ttVrT6VQ6z216dRlbrVae5y0Wi8FgYBhGNpstl8u1Wi2O43K5rOv6R6pOCrtcLre7u0spTaVSqVTK87woisIw5JxLWblm3bqxXvd0XU8kErlcTnbj7uzsyJEVp6en3W53Op0GT7CwyT9vRt1+2OmGp43o5CxqnPPFDIIVxB4Av6Z2GCNMDKyZxLD4dCoWC77yRBghgoltGcUCegidJFyXTadsMGCDLven1yZTiGmL2XzDpfD2H23GuO/z+ZJPpmw05IsBfEmQYYypSXSTMsanMxEE0Wi8PskQRnwpf8iIjfrcmz6ld9LHClbDVMeGrY3LfLmCG4bA4+EkbHeiVic8PY9Oz1mvw90FhCvBQoQeUzk8xlg2FIxSbDrVplMRBBhjYhoiDG9lawQx457P50s+nrLhkM0GwKMvj76hiOoaj/mkxlfeJqcduBCezyYzNhqxyUj4C+DhF584TC6urGXx+XLDJw7imLsum0zYcCDcuQiXwOMvHQLxHeAMIcRLReH50eBm9RUiCPh0xocDPh0KFgCPnlg9A8Zk7PDFEr48h+m3l4+LIOLLFZ/O+GjEpn0RXuPVBYHNJxW+8uAh4hfRYChWPp/O2HDIl1Phu8CefEU7hB6bTITnP3lh1+12+/1+q9WSM2Flw8FNJdGHI1Y55zK7wBjL5/OLxUKGzUaj0drNBAAIIfV6nRByeHjouu5yuVytVq7ryn9fLpfy31erlWzL/TD8hjG2LEvKx1wul0gk0KX33p///OfT09PZbPaNqu6eRaFM04StTnByFp2cx70eH434bAyhDzwEsUF9CSBAMWIgBGeTIQjOXVe4rli6fOlGpaJeKpjV8gMVpYrLf645CrhJneVd7rcBCQHyM39JRwMHcXlQgD6WzrCuob489ie60oFAAPiicOomu5SzRjyahI1WeHoeNVqsP+CTEV/MIPaBRwj443pPAwKMESAR+2g+QYIjxsEP4vHErNeiTt/YqnyrvJNTCvFFbPriufjiLg0jEBePA9zkmcC/3n/XPHEgAITMANwgWAqABOBfn+gvHwK6/O2y6Ap/xVMIAAKAb7h6PDZlBxdLxA0bMy86ya5fNC56yQEeaoMEF/2/lwsdEk+3/X/9UMhTGo0mRjH/VIVdr9ebTCa9Xq/VajUajVartVqtoq+NlwCAbIDwPI9zHgRBtVpdLpey8E6qNCn7ZOuD7KVljMVxHEWRdD+eTCayIaPf7w+Hw9FoJISQWvPDvKoUdpVKJZfLSZeTyWRydHT0P//zP4vFYrFYPK3bKR5Pok7PPzoJ37wL37/nyxlEATAp6TZe0UDIr+fuFEKPTYZiuRTzJZsvrJcHWKP3LuwwIli6KtwgNYYeckov/mCo3Iav0M8XCz/FCuIvn5HLlOWmxxQ021GnHzZawdFxePQ+breE50IcAI9vdkvfd/oMAY+Ev4A4EN6KTydxs8n29/lPP2BdQwhbO1vfmvYlFJM7uzcwwZRgQjZ8gvBNJyj+av2z4dcT9OvnUUManxkXQe6vUu2KuxR2s9ms0+mcnZ21Wq1utzsajb6xLk0G5Aghsq9iPSjW9/3RaDQcDmWbKiEklUrl8/lcLmeapqZpxWKx1WrNZrPZbNbv99vtdi6Xy+VymUwmmUz6vh+GoczSyo8nU73b29tyMixCaDqdtlqt9+/fS3357bG6ewsdecdnUacXvD8Lj06i01PWbwgWXOy5EbrBHggAAQfEkWCc+SjAiHOIIuF5RNO0bAb9dN/P/Vc88/hhnZDkG+gG7zl0VbXwc1jv8AfabtPXczyahM12cHQcvj+JG2dsNgARfVBM+ZhdDzgABx5CHAh/ySZDCENMKbEt2eHxTd1IBP/aZI3vIvmHECaIEITJZlfqUtXdSGhivKldGUaIEESeyyZH8bmdwVP2rnumwq7X67158+Yf//hHs9lcLBZXt8FuunYRkkgkyuVytVp9+fJlqVQyTdPzvGaz+ebNm/l8Lmvm5BywYrEo6+RGo5GcVFEuly3LSqfT1Wp1NptJ15W1sJOZ2SAItre39/b2dnd3s9ks5/zdu3fyy9aqVI7EeORldtFwxJdueNbw3x0Hb96xVovNxiC+uf9LHjUARB6fjhFjNJvRigXvzRFNp8yt6r1Lpa/xGXsgVfcVtVlqWUMfGpqwyTQ8bwZHx+H7Y9brCm8JwJ5SHu2ioJchhhEINh6G79+LKOKzBfz0wwO2mT/ReK9Cobg/Ydftdrvd7s8///y3v/1NdsKKb65wkjnWZDK5s7Pz448//vTTT7VazTTN8Xh8fn7+pz/9qd/vR1EUx3EqlZKds1tbWzs7O3IQWS6XOzw8HAwGlUolDEPZSyH/DMMwCIJ102u5XN7a2qpWqxhjOf1iNpvJcOBHyYXHrO3YdB71h8HpefjuffTuDZ9PRBzA7XVQChaCNxehR9p5rVwKqyWdc6xp9+USd8PEjXofPHGi4ZhNpmGnF541wuOT6OxUeAuIgydZYggAKAbG0WICUcTGI+H7JJUM2917dkNQKBRK2G3EcDjsdruNRkN61/m+f6NOWPSFWJ2Musl219evX+/v7ycSiTAMR6ORzJN2Op0gCOI4dhxH2pQMh8PFYiF7JnzfF0Louk4IsSwrkUhQSsvl8nA4lK2y4/FY+iHncrlisZjP5z3Pkz25pmkWCoW9vb21sFvX/H0UuvvsYcrKP9M0q9VqpVIpFArJZFLTtLt0TevFw3F41oxOG3GzxcY9EXu/xttuSdkBcGA+Hw2iZovmMggBdWyEikjt8hW3vlFZLKPeIDxtRGdN1unw5QhYeFES/hSNrQAQEiL2BA+wNyOWHe3tRoMRNowNLWfVs6N45lxWDCkeXti9e/eu2WweHR29e/duMBisBz9844/Vdd1xHJlF3dnZ2d/fz+VyQRCcn59L3+P5fC5/l/QNJoTIdlfP8/r9viy5y2az0tbYsixpg9Jut+XfmKaZTCblfNhkMplKpfb29jqdjmVZtm3/y7/8i2VZa2H3YTPHuuBv3ZP70c4cY0wppZQahiFr+0ql0t7eXip1h6be8WQWNtvBu6Po9IzPJsDjO3n/ASCEuDuPGw05O1LLZtGBepoUN0hMfuC7Cleam4yD47Pg57dRo8HdOfD4OTTKIYEEAAa+XMSttvfzOxGGfOXZdzOdQqF4WkULStw9FmHXaDT+8pe//OMf/zg+Ph4Oh0EQbD7y4YokrKZpMsG6tbW1vb29u7ur63qn02k2m8fHx+sZX1JsxXHsum4QBHIumW3bpmlKPZdMJtPpdDqdLpfLlUqlUqmUSiUZn5MKr1AoGIZRKpUQQnKOBUIomUweHBwsl8t1HnYt5tglUup9dKRS2Om6bhiGYRhSJjqOk0qlPrXfQ7dbitRoh+/es16be0uAO/QiEsEy7jX5YkYyaeuBBgt+d2ves1nu4MLUAK5s5ZGDI8Pj0/DdWz4dicBFIJ7DGQCEMCAQwl/F7bZv20hwrGlK2Cm+8yUO1r1QStc9uLA7OTlpt9tv3779+eefR6PRYrGIN3NQvFbYScm1u7u7t7e3tbVVKBQ8z5tMJsfHx6enp8Ph0Pf99Ywv2d+KMfY8T+owQoiMnCWTyUwmk81mq9VqrVYbj8fVanU+ny+Xy3Q6nUwmE4mEVHVrBoOB4ziO41QqFUJIsVj86P+VocF1DO+jtKxUpbquy/5cdPejq+LZPB6MWK/P+l22nN5Cw8Q11rsh57EIV6zbiwej+zTpQd9t2Th+NrXv1ze+hb1BPJnG/WHc7bJRT4QuAEdIoGcTmcAAccAn47hh0ISjV8rqIVIoFI9C2J2enrZarU6nI81Nlsvlrag6qY1kz8Tvf//7169fF4tFSulyuZQzLc7Pz6fT6aeTWz+sfpM6jzEmy+OiKIqiSI4pOz8/z2az2Wy2VqvV6/VarTafz1OpVLVaPT8/H41G0+lUKjNJr9eTKk0mWH8zL4DST02b5GeQOeJutysL+9Ad9kzMonY3anXYZCJCH4kYAb/ZrgffdJMECAQSjM/mYaPlvTlipYLz+qV6qO5S1K2NLb6ug+STfCh8lQXdLTzZFxYw0l/3U6L+MBoMo2Yn7vXFYgksvDSV/VodeT/x1Bs/QEz4Kz6dssmUL5YPNfhus7y5asbFDxyt/7587PBtnPxvOG/4IRbYRyLszs7O+v1+s9nsdDqyBUE2qN6WsEskEru7u3/4wx9evHiRyWQAYLFYtNvto6OjRqPh+/61v0sKrCiKpCmx67rD4dAwDNM0ZZL0hx9++Omnn4IgqFQqUgj2+/2Tk5OzszPrEvsS+Z/SJ09CCCGfuHdKHRnHcRzHnHNKKSHE9/29vT10J0nYYTyZRM1W3O6I2RTiAAS72T194St2k2+Bi8i5cBdxq+3//BZe7GPDsA921VvgbpQdRvjmhq5XSx5808YafDsaFWOMCSZftCVkq1XcH4bnzbjXF+7iwoL4psvkvb6Mb/j4SAQXoY8WMz6b88WSrzx1oz9SvfHwjz98TxbF+LcHjr9tQ3zzB/MWrrhcYOFJCrv5fN5ut8/OzuQ01dVqJW5jghMhRNM0y7JyuVy1Wt3b2yuXy4yxxWLR7/f7/b6cb7GhqxwAyHo4maVd96uus6WlUikIAtkMSyntdrvHx8e//PLLWtI5jiP/XP+NrJ/TdV2Ktg9jeOtfujZA1nXdNE3HcTjnh4eHt34Vhe/Hw0l03oq7Xb6YA99suDWhmOiY6ohomBBE6HpUF7AYeAQi2uB5AOG5rNsNDAPrupbNICXs7gBiGiSZ1HJZsSyIIMCUwkVZ51dZ+gkBgiPBEGcg2KVsuvZDaFgziW4hQr9e5GFENB3rJrYdms/TZALrn1mFhOfHw3HU7vLRSATeRuPCLkZZUEQ0TCimGiLaxQIt/4S7DOdcPDsAnAGPZfP4tfMwADjiEYSecF3uecIPHmr4uuILe12CqYF1C2vG5Q3/IMEzQAAIY61Qopn0Zx+ZZ4BRLhLHprkcLZQQ1YRriTD4mi3lOk4vOPAYeIy4fB6vXEYuXdMx0bFmYs1ElF40c8DXXzViJ7RCnjjOfVZZfOv9Ic3kjo+PB4PBWtV9u7DTdT2VSsnJrfl8PplMAoCcVHZ2djYej2UE7usmBX5kR6LreiaTkSbGURSNRqNutysPat39IDFNc/03lFKZliWXfPrrZMQOIZROp1OpVLFY5JwnEolKpXK7V5G7LhsMo2ZTereizXomiGbTVJ7mCySZJI5DHAcYhyiCOGaDPhsPuDvaoKQJROiz0RAB0HRarxSDdtdSply3Dc2kze0apphms9pWTSyWSIiv3siKKBIrVyyXYrngy7nw55uIeKI7WrGq17eJk0D062c6YY0iwyCmae7v6FsVYtuf26sEbDJjgyFfzCEON1pSMCGaja0ETaRIKk0zGZJIYKrdT7gFhADGEIv5csknYz6fiMhHPAZxZWc6ABIcWARRCH4ggkB87fRFZXdyB0EygjVLy5T17R1aKhJNA8YfqH3nQlto1bK5v0sTied60vVy0X79kji2cF2x8iAMf81X3MztlCCMRBDw8ZhPJ3y5gHAFLAAeX3nFKSYaTWS1al2v1kgyAZwjIZCAr7WPAGxZ5suDe96tfZOwk7nX8/Pz9+/f9/t96Rh3KxlYwzAymUylUqlWq3JyK+d8OBweHR2dnp6Ox+Nvz/aux8smEgnZdSvL7+RItGazeXp6Kr9Aso7MrXOv8k/Jl4ahAYCmaeVyuVQq7e7uOo5Tq92+6OFLNx4M43aLTQfA4w3tiLHpaNUt84dXermo5fNaIQdxzFceX3nBz2/Qz4yvxtcvYYAg9vmSQ+jTfCGu19j2NBDiW6ebK36Lvb+DCaHZjLm7wz0PgvArt0+yudtdxYMh6w2idhu1WhB5IOJrI1rEThj7B85//odezGNNQ4R8nWbClCJCsKZp2bReyH/Wv034IZ/N+GgklguIo03Ddaaj5YpapWps142dulYqYF3/tV7njqzvMEYIAWMQRiKM4m4vfH8cnSI0n0CELuIEV9bZgWAQhiIIhR+KMFItFI9jsBXBmBLD0et15//9f+wfXmLLhCgG9kAjTwAQQjSZMGoVs1Z+rifeqJaJrhnbNRFGEEXAOYKbJkYxJhhRijFi80Xw/jQ6OY3bbTZFsIoRiq+chUCxbtFc0fr975x/+1e9WIA4hjiGrxY2AFjT9ELOqFXQE0rFru0/CCEy4ShbU78laCdNffP5/Pb2dq1WS6fTGGPXdXu93snJyfn5+Ww2+3Zhp2maYRjSJE/6zI3H49Vq1ev1+v3+YDAYjUbr/taPpj19Ov/pSwFCeSzSk8U0zcViEd3qjjzqD9h8GXX6bDDki4mIV9fHjS8zVjSV0etb1g8vja2qXsrrxYIII77yhOtBELLRiAy7wAIQDF2pFEHEEDNgERsMonYnLBeBMazrZvXZrj4PgrVbRwhFownEDAT/yrABRgghPl+G6WRo6CKK+HSGJhutA9iwtFLJ/uGFUatgXceUfqWwk0qL4CvuEBFFwl3xxVwEq+tFJ8YIE0JNmszoW1vG4YG5t2se7BjlItaNX6v44A5DWsC4CEMIozCbQRgjLuKOzqYjvIoBX3WxAAQGBIxBHIkwhDhGnKu7/TEoO4QJ1g2ay5n7u4nf/WjWq9FgBDF7oMlDgABhXXve66pZLZvVcjQYyVAZCLhxpSxGGBOsUYRQPJ5AzMTS5YsFWS2FRzbIvGskmTK2t5wfXyV+ehWNJhDHwMXXx1kJJqZ5z1u1bxJ25XK5UCgcHBz4vt9qtWRzaBAEm/Q0XF1gZ9t2uVw+ODjY3t52HCcMw/F43Ol0Tk9P2+32bDb7tBn2K4xUMplMPp8vlUrpdLper/d6vel02mq1RqOR53m3UiyIEKKUSrF7W3nqDwlbveC86b89YoPhRoENhDDRMDWxYWmFkl6rmrt1vVTU0kmzVkEIhd2BSDjGVjXa3uajEZ9PhbcQsXvlS1F6D3G+mEVnDazrwDlNJJASdnexo72NBSLggjgOsW1imljbNFmJCcGmQRMOTSXv+u0CjAk/gNADHoG4sr8bY0woIjq2ElqxZBwe2K9fGVsVvVS0D/fu89JEgzGwWBbbEdsmqSQ6onHgXiVMAS7q8wRHjANjwDkIoe7zx5GBxhgTTCnRdWwasghMnZn7Kba7lZ/DPY+YBjZ0TDWEKcZX9TJctKdhginF2uUVf5qx82+N2JXL5ZcvXxJCDMPgnMdxLE3svlrYycymdI87PDzc3t62bdv3/dFoJLs02u12EATfLuwcxykUCvV6vVwuZzIZWRInhd14PP72YWhfnO1+exU/QbMTtjve33+O3h+z8RDEZuecaMRySDJLK2V9q2ZsbzkfvP9kkD/qD83dbTGbxy2dCX4RCLzGK1yI1TxuNSAKiWMbW6rM7vFCLJNYJjFNpOuIUrzhhhgTrGnYMu8jZsAYBIEI/YtOILh6h06JZlAnqVUr1stD56dXWi57/y0IRrmAEMKGThO2US0TxxKuG/dbKPavapiVszeEAM6BMWD8Kwt6lN3Jra/XF74bBBGskuNP8hpSDWsaphRTssmbFy7yCQQTgglB36ePXbvd1jRN+vcCgIy0TSaTyWSyWCyCIAjDMIqidbBq88mwyWSyWCxubW3l8/kwDIfDYbvd7vV6o9FoNpt9aTbrjZ5Z27ZzuVytVisUColEAiEUhuFkMmm32+PxWDbPPmZVhxBi83nU7cfn56zbEavF9aV1chOqGSSd02tbRn1Lr5acz0U1jEKObW/xlQecC2+FV9NL/xS4KiUb+Wg+RozF3e14MlXLymPeEIedHqIUU3KZqdzAxhBjTCnWtPvrRRAMAd/gc1FEdWzZNJPWSwXnx1cPGlItoGIhGk3i6SzIZrGmI4wRXH16AQBACCQAbilRoLjFlOwjsDtRfJ2wI4gSROQ/eOMU/M3bNZ6HsDs/Px8MBsvlUlq7bW1taZpWKBQODw/H4/F4PB4Oh9KXZDqdSoW3SYyNUmrbdjKZzF2i67r0yTs+Ph6NRkEQ3MqqJ1OxuVyuUqnkcjnbthFCvu9Pp9NOpzObzYIgeORXLmx349GYjcZ8POGrBcTBdXVIlyXBZkKrVM3XP5iHe3rx83PHSTJhVMtICOH5fDph0wFiIQiGgF05uZmLOETeko8ncX+wenOkpdPmVkWtL+hRz6SHxz2jYpOlGGNCsaZhTXskThBGMU80HWkaphrC5GL2JVx/uEpBPEb/SMUTF+abzoJZD23E8KQvu/bV/bDv3r2bTCYHBwd7e3vFYrFQKLx48cLzvPF4LNOmb9680TRtPfvhWmEnRzjYti27GfL5fC6Xky4n79+/l8LutiaVSWGXzWYrlUo2m7UsSwq7yWTS7XaDILgtj+W7SsK2umw6ZcMxH435fCpCF11vRXbh9U+chL615fzuR3OnrhfyX6pgRQJIwomn87jTJS1HXEz2ZFdGWRgCIULgs1ncH4btLnCOde2zbY+Kx6DqZBrwZtIO7i8VdnnTwjWpWIQRIYhSRCl6PAkUQjClmFKMKcDGc82VilBOL4qHvdrw5Od8fI2wa7Va0sK31+sJIaQ3r5zHIF188/l8NpuVtiC2bU+n0+l0ulwu5UQvOYxB5mfRJ/Z1yWSyVCoVi8V0Om3btuu6s9ms2WzKnolbnGkhhV25XE6n0/IQfN93XXe5XDLGHnk2hE2nYasTNTtsNBbBCnh0GX25pgscYYJNi6ZSWj5HEs6XvjIaTRBGxLaoYxPHxqaNWQyCIXFNQgkBBxTxxTzudMN8FmNMEw5Swu5xCruL3PqjvNcvZ46hTTpaLxq9Cfqy99DDHALBCJMnHvL5jtUNIAQCxbHwg6DVsba31LLx/LXd5XII35WwazabvV6v0WicnJw0Gg05ubVWqxWLxWKxmM1m5WCGer2OMc5mswcHB6PRaDQayRTtZDKZz+er1Uq2nX5qXyfr3qrVqnQ5CYJgPp9L85HVasW/2Qhg7Twnu2LL5XIikRBCNBqN1WolfY8fuaoL2t2oOwjeHofHJ3wygjjcaGwAJohQTDRMKAIhwogvltxdxZPJ52JvgACQEGLlIQBsmijUcLzZeBQA4S1ZpxsaBjYMvZBT68XjfW+paZ53PS1ggx3Xb7JGCKtA0SPZ+QAIYEx4HptMo96AL1cg+A0u6C1tbzDG2DS0VFKNJFHcibBrt9syzSqF3fv37zudztu3b4vF4t4lOzs79Xr99evXUtXJIWCDwUD2tJ6fn2uahjH+7EhZ0zRzuVy9Xq/Vaslkci3shsPheDxmjPFbcngihMiIXalUsiyLc+77vud5t5uBvSOE58e9fnj0Pjo95fMx8GiTmScYYYwppjqmBBgXns9AQMwgjj/9ZtkZhDBmSxeEIIYJmsEx3bTw3XdZvwNxTLMZtrejHjPF0xzQ+e3xnhvFQ5Wge1yqHIMAzvjKY+NJ1O0TywTG0D3u/DG6CPrSRALKXAk7xZ0Iu+VyKVsZOp3OYDAYDofz+dwwDDlPTMbhZIFaEASmaZqmWSwWTdPMZrPZbDaRSCQSiWw2K2N4i8VCTlOVIk8IYRhGPp+v1+ulUgljPJlM+v3+eDxeLBa35T+yHiZhGEYikchkMnIE7WQyeRo9E71h1BtEnV7c6fDpSEQewEZetZeVoUgEIR9PwvMG0jSIIgg/N1gWE0QJJiTuD8RsLuLrvMQ+2uqyiK8WAMAGo3g8CdtdUw0ZU3yP2mBdwwibqTqs4rqP6doJYJFYzONmByGEdR0YR5zfZ52ptN7Q8lmEcZBKqGmNitsXdnLc1vn5+Wg08n2fc76e2drpdKIoms1mcj5EuVyWHRWZTMY0zUwm4ziOHJM6Ho9ns9l0Oh2Px1Idyvys53mmaRYKhZ2dnXw+7/u+nCE2HA7DMLytTZIUdnLshGmalmXJD7P2JX7MeVj/+CwajILjM9bp8vlMRB7weKM8LEIICRAcWMQXk+jsVHgrhAkwBvxzE3JkrRIhfOmK5VyslpeOYhsuiRzxEALKZ9O4Pww7PRFF9sGeet4UCsXTiLZiQADAIj6bRKcnfDJBlIKQLoP32EBECCJUq1SwZRkVZY+suBthJzOq4/FYOo/I6WFCiF6vN5vNWq1WMpmULnQHBwf7+/v7+/tSqO3u7vZ6PTmXYrVaLRaLXq/37t279+/fn52dIYQYY2thl06n3717d3R09Pbt28FgEF5MAr6dJ4VSquu6HIBWLpelsmw2m1LYPdpLFY0m0WAUHJ2ER8dxtydWC8GCG9hVyJ5WLrg7E4EXD7q/lgF9+WyBYIgzEOy6kZcf/S4OXAjk89mc9QdRu4swJrathowpFIqnI+4EiIivpiL0cE9DGN97oxFGhGBC+WKulYv85YG6KopbFnaNRmMymfR6vU6nM51OpdiS2k7OnPA8T06MlclZWbXm+75Mzq5WK13XNU1LJBJy6kMmk6GUypRoPp8fjUa1Wm1nZ6dYLBJCgiAYDAbSLe8b50yg3zbeyvmwyWRSupx86Et8FwMnbgu+8uL+MDw9i84bfDISsY8Ev+kMaYQ4cA48ROHNUy1wo68EELFwF3GnF6bT2ND1XFY9bwqF4um0FgECDsCBh5eJcrj36RcUYUJmjnBdEcXqsjwtwnZPROHXjpr9wisYY2KaxDSuGLymbW5cN5vNZPK03+9L75JPrNMvkN516+Rst9t9//69dDBJp9Oy3i6TyWQymb29vUQiUa/XZSFdNpt9+fJlKpVyXZcxth47e4t52LXLydqXOAiCyWTS6XQmk4nv+4/2FuGLZTwYRI0m63b4aoEE+5rbAq8ngN1HWxlfLeNuB1FCUkk1ZEyhQMru5IkqvAcqNwQkEMKy3u/7He/2BPHPm/FoEveHbDwVMuX4bTIGEEIgkACsaVohpxcL0WisZdKfLbvcVNi5rjudTkejkZwn8SXDYZmWBYDVasUYk7VriURCDpOoVqu1Wm17e/vFixdyopfjOPV6PYoiGdszDKNYLFar1aOjoziO1xPJblfYyU+Sz+c/9CVeC7vHGbGLhmO+WMa9YdxqsWkPBAPBHn0lNIjQZUMBUaRXK3z5Sj3tCoVCoQT281d1w3Fw2gjeHsWNlvA9JOAWpIXgIIAYhr6zbRzsWXs7wPnXC7tGozEajeSoVtnlcMW0VrgYeygYY57nyYI2wzCSyaR0Kl4sFlEUhWFYqVQcx7Ft2zTNfD4vx86iy4RpNput1WpBEMhG2tVqFV8iu2il0fFNzYRli261Ws1ms4ZhSGG3XC5ns5nruo/T7iTs9Nh0HnX7bDTi7kwwfxN/k0dhBMUjEQo0h7jbi5pt//iMplNqEIVCoVAocfdcgTAS7oqNJ3G7EzXOhL9CAr51wj26MJfFhokwJo7N0mmaSYe9wafF6xsJu8Vi0e12z87ObtQ3+lFyFgCkL91isRiPx6enp8ViUQ6ELRaLtVptreoQQvv7+5PJBGO8s7Mzn8/n8/lisVgul4vFYj6fz2az2Wwm3VU8z9s8pPfhJDE5cKLf7weXSKX4CO+SeDQOG+3w9JyPJxBH6AnNCAcBgkMcssHAf/MOaZq1tw0xUwNkFQqFQvE8hR3ngjERhMLzhLcSvntdn+KGoRKBAIjgwvOE54swgDhGQnxlxG4+n8tm2NFodFOnN6nqhBBCiDiOpV/x6empHPxQrVar1erh4SEAZLO/Ka7/j//4j0qlIo3xPM+bTqeyvK/b7bbb7U6nMxqNACAMQ1nSt4m2+1DYydaNMAyDIJB2eowxIcRju0Wi/jAejoOTs/DsnE8niMdPzQ6KA4/YaBC+0SGIIGY0lVLCTqFQ80kUiudHNByDEBBziCIIAgg9iH0Z6bqdek+MIQwgDCEMgTH4amEnI3bSvu4rLHw/TM76vi8nehFCksmk1G2WZe3t7X1YtDcYDGQZn2EYtm3n8/l8Pp/JZPL5fC6Xy2az+Xxe+uHN5/MgCOQXyyxtFEXskvVQ2vU5XTdPOI4jqwDliDP5XY9Q2DF3FQ/HUbPNOh3uLkBw9NTqjkFw4bts2EMI0UIu3lEjFxUKhULxTBGAQCDOpVMsALuczX0raTAOnCMukAAkxGd/5qbCrtfrNZvN2Wz2LX2jUl3JP4UQURT5vu+6rud5a6Pjs7OzxWLhuq70SZGzKHK5nK7r+XzecRzZ+jCfz+U3SqS1ikzUyv9LTsLwfV9G4+TvxRjLGrtKpaJpmu/74/F4NBrJ6rrHKez4fBGPxqzX45ORCNyv7Jl48Go7FvLVEhGNDYZRb7B6+17LpJWtnUKhUKjo6TO/SrfcVA0Iy6kk+EtzF68XdqPRaLlc9nq9RqMhQ2K3JmqFiKJI1rdJUdXr9SaTSbfbHQ6Hs9lsuVymUqnDw0NN03K5XCaTef369Wg0kp0TMiAnHfIWi8VsNuv3+51Op9vtjkaj8Xg8mUwopQihdfHch3YnMr0rU7rL5VJ+zWNriQ1aHTZf8NGYDQZ8OQHBbuAS/Ki6KEQMkUBLxIajuDeIKiUESAk7hQKpgn2FQnHDSXOIYEQIIuSzD+j1wm61Wrmuu1wul8slQugWpY90MzZN0zAMXdcppXEcT6fTZrMp7YJns5lM17quWygUHMdpt9umaWqaJkdHOI6jaZr0Rl6tVlL8ySztZDKZTqfuJTIzizHe29uTnROynVZqSkqpZVmEECGElHeSW5c3N1N1Z42oP4yabTYYitVC8JvMmXh8XRQIBMQ+n03jbi/KZ7GmBe2uGn2oUCgUVytrrES24uPd1jpch28s7KQvsSxBu3WhI6dQ5HK5QqGQSCR0XV8LOzm1bDab6bo+HA5PTk7S6bRlWbZtJ5NJaXQsLY7T6bRpmpTSTCaj67ocRytTsbKAT/ZGSK9jxtjr16+3trYqlcpisaCUUkpN00wmk9lsNgiCdYmeLM67RUn3FWIx6g/9dyfBu2M2HEIU3CBJj+9zFdjsI114I3PhLuNulzg2cWxd+Z4oFIqn8h59KFF3mXTDStcpbmWk2GKxmE6n0kPu1melaJqWTCYLhUKhUEilUpqmyfRoq9U6PT2VITfOuWEYhmHIwJ5pmrlcrlKpVCqV2iWyryKZTO7t7Y1GI9mlwX+LTNeuVqtisViv16WslAZ7csJYPp+XRXuytwMh9GHLxa0E6j4sMbyWsNuP+sPg6H34/j0bDQXb2OXkvtcgjPCG2g4BCOG7rN/HVNOKRbG/Uk+gQqFQqu6KF6XUdhf/olB8o7BrNpuTyaTf70tL4dv/3ZqWSCQKhUI+n5cRO86567qj0WgwGMznc1n6Jm9uSqmmaYZhZDKZ2Ww2mUwmk4lsfcjn83JGmW3b2iVyLq1hGJqmUUpTqVQmkwnDMJlM7u7uIoQsy0qn08ViUfb5JpNJ2Wzhed7aCXk9SEN8wvr/+pT1xkr+pxynIT+k/ISbnJx4MIo7vbjVZoM+95bXDBCT+zlEENWJbmPTxpQijBEid74UAAh/JcIVbGKbDABRwBczrOtsOGLTWTQcfxd+xWpBViBVsP/09BwmGtYsYiWxaSFM7rsYBmNMKKJEr9W1UoE4lrodFZfv2auM8bSrq+tGo1G3253NZrKx9C4idtLKxHEcSqkcViFNTGTmdN2mKuWUTI8KIXzfl1NoM5lMIpFwLrFt27IsOcQsmUwmLpHyLpFIyPmwCKFarRZFka7r6XS6VqvJY5QzLeRAi3W0TxqpfMTaUWUt9dbWKpfbLCT/Rtf1crlcLpdrtdp63AW6MlbHJrOw2Yo6PTYc8tUc4hCu6ZnAGOuYaiSR1co1fatGEg4iFBOC7ih8f5HjR0hAdHoaN87iWReBuC56ByBiFK74XGfjSTwcx6MJMGbWlK2dQqF4VKqOIEywZmmFmnFwoFWrWNcQ58DF/VnEY4wJRoRqhZz14kDLZNSVUVwoOwFymsVndxra1fNhh8Nhp9O5C2GHENJ1fS3sEolEqVRqtVq+7y8Wi8VisRZJnxodh2E4m83WYTkp2jRNcxwnlUqlUql8Pl/4LbIgz3GcD+db7O3tIYTWbbbrUNzaeG89wSz4AOnDIlWgtEdeizwp+GQyFwDkXxJC5GeoVCrZbNY0zatPC5vOw3Y3PG+xbpfPxhC6AALBlT4smGCqYd2m+ZL5+gfn336n5XNE05Cm3X5dxjoxgaWwE8v/73+E57F5H9Y7iavsqmMQHK0wn0zYaByPxpgS9LyF3RcrXBUKxeNtPcSYYtPR69vO//ufzr+8JrYFYQSM3aewQwghgoll6fmstVtXl0VxEUYHQCCQgBv72Pm+P51OR6PRYrG4oxo72TyRTqeFECcnJ+tZtJ/N/H5odPxB/cGvf9q2LWN1clKZNMCT/1IqlUqlUrFY9H3/xYsX8tt7vZ7rurLoTXomS4FIKSWElMvlwWAg1aSM5EklJ4kuWUf11qyr9GTwD2Msuz3kh/lQWaIvzJkIz5vhWYONRiLwQMTXxv4xodhM0HROr1WNvW3zYM8oFrBGMaUIkztSKvIYAUTY6kaNJht0ReABC4CF17fH8pBPJ9F5kyQcBEASzrNuj70se8YbPa/rYky1ej15RY/l7meT6ij4fvOe+EZNn4AA7j4lelnZRjWSSurVsrW3Y9bK0WgCjN/rsylXDk0zinmlZ55OGzNGGCNCMKWYUEzorU2eAIQwxYQgShAhiOAb252s57reXfNEIpGQ4Trf90ejUaPRmE6n1/6uj9oR1oRhKONkURS5rjsej9ep2HK5XK1Wa7Xa/v4+QujFixeNRqPRaLRaLSEEIYQQIrtuLcuyLMs0zel0Sj9A0zTbtqXOWyu5dRDxw1TsOki2/k/5MxOJRDqdviZct1hGvX50ehafN/hsAjzaZPnCRKepjFar6dt1vVLW8zn7YPfebmO9XDD2dvhsxgZ9Ph1yHl77mUFwPp9EJycgBNZ1o1x85g85IQiTjV5coJxIP3h/I3jCpwJfXv2Ny1Uf5bFidA++DRcPyGZqX8BtDN7coGsBY4wJJpRQatbKCCGlrhQbbVSkpNM0rBtYMzCPL00tvvGuBQSACcW6fvEPpfhzD841wm4+n0s3uNttnpAxLZmKzeVyiURiMpm0Wq3z8/PJZPLVv0tGyKIoWq1W0p1Yout6pVKp1+s7Ozuc83Q6/eLFi8lk8u7du7/97W+ccxmrS1+SSqVkiZ59iezJvTrYhr5g74wQKhaLm82YG/HFMu4NwrPzuNMQoYc2mzOBNYOks/p23djdNiol58X+fd7GerFg7u9BGAWECN9Dwfz6lzFwsZpF7VB4npbPsR9ePuennMhCGbz5OxKriN1vgjLwdCN2CGOECcIbHgQ8Vnl3Z9d57ci1YfMpAIAAIe6hjwGvryAhSKHYDKOYj4djRAjWNGzo2DAvhN0tqDqBQGCqYe1XYYfIDX3swjCU5sBhGN7urC2Z99Q0zTRNy7IQQvP5vNlsNhqNbxF2sg5PZj8/zNXK3yXTvr7vy4jgcrnsdrtHR0dxHMuInXTIS6VSMsi37saQwk5qu7VY/DQR/OF/fiRhB4OBtGKWDblf/PxRzP1AuK5YLkWwAh5d0zNxudvFhqUV8sbutrm9pedz93wfa5m0sVUFzrm74pMJdydIMBD8yrpAEDzCAecLjc8XwvPRXYcFyAPVuDEuglCsPAhDdLNxcBh99/vezVKygACQEMA4Ehz4Y5kKCJzJj4Rgo3J7QAghDI/tEmCEZA/W3bRhQcyBMWAxcH5NJfGvallmoO7F/mPDRLpC8QHEtrR0Sq+W+f4+IgQ8D+C6AvSNYtUchMCGaezu6NtbWjFPU0ms6zcQdr1eb11PJnOOt67qJIQQxpj0JW42m5ukYm9qHbfu1bAsS4ozhJDv+3J8mbQ7kWNk13nYtXOefsn600rkUaz/lIYs8v9a/9L1kcr4Xy6Xm81mf/jDH770sUUcw/ofwTfYu2OMKSKU2AlaLFq7O0a9pmXvu3PK2qmLmGFdY6MJ6w/4ZCQiD8UB8OjKl5gAhIDFIgx5ENzxtptgQh/kCRdRxJcrNpsJdwVxfN2D/YGZuHqXrM8GxlcJI5BBHA7s4tl5DB897A0gjFAUAYsR8E3CS/gjOftYLgLBhCBKL3rCbntnAlEIYQhBCHEE4tqhjhhhgijFlOJ72qphpHyBFTfE3t+RE12JYxt7OxCGcgX7tm3bRRss1jStmNeLBb2Yp5nMZ8sDtCvCdWuko9stCjtZsrZuU4jjeDKZNBqNZrM5m83uqJ5PVrlZliWd5IIgmM1mvV7P8zzZDEs+4VP1tkZ+wVrMraUqIUQKynU3hvSxKxQK9XpdCJHNZj8bt4uGI4gZRBHEDHGOQACI63UAoZjoxEnopaK5u5344cWD3MfO4V6UTkW9ftRqx70OWiAh+FXC7jKwDJxBFIEfhJ2euVW9w3AdfZhkCkQRX7p8MhUrF1i82eAQDBh9768TjD8YoHLtWROIM2AM4hgYewzmiBBFIgwhioAzEBwhcf1BrNOR+FFdBXxRpn1RynPl5cC/1pVueP+KMBJBKMIAWIwEv+ZaY4wJ+bUt7K6fEaXoFF+v7Xbt/d2oNxBRjIS4ndoaQAgBxgQbOjEM/csVn9cLOzli6xZTsXIwayqVklPCKKXSl06Oo5UGIugOzJBN05TCTkbsGGMy17xarWSz7YfZ28/Zf6OP0rsfIdXqWtjJr5Ejy2Sfr2marut+UbYCIAAQAELAZrkbTDRiJEgirVUrWjGvZVLoQQsLtFxOL5ficoUJEFGI8OqqVfpiAwNICBAChLizjBgHz+fTWdgdYEruSTAJAZyLKA7bXdbrs9FIuEtg0QbvLYqohjUNU/o9L4uYUmyYWLcwj0AwhPiXzxwg4MBj8D02noStDk2l2GxObQsbxj3q44vyOO6u4smUjafh8Rkbjy8uOlwtni6jYpr2pWro27ASRxgAhIAw5EuXTaYeQtQ0sK5/5ixhbBTz8XQmli74AVrnEK6+gWU7N2PC8+LJLOz0sK59Rh9hLMJIuCvuusFpg/UHwnUhDkFc5ySCCTIMYjvYtomu33UrAwAgwSEMxXLlnzXs/d1oNHmw4lcAhNCd95kBAIv5yo2nU2zoD7o3gov78Ck72BvVMno8kyc+zMPerrD7yJdYWgdL0xBpGsc5hzt4cqSa/DBi92Ef64dTXDf87Z/G8GT07tIEBNZfY1lWMpmUg2ulW95tWTxgqtNMXt+qG3u7erFwVxGvzU9yMqGVi3q9DmEo3LkINna0IPiOXmYIIWAxn8/DVhcAXQg7+Rq7iwV6PXQkikQYCd8P3p9GzSYfDYW/BB5en2YiGjYMrOt4swklz1bYGTpxbGIngEWIBcCvil6D4AhFwndZrx+8OYIo1ksFLZslCQcTfOfeMfKiC4EEgOBsMova3bjdiRpN1uvC1cMA160DUs3rOtY0fFfRZUAIEGew8vh4EnV7wvOxoV9OqfntPpaQqN1l03k8nvDFEoIAWAwgNjDrESiK+GwR9/pY17FGP7NFxpivPDaexKNxdN6Kmi3uzoGFCK6J2GFCiWmTVJImE9gy7lrhYADBmFh58WQSdQd8vgTBQcDDaDsABCjqDbRcxtqp3+GvCUM+mUWdHoTR5i/EuzlewJTG4wlNOMS2VUvytwq7OI7vLmK3niRWKBTWwm494FXcQeRGqq6PhJ0Uc1/9Gz+0NZG/Io7jTzsnEEKcc6nqZLXiLR4g1kyaLxiHB+bhnv4IbnqaTOjlIl+6Yjpj/d5GSbS1GwjFdyjsZvOo1YE4RlRO47irVkuQ9WAIgecLz+PLVXh8ErfbbDlCPL42EIsxueiQ143vXNgRXccJhySTIvSBx1fdSwAICeCxCFds1EcEi6UbV8tGtUKzGUTJffSZYiS7NyBmcX8QnZxGZ6d8NhHhCkS8gdcdxZRiXSOGjnXtDnswAUAw4XlsNI6TCT53sa5hjX4cVMMYU4I1yhcuG47FYgGBjy4sGzZoWY0jPp9HnR4I+PiHX2RpMZsv4nY3brXjXp+Ph+AvgUfX+UFgRCi2TJJK0lSSmMZdO8AiEIgz4a3YaBp1esQygTHg/CHalgEJAACaSiCAyLLuKo4FAGHAJtOo1eUr78IIFz3U8Qqs61ouq+WyWkZEym7mVoTdhx68tyjb1xG7XC5nmiZjzPd9KR/X8bO7iNjJbKymaUKIfr8vo4O30qJx9bZmPZ3s9g+NEGzZNJ2m6RS2Hn6MINY0Ylk0mcCWeaOXE77LonFgERuPouNTNh5fBCeuLsb/9nc8IBGG4AfC81ivx5cz4BESfINotkESSZrL0XTqjt9bT6GtLJ/TSmWIIsTia8wRAeS0OuG7fDREcSxWLp/NaSqJCEV3bXomo25CAOeIcTaexJ02Gw9EtALBruv0xAhTRDVsmsSyiG0R07ibd7Y0vhaYxXw5j9sdiGNi24hSTPHnhB1FhIDvx90en05E4AGLERKbODKIKODjUXh8yqYz/NE6cDnSXrguGwzZcMDnU+G7gkebtMRiSkkiqeXzNJshl8Mh7zQRCyzis1l03oA4wrqOOLvXkWK/EToIIdDyeUwITSfRXSUoQQQe63YDTSPJxG2YdHxDxE4Atky9WhFhhACwMp35FmE3HA6lx68ctyCzh7elSGTwTPoSZ7NZSmkQBKvVap2mvKPAr0wBG4aBMZZSUsbP4Gm7hWGsUWxc+tk8gv45TIh8JdwgtYrxnZYpAwv5dBQKgS0LYwwXwwDu+MJLB4c4Fu4SwtVGPg4IY8Oi2bxerWj5LLG/64HfJOHopSKr18EPhLdCwWKz8qCQe3PBIrFy2XhMDBMRjADdR8hOhmOFEJ4n3DnE/kXFGFxfVYk1A1sWcWziOOSOdmiAEJbtSrFw56yD+HyGNe2iBQF/xpsXYYxixt0FX84h9C7dl+DqeCBCCCKfjQfAGG7bn9oMYYwRwhCFYuUKzxWRDyza1OhE00kqqZcKeiFHE87dBuwuTlfI55PoFPPREBGK4A6rgTeoOcN6pUySjl4p39kv4SJYxd22WK2wYdzLs3NV6pkkHOF5gADr2ne+1/1WYSdnpK7DdbLY/3YjdtJSLpvNapoWBIHrukEQyDTlh+VutxrbuuhaXQs7GYm858FSt/8TpQn1Hdbl3NhxG8nq7xsd611KO+ARd8fcm99dGd8XN/xyfhpsNIMIY0wsWyvk9VpFy+e+c2FHE45eKfGly+dzMhxgTDZYFATwCESMI1+sZmgiC17xPfsbg+AIOFw0eML17tVEw5qBLZs4jpZ07rA6XnZPiIgHXEQrNKVXrkgX9QoXh3Mxrho2aIcSggXgsiufOHzR9Q9cZm83iAXKfaxOUymtVNQL+busM/vgdPGY+zMRumxAH37SHcbCXWrVivXyMOwO5DCMW799RezBNOLzIULkwb3BiZVEQmDLpKmklko+hob3pyrs5LwsKenuopWBUmrbdiaTSSaThBA5KGJdf3brv052Nmiapuu6jNhJA2Tf959+xO43Y1vRYxpQ/Jg+jgAhkIjhAdwLYNMXAUYIU+IktFLR2N7Si3l615mmRy7sbFvP58SWHw+GcSuNp9alyBBXmyMiQIDlhu2hzH43vugIIaJh06GZvJbP0UyK3HVBhdRewAAYkkZbG46nvFlgCUBESFz78zd/OggmFFODJFI0ndbSybsN1310R3EBD7N6fOZEgL8SQQj8zubVAkLAATjwR/JOwWLlCT+EML7Do/5OInZy2v3tVvp/mIq1bVuO7SKEhGEoE6N3UYW27leVws40TdnlIH9p/Di8TG9jpX48ig6QeHwPHzzuyVQYI4QxoSSR1Ctlc7euF4tGpfQ9L0xGpSSiCBiLyqUolyeDpPAEQhGITUr40VMZRIaJTpMZvVLRKmWaSeN7Szbd9Sm63Z9PKNYsYidJNkMySZJw7vvpgMdxO8myAjmk7k79meHxPD7w6z9K1H1jxE6mYu8ooLX2sUskEpxzqbHWvbe3nopdm8zJYRIyYheGoUz+wjPYAchhJfAoxnvKZuN7GOOInuHcaI2kknq1nPr3P6jzgRCyduqYUL1a1gr5OJkCFkHIkYif1WQNTaeZjFarGdWKlkkbpaK67p/rG6bYsEkqS3N5LZ2mjvNdnwx8WcqsUGwu7GRudLFY3FFMS0bs5FTWxWIRRZH075Vp31uP2K2NgmXQDmPMOQ+C4P5r7O6uwvTxZD/hV4GnHq5NgzZEt7GV1PIlvb6lFVQ//6+Y9WrQaBm723yxiFs6G/WFYCDYk9++yxl3mNJkRqtUzINdo169/2GAT2QACca6RXNFfXvb2NnWCnliWd+50lUjMRQ3FnZBECyXy8lkslqtGGN3kYp1HCeTyaRSKVldd3fCbp2NXQ/4QghxztcVhOoOuLMsjGLD9xYhiay+tW0cHJiHB3o+q87Kh+iFnPXiQJrpQBRBtPq1kP8pi3lMTWzYtFDSt+vW4b65U9eyaXW5P6PqsEashF6pWK9emi/39XLhTpoGnugYZYViQ2EXhuFisZhOp6vV6q4jdsPhUAo7WWN3F4nRD1WdnPclc813UUGoUNy48YVQks4aL144//Z7a29byyph9xucH14gQkjCETFjwyGbDjBngNCVQ8aewMQ0bFg0mdZKJXNn23pxYO/vqGv9ha5hSpyEvrVl/fjKOthTOx8Vr1N8pbBbp2JvPWJ3OceZaJomp8SuGzXuSNWtf6P8pdIuOAzDO7XNQ99r+8RXrj2AnmrL7defHUI0ExsOSWaMvT3zYM/creulolmvqlXp40Uqm0EA5u42G44gjvl4yFcLiD0QXLbBPhkIxUTH1KDJDC2U9ErFfPXC2Kp+m6p7dkXlcngupli3qZMimayxf2Ae7hu1ip7PmrUKUjkRhFSxy2NpbH8qwi6OY8/zlstlEAR3lKxcD1RljMnBZXfXx/BhxI5S+pGZy9O/AeHCBBUelc8JfN3E55t0bMETfm8hhAkhdlorVbV63frhlbm3Y1TK9sGuWlM/xSjmkRDmTh3CkNhWdHIanZ+zGUMoRAJtZoH2WHpgiZWiqYxWqRn7u+b+nrG3bWxVbmNj94zkHSaYGlgztWxR3941DvbM/T1zf9coF5Wqg7X5gOIOR8khhAA/v+YJKezuKGKHPvBVWY+4uLvE6EfCDl3W2D2TVCxcTL19NEIHbrzbufF3PIMwK0aY0lTG2NuzfnptHu5Z+ztK1V2l7cpFEII4llbIrQxDrFZ8NUeCA46f0N4aU52mMlq1Zr44tP/ltf3Ta6OUN759igA8q9AdxgRTg1gJWqpYv/sp8R//Zu5saemkUS6pB+ED8aG03Z28ujBctCQ+6deM9tnZpkEQrBsabjcDq+u6ruuUUoyxzMP6vi/bb+8uFbv+7VLYyQO89Rm4D6NHMHqkNRfwHeeSPskrITlggOhY07FhEcMkyZSxv2/+8NI83DdqZS2jCuevwayW5YPMl65wV1jT2GwGK1eEPrAIifhy5IN44NfexRgVWfhPL9KvuoF1U8sVtHrd2Nk293fN3W2jXLzDORNPoyBhfaIIIhqmOtYMYidpNkfzBWN/z3pxYG7XnJcH6v5XDWqKb/WxkzZvsgrtdqe1mqZpmqamaYQQObtsLezuNGK3LrNb53/vMxULH3AnpWz48Wk7fGdf/IRqh7E0ttAx1YiZIE6KpFI0l9eKBa1UNLaq+lbVqFa0TOq7fsHfUNtZ+3uIUK1cjPsDPhjxyYQvF8JzReAhHiIUg+D3MA34mo5Fed01A+sWTaRoNkfzea1SMXa2jO0to1zSCrlbu+iPdxW4XtVhQjHRENGJaZNkhqYztFjQa1V9q2ZsVc16TbnAfO4GUyfh7g1lMHpuETsZSIui6BbFlgzXmaZpWZac2fpRxO7uEqMfCbs4ju/Tx24t5u5K2+HHeBviu/sG/KTidZhiqmPdIqmsVixplbKxu2Pu75i721omTVNJNfrwptrOrJb1cj4+3AtbneisGbXarN9noxGeYxEgAMAgAODeh8T+ZrXDmMp8InGSWqmi72wbezvm9paxVTW3qt/5WJFfX56YIEwRNYhh0VRWq1S1WtXY3Tb3d62DXT2fUydKobgdYec4TqFQqNfryWQyk8msVqtvnGEPANK+zrKsRCKxs7OTz+dl3M5xnFwuV6lUhBCaprmu+42/C31iraLrum3bW1tb2WzWsizptJLP5yuVymq1EkKs5d2tT1yVB24YRuWSdDptGMYXqohKIgi1TMbY3uKTl8RJIsGBXzEcE2vFor63q5WLNJUitvngNxMxDS2V4MWcvlMXqxWi2rWvVpJIGXu7WjZjblZpRBKOls8Z9RoEIcJEzCaPtBLiYkoYwaZJbBvbjpbL0kJeLxb0raqxVTWqZRl/erCLlXC0fFbfqgrPRwB8MUfX7ayMwxd6tUwt8xEMpdjGuoEwJppGk05cLPDJlM1msFoJz4MwAMYBBBL3W3t60RajYV3Duo4tmyQTJJnUigW9VjXqVaNU0Ar5WxQrxDS1bFqvlIXnIwEkkYAofCpOfohqmFJsGNi0iG3TTEYrF/VySa+Wja2qXioaxVs269ZSKWN7S8xe0nEOwhDiCJ5WmTXGenVLr9doKrlJuBfrOk0ltGJe36mLOMKGKVbLpyVQiJMwDg6M+pZWyNNU4qZBbmzoWiZt1CoQhdg0SSotVu6Xa8UoNgySSBgH+1ohTwwDoWck7DKZzNbW1nK5dF13tVoFQfDtugcAKKWmadq2Xa/XS6WSZVm6rmez2VqtxhhLpVLFYtH3/dsVWLJhwjTNw8PDUqlk2zZjrFAohGEopWQqlRJCyHjeHYXrdF0vFAr5fL5WqxUKBdM0v3wTO3oxb716gU2DjWdIcCQ+G+G7KEqjmbSxvWVub+mFHHkEY3bMallEkYExEoImEvp2HcE65/L5fnLiWNbLw80fVy2dgmoZa5Qmk3q1Ilz3keo6ghEhiBBqW8S2sW3RZIIkHJpMaumUlkk/rKq7OJOMI0Ko4+jlEl95H2wh8GcrevRaxdzfJQnnsaRlAYhhaLmssfKEt+IrX3ie8AMRhihmwBj8JiSP70HJy4oTbOjYMIhlEtsmtkWTSZpJaZkUTSTNrdvs67S2a8L3EcLEtmgxb0z2IWZPIrKNKcG6fnGiTJNYJnEcmkrSZEJLp2gmdeuqDiGk5XPWqxfENPnSFXGMGAMBT6qqDmuFnPXyQMtlN2wnF+4KccCGoWXS8c628IOnZThCbEuvlPRaxSiXtEzmKxrq2WQKjJFkQt+q8fn8gzOAP35+CcGaRixLq5SMreqTbsH+vLCr1+tCiCAIZKXdrYgtQoic1losFsvlsmVZpVKp3+9vbW3pul4sFpfLZRiGtxs2k6bEhmFsb2+XSqWdnZ1msxlFEULIMIxEIlEsFgFAZmnv6BRTSqUbcz6fl6HQK+5Co5jHhmHUysIP5cTVz+k6uNDKpkFTKS2dNKqPxYrd3t0ObUtLJY16ja88/EWT9IvnFlOq5TPOy8NNX+dbVWzoWjZt1CrC8yGOH6uwI5gSrFFimsSxiW09tjGgZq1i1ipBM2VUK3y1gpitXx5fXGSTjp7LPp7csTyE9X9Go7EIIxGGEEYiikUUIS6+fFB30KeFMSKY6Do2DWIaxDCwrt919aTz6jBMJPRSwTzYFX6AhED4CdQHYY0SwyCmgU2D6AY29Hu4r+yDXYSxUatAFAEXCMTTaXy82MwTy9Ry2c2ND639HWJbWiErdra4HwDjT2laJgJENZpwaDJBE7ZRLHydwzlxbL1aEWEgghAYx5+LNVz8JcFY04hj67mn7YONPxUOrVar1+uNx2Np9sYYW9v8fkuFmfQH1nU9lUrVarWXL18ihBqNxng8lmbIH7qr3Ja8W5shFwqFarV6eHiIEDo7O1sul4vFYj6fLxYL/AF3UVpHCHEcx7btZDJZLBb39/ev/d6wN7h80X6+YxQAECCsacQy72Jr++2E3b6IoiuupRSnmBBi219xCNFwfLE6I3ikmSZCMCGPR3N/+UyORBiD4FfIH3mKia4/lV1s1B8KxhDncG8aR8opgommPUhlWNjtg/QWwE9g2hSm9B5U7xdXV8YvdMMTUnaAEAKiaWa99pVPRByjp5N6/vUFYRjf/kBFownIKD5w9KVxbDLiTgjW9ade+ow/W6LUarVWqxXnnHN+Wz0Na8MR0zTT6XSxePFIt9ttGRe8i/6Jdc+E4zgfKqputyvjkWEY3kV1Hfqka0TXdcMwdnbU4CCFQqFQKBT3K+wUCoVCoVAoFE8Ook6BQqFQKBQKhRJ2CoVCoVAoFAol7BQKhUKhUCgUStgpFAqFQqFQKJSwUygUCoVCoVDCTqFQKBQKhUKhhJ1CoVAoFAqFQgk7hUKhUCgUCoUSdgqFQqFQKBRK2CkUCoVCoVAolLBTKBQKhUKhUChhp1AoFAqFQqFQwk6hUCgUCoVCoYSdQqFQKBQKhRJ2CoVCoVAoFAol7BQKhUKhUCgUStgpFAqFQqFQKJSwUygUCoVCoVDCTqFQKBQKhUKhhJ1CoVAoFAqFQgk7hUKhUCgUCoUSdgqFQqFQKBRK2CkUCoVCoVAolLBTKBQKhUKhUChhp1AoFAqFQqFQwk6hUCgUCoVCoYSdQqFQKBQKhRJ2CoVCoVAoFAol7BQKhUKhUCgUStgpFAqFQqFQKJSwUygUCoVCoVDCTqFQKBQKhUKhhJ1CoVAoFAqFQgk7hUKhUCgUCoUSdgqFQqFQKBRK2CkUCoVCoVAolLBTKBQKhUKhUChhp1AoFAqFQqFQwk6hUCgUCoVCoYSdQqFQKBQKhRJ2CoVCoVAoFAol7BQKhUKhUCgU94J2D78jGo7Zcgl+CAAIBAKEEEL48Z0MjBHCmGCsaVjXsKYTyzRKhW//wWG3z1crEUSYYIQxxo/t4DFCCBDClGCNIkqpaRqV0u3+jqDR4itf/p5PTwCs/wdjrFGsUazrVr324Kcm7PR54AsvQEJ88b4FAAEIgKaSWjZjFPO386t7A4giiJmIYyQECIEEPNJn57M3FcYYI5Jw7P3d21xP+kMRhiKKgTHgAgmxvn0eO4AAAAEQ06DJhLVTv/rL/bMmX7rAOcYYYfwErru8DoTIlYSYprW7/eUnq8dmcxFGCGNMyBVHh6mGDZ0YOrEso1z86OXC3RX3PGBcrt9P+G0McikBYppaJm3WKnfyOu4P2cqDKEJCAOeP+nWMMSYEazrWNWLo5lb11k7CYCSCUIQhRBFwfnH8T+bewRePmKFryeRHT8T9Cbt4PIm6fTad//pywnLdf2Rni5CLO8m2qG0R26LpFMTxN95PYacXDUbxcMQXLqYEEYIJeZSvYYR1HRs6MQyaToowvGJRvineyXnc68fjKQK4END4s/oIYUKwYRDTII4NUWwf7D7UGYlGY+6u2GzOJjM2nQHjl+r/E7gAwZEAY6uCAL5d2EWDEXdX3HX5yheeJ/wAYgacA+fri/XY1x6pRQjWiwVg3Hl5cCtbRL7yuOvyhctXKwgjEceIcYAnIuwEIBAgBE2njHIRYkZTyS9tHYOzZtjqxN2+CCO5bjwB1QIIIcCUYkMnpknTKYhi+wuXPuoPw7Mmd11EKKYUkS8eHTEMknBowqGZNAhhVsuXj8kwnsyi/pCNJhBF6EL+PlltB4AAQAiaTpo723ck7OLxJBqMhLuSW6PH/jrWNWJZxLZowuF+4LzYv429eo/NFmyx4AuXuy5E8cU980TuHIwx0jRsaNRxRLn0YMKOjafheTPuDZB8M8k76RGeRCm5CCUJmyQcmkhouSzPZYTnY8silvkVL+yoP2RLN+4Pw/NmPBpjes0S9oARO4QxMQximtgytFyW57PCC4hjE9v69rAlm8zCZidqtWVM7gtxL4QQQpReqOpsBhMapcZGsfAgJ0X4AZsv4v4o6vbiTg/i+EvLH3CBOAchII5pMvmt4SjfZ/Mlmy3YfMGXrnBdsfJEFAOLEedPZgHCBBOCKBF+QCwL3UbEly2WfL5kszmbzvhiCUEoogjiGD0dYQdCICFosQCMYV3HlCD0+dubLZZRuxu+PxG+jwjFlDyN6w4I6xq2LOJYeqmINWp/4eUaD0bB8SmfTNE1qyImjk0zaS2b0WNGLOPX/dTKY5Np1OxErbbwfEQwxgThJxyxAyEQgFbIE8sKe4O1hL0twnY3Hk6iRotNZjJedZmIeHSvpIsgiK4TxyYJh6ZSWiEn/EDLpIhpGOWvTyjx5SoejePhKB5N+HQGQfDE9gOYYNMgpkkzKUxp2O6Z9ep9C7uwO4jHk+isGTWaSHwg7NBjFHYIY0wwNk1sWsQySSpJUymaTtFMWsumw2yGZjPO4d4N7iE/4Itl3B+Ep+dxp4OJ3HmTR5eClv+raVjXkaHTZJKkUzSd0nJZLZcJchk9m7EP9r46pcjG4/CsER4dI7ji6gNCCFNKEkmSdPRSkdiWXio81Gnhns/ny3gwjBqt6KwBUfTlF7aQKzKxLOOr4rtht8+WLpvM2GTKpnO+WPCFK1au8HwIAghDYAw4R1w80mfns9skShChCJBeLET94Vck96PhmC2WfL5g8zmbzNl0xmdzvnTFaiU8D8WxDGQ+GWEHACCQAN11iaFr6RSxzM++v6PRhC/duDcIT8+Fu0SEPsow/xfWE/kyTiYgjGkqFXZ6nyY9RBCy8SQ6b7DBEBGMCf3imxVjkkxo+bwoFRElWja9lobc8+PJLGp3opMz7i4xJk87FYsQAgEAYlnRy0URhLe/pgVhPB5HzXbcH4LvizBEnD/GJeUy+IopxZZJTAs7tpbN0GyaZjJaJk0zaS2T1jKpr8inseUyHo6iZifuD/hoJDz/CYXr5NJKbAvbtpbP0XTa+FzB0p0LOxFHbDSJGo3o7BRxDuKDVfjRnckL2Y4pRYRiqmHTwIZJLFsrl7VKSa9VzL0djPGG+UGZyOcLN+oOorPzuN24iKM+2hfzRcySIMMkpoktWyuX9FpV36pZO3UEYB/uf809EATxcBydnUfv3yEQX772gBBCVCOJJEmlxMqnhbzYDx7kTETDsfB8Nl/Eg1Hc6kRnpxAHCL74wQEAI6D5HJvNw27/RmmUsNuPBsO4NwgbrfC8xbo9sVpB4IswQBd6jgMImal5rM/O57aVlCKiYcsy93fEFbL4iv3AfBF1emGjHXe6bDhi47GYz0UYIiazSOLitDydGjtZbwBxRNIpvVyiqRRNJj7zhYyxpRv3+nGzIdy5rF54KjV2WDeIkyCpFEJIr5Y/e+lFGMaTadxus373mlQgJsRJitUK4hg7tlG9eLJEFImVzyezuNuLGmfCXTyVKoWrbw+EEESR8eIAbv7IXP8bgoCNJlGrzTod4XsQBpfVHY9tSblIImGMLzL1mk5shyQcms5o1bJerei1irm9hTXts7nIq9TtYhn3h1G7w9odNuwL33syi+rFA0GxZRPbgZWn1yoiCB4iFRszvnTZaMRmAwQcgYCrXu2PJod9sUYQRCgmmjYqa+Mqn80RF1jXqWNvEn4AxiGKuOfz2YyPhmze/22E7FFWZV6WKyNCMaFsVOHTKV8sUBwjgoltf0XlB0SML5ZsOGKz3oWww18sMsFEI36S+B7Wdb5Yiih+mDWW84s3x3zBxiM+HwgWXlc0jvlkKtzVRTXe5o/IcBQ128FZMzo5i05P40EXogB4jAS7/MnrKjJ4KisQxgRhigjRxmW+dCFmN8wZ9eLxOOqPwrNGeHIaN5psPOKLqQhcJPgnp+UpvboRQmRi8OmMu64IQ/G5MwOMC9/nszmfjXgwR0+rtJvqJEjQMOCplHBXn730EDOxWPLpmLsjuPKuxhhD6CFCsGFqi6UIgmg4NkoFiJkIQ+66fDLl06d3lq64Q7BuisVSxLe/9Ikw4oslH4/ZeChCD1gAgj3yk3bxOsYEEx1rBrGT2qjKJzPurhDnmFKE0I20nfB9Pl/y8YSNR2w2FNHqiT1fmGDPJlYCEcIX7mc3ANp9pB8ER0IgwQEYuthhP4XVV0owQQATPp8gISAIgDHu+3w2N6oVo1beKA4MAnF++Z7+7c9/vPcOkweOF5MYAIIQgpAvlvF4YpRLRqVk36gWHiMkBGIMxPXlUIAAOENc3jMP1/AIgAQgIYAzxBgItr58Vx0m5wCAN66h9I5O4tE4PG+GZ42o0WK9HhsPhb8EESPBL6ObT/MFhQkigAVFMlW68W5GZiHDdjc8a0bNVtzpsn6fj0d8tRTRClj4pE/LetuAhAzBXnn7cQ6CIcGf2OFhDJwDZ8A5CPHl94IALl8KV99I+OIZ5AzEB3FrQBd9nRePJ0fPBXnq7uRFCQBcAGPAGRJP47zBr+9iDiIGwdEQQRSJlSdcl83mRn3LqJaNannDWnAABEiAEMDleeBPbmnFggFnF/U5Ah5E2OFf8+WIwBNblKU/C4hwBZxxzxWex8cT1u5av/sJa/QaYYfXtQJPbiv5mwMX3pIv5qzXj07OzNcvxU8/EMcxtyob7+BlZeHmOzSMZEaYEPy0imakxcdm5VDe8Wlw1ghPz8PTRnzeiPtd4bki8oBHCJ6Ohce14d8L24JNryObzeP+MHh37P/zl+j4hC9mIvAgDoBFH4Qwnz4YI0IRvcGZeWLXHhN0VdEbvvnN9BxPlOIGmlQgASj2+VKIwOOLGZ+O404v3t0W//KaGMaGwg4TjAnFlGBCMMaAlI/dtxgfYCzDzE9pab4oegDgIfAIRSsUB2I555MJNgwtl9aLefNqrzX8uIvqNj1wF4KVmE9YrwuCE9Oi2YwIw029SKQ+u4FEwxhjhJ+aqrt4W+NNup6j0USWxgdvjuJmM+51uDsGwRAAQuL5qJdfT8tGYjc4b0a9YXjeDN6fhEfv484psOCDQjp4NmdG3ioYk+eoVy5XvCtWPvw1fkyK71jXIYSEjPRCxFDsicAV3pJOJ8J1sWlp2SxJ2Nb21kZzGR5fC+PTE3ZXPt9Px2FIhv7jAACBENF5gyQTskPCqFWu6kvHT//AAQEPRSCAxXG7EyQSQLC1twNC3Iqx0BfXcfxE7xx8fQZ2OPbfHodHJ9H5OZ+MhL8EHj+DJOO3PALRcBz1h+HJWfD2KDo747MxsAB4jJ4tGD3jONRdPLxK2yl5d7nBAwARYSQE0rTo/NxLOiA4d1eJH19tdBc96xiwpm6VG+YnGYp9IXjcaSEEwl2J3/1ITOPWDYceXxs+BwAMnI36CCO+dCGKSMJBdyXsni3e8Vlw3gxPzoKjk+jkJO62IPKARc8nyYi+0g5a9sAGR8fBL7+w8UB4C3hGhVMKheKWow48FiDQfBo3mghj2UZwd0M7lLB7xvcSBxAAnM1GwJjwfezYWjGvl0u3NUjq0So7hARwLrx53OfCdWk6ZWxVo9GDGQg/Udh4Ep43g7fvo/MG63eFNwXZ5gnftbBjs0XUG0StTtxoxt2WCJYI2HMXuwDo+R4iqGddcddPDwPOReiy8QBAIIS1XM6obylhp4Td14WCBcSBcOcMobjVDosFmkzwxeLrbN6e2ChDHqNgxTljg2HU6YXNDnc9e39H3Rpok37PxSLq9KJGK2o0+HggAveyru65PzVXHmPQaIWtTnh8Fp412HgEkXfRQP28z8w6r/RML/mzqolUPNpXkmAicNEUM8uK+4N4OAozqWefQ1PC7u6CwABLEXe7YSaNTQP2d4ll3eKg4scauWOAAAvGJ5O40wvPm8AY0fVPp5ooPoLP5tFgFLW7cbMd9zrgL4GF30lk4+qDZPNl1Gj5v7yNzxt8Pr0sN4TnHm9QukehuI00WhwIwdnIZP1B3B/ouQwS4tm/i5Wwu4vXlLQa4nw8ihoO1jRiWfoNLbCfak5WACDGFzPW7QXHaUSplkmrmwJd67g7nUW9ftwbsNFQuFMQEQKhXu0Xwq7Ti88bbNgTgQvAvovENCD8bMN1KhuruE8jlBiA4dWcDYZRq0vTKYSJEnaKrw4Cc7FasF4XYayVS1xOnfsuihuQ8JZxt4MQIo5tfPc1DWgDu3M2mcXdPptMhLd6Kmbd90A0GPHFnE+mfDrm3hJY9L2cFoxA9XkqFLcU/4Y4ZONReHqODR3rhl7IfcV8aiXsFAghENEKJhziOD7YF9+JsLuY1bhio57wVrRc4q9fqlvharjvs8k07g34dAZRqFQd+nUmt8tmCz6bc3cOkQ/Pv2fiN44gCoXiljwrYj6bxGenmBCtkOffceW39vh8nTBCGBOKiIaJhjC9a7MnWJsmX1S9AIgPRkhd/fYFAB6BiNFC8OmMr1bffPgEEw1THWF6Oa7j7g98XesjGAgOgiEkri1dBxYJwUXk8/GYuyu1sFwXsQvYbM6GQ7GcQxRupOqkSzPRMKYI/2qq+TTUAKGYUEQozWSIbcuRjp/inZzHwzEbT/hiLiIfRHR95dmFeTVB+OJXXIy3ubyfH+35WR8WzeRIOk0dCxv6l87MzfShvE+IJuc9PLCzt2ZQJ0lSGZpJE8fGGkV3oIexRrFh0IRDMmmazH3jo3Gx/oP4dW7VJo3qconGFGGKqY7lrfgN2xJY3x6JBNa0h993YHz5oGkXr6T7rPkBOW2CAXAE/NrzCoIJf8lGAls2G0+E79+eDy/FRMNER4SsV5sHs1YklJg2thM0m6UJB+v644/YYUw0hDViOjSdp7kctm05hOCOzx9GCIAxiGOIYz6biuVMBEsEAhC/VttdaEHf5ws3GoyMr6u0k6sVNWgyR7MFkkxhjWJN29Cy/5scPwUHzhHj3F2K5ZyvFsAiJOLrvGEFCMAIQRAKL1DS7RphF4R8seSzmfBWwOONVn+Mie4QJ00TSWw7xLKxZT4VV1tMCCIUU2K8fGFsVYhpos/UHXbj/jA8a8Sdnlgu0SYNwhhjomNqYMMiToqm0iSRRJqGCUEEP/bBNhcfDbRKxXxxoJdLNJ0ilnUL51pP0FSWpLLEtrGhY01HDzepDOs6cRySTOi1qlEtE8u+k7ebbWmZtL5Vs17/gA1DLN2vfy7gonRYhKFYzNh0LIIliPhif3vVraghohHDpskszRdJKokJAfG1nc6X36RVyubeNk04D63qKKYG0U1iJUk6TRJJrBv3FGgWAlgMUSwCXyxnfLUA5iN8Xb8RAPBIhES4S+Gu+Mq7rXuNaBZNFWg2jx0HaxrWKMLkoZYaTAi2LGJbNJczduo0lXj8ETuCiIY1i2YKxuGh+eIFzWcxJZjc5V4BXzxUIgiE7wvXi07PosYZDAMQDAsA4BvVb4YhXy7ZZAqc39hHB18OsdMtvVwzXr3UazVimdg073DfdnlGIWYQRRBFUbsbN5qo2xKeKyJAIr7yKUIIA4AAFoswCFpda7umBNwXV6owEu5KLOYi8JCIN32C7ZReqem1LVrM03yeppOYPI0hVJhgOUlMLxXN7dpnXR6Zu4o6veD4lHW6YuVutlBiTHVsJWg6p1Wrxs62XikT28Kahgh99AML5WsJaDqll4t6qailksY3d1xhTIiT0uu7+t6uls/RpENsGxH6YJdeo9jQiWnSTNooF81a+S4WLrNWQRhbCBHT0Os1CML1ALuvqr7niHG2WMbnDfTuXTyMIObXObZgRDSi2zSdN/b2zR9e6bUq1iniAuDr+p1l+gRoOmXubVs79Yd+hKVmzdByxdjZ1qpV6tj3M/pcesSKlccm0/j8HBjjPLwczHOlshMcsVD4Pl+txMr7+jjLRw+YldS3d4wXh1qpSCyLmAYi9KG62jHBWNewrpOEY1TL9sHeU4jYYYp1g6RSen3L/vGVXi1hTcOU3sOobO75YuUzd4kwEr4v3IUIfWAB2sz+HqJYuCs2X3w2NLphwBdrBs0XzP0983CfJhzi2MTQ7/qUiyiCMBJBRNMprOuIYDYYoBlwFlzznpQJjJgJP+ArL+wObn8Rfy5AHAvfF54HUXiR6Ll6h4MxoRbN5PSdHfPFgV4t66UizaYxIfipDMPBGCFMHdv6QrGL8AM2nsTtLpuMRejDJhPVMMa6rWWL2lbN2N+zXhwY9Rp17Itt9JPwIwbApkmdDedabrJsEGI5WrlsHezptQrNZLSU85CJPIwxpZhSbJrWztbdbUnNahlrGnFso1oGxqXg+IoIgLSch4ixydQTIu738XSIGZGet198VDHGhGLdJMmUVqtar19ah3tE14GLr5sN+OHtoaVTjyB7RrFhkmRKL5fNg33zcI+mUgjje0j0A2N85XF3FfcHiHPhrSAOgEcgGLoizgKAEAeBIA7BD/jKu5V2RowJNiytVLZeHBjbWzThEFsWGDycXRGliBCi6zTpPPoaO3yhbTAh2DBIIkFzGb2Ql0s2Jnc+speGoQhD6qX5wuXLJfgem4z4cgos3OipZLHwfO6uaDLx1bpORllpOq3lszSRoEmHGMbdP0VcxDHEDFGCTVPLZoJ3R9F7xoPZRqVgnIkg5O6KmDpSfHmpgigScQiCXaNgMMZUx9SgiaxWrRoHe9arF1o+q2UzNOGgi3UVP5X2gCt2zBDHfOWJ+Ry8FbCN0tMYU5JM63u71g+vjJ26Ua/qxQIxTUwppuTx2zKsY1q3N68FI4SRphPHppm0lstquayWTj6osEMIE6N0HwNpjGIeFfPRYARCrOtZbi7sBDAOcYQQ0FQSGwbCZKMR55hgSrFhEMfW0ik9l8WmicRX90Vd3CC3ent800XEVMemSZIJms/p5aKWTl8UPNy1tuNcBKEIAurYMnSHhODLuQg2GTMIwLkII+H5wvPDbv/bB1FgSoltyeeLJhPUcbCuPWT3G8EI4ytukkcXsbsoBKYasUyasGkqcc+3eDQY8YUrVisII0AYwkAEi81CMkz4PndXIgijwdAol24s6xBGhGJDJ45FkwmaSNzNfveKshVTz2f53jYihE8maNhASGygaDkEgVitRMKORpNnPlrtG5YqiBmwGAl+nX0dxtQgTormi3q9bh3u2y8PaDJhPDuXxItHZuXywL8m7/9B4TDNZM2Xh86//6tRLmrptHLGlnIXmwZxbJpwaDJh1r+voohbeTSiwUj4AbFMrGmyFWMjSU0I1jRsGMS2ntdpx7/KVtumqaSezVj7u/f8LiaOzX0f/AAJjjoE4uC6OAtcxGCjSHg+9zxyC6WKGBGCTYPYNk06NJl4/CPLtMe4SGGMqXxazPvfuBjlYjwcxYWCVpzy0Zhr+qZhdMEhjkUYAeMg4OuPXi4Tpkks856PXeaG4tE4aLRIMrnh1heEgJiJMISYISGQ4gvpHsQ5Evz6kk2MMdGIYZFUSstn9VLRPtx7pudEQBRBGCIew2ajJjDGxEnolbK1V7f39773uwqvX8FywdSJadz/uvFs1CFbLJGmX5Z0403344Rgqj18E+tdVFLIQzMMYpvEce7/ihjlIpvO+WzBXZcvlng23OhdDIAYkyVGwNjtVP/Ti8rRJzGIljzyDcODOTVoBFOKblKoDrI9FmTlLHxDNvqiz/x+chmfohcLWJMuDHjjknBAApQ328bvYrj+iwjBBGONPv7SsW8qOvv1n5vsnnX9okFP8WuiA2NCECEPtW48Dy2D8Y3yjB/ov2dtSogRQeRh1AJN2DSbppkscRxEtJu8kjgIcTuxBmn8gvFTucpEPcufvy0EgBAAz3VE9wYqVSm0u+5G/vYZq8/pbGB1dyqe3kKJn/HAX7jw9oOLLt+HOU5imloqpWVSxLI2L7WXMZbvNtBAHqemAAHAuIgi9DBW+Cu2WPLFEnwfOLuBcRfViKZjSm7e6nHREIVAAOcQxxDFYad//8ceNDurt8d8Oocg2PCpuEid69pljFPxhcQGkba612d5QAiIYxEE3F2xhRsNRs/zlMgEoq4jqiG0UXQcACCM+HwRjyZhu6duqw8T/SKKRRSFHXVa7tG+Bi4U0HMenilfBPBQ7jkaNg1smUjfsPbxQ8uGW9oEAgDnIo4hiqP+SE2e+KoHRVqj+YFwV/5ZA1MN69o9tFiLmAGLRRBG7U7UbMetFp9NRBRu+trWNGKZxLGJaaCvadADhAAJDmEkVh5bLEFw4PzO7U6kjOACCR5PZvFwxIbj4PiYz6Yb+oohSrFpEtvGhqHSQF/uqyJY17CmY0YRFoC/bKQOAngkfJdPJ6zXD8+b1LbiyZQmHGIaF/4LcG8mpcgoFe9uySaORZJJslpCHMImeyjgfLmIzhpeMsm2KvFspmXSWNMQut9pCxgjgh++dXGd0eZMBKFYeXzpYk0DAPIwJV8YYfT8uny+38g6oEcylf2yWgNuPMbqVj4Cv3wvL10AAMawrt3w86DbaqvHGF87A1d7ZDsDmQYVKGbg+2y+vDCMoXcp7C5nEYkgFH7AXTc6b0VnjbjZEJ4LcXCDt5Rt0aRDzK/q+QCEEYAQEIZ86fL5Qlpvf60r3k1+s4wRxixstcPTRnTeiFttPhtvGrGjFJsGTdiqavuafaeuI91AsXadM6L0TxdoDlG7Q7IZrFG9VNDyOS2ZRHjtd3UP9UYIYcyXLtZ1rOtmtXwnIwpSabxYYH+FML7+oECIxSw6OUGc89lM7O9CrUIMA91z+QshmBK+dLFhWA/YC3kxQA2koStfumy2RBgDY5hqDzMQEiPmrqhtPYkac8UTQIiL0MNXuAPe0rIAgosg4MsVny8gZiKMsEbR/azDHxclC0wpcG5uVZ9SxA6EAM6Et2LDUXTeFCsPUYLpnU6pwxgjABB+IP1KwrNz1uvyxeTCEXHDH6IbJOFo6RSxra9aoAEQIB7zxTzu9hCl1LawZWFduw+LtZhBHEfNdnR6FjUbYjETvrvpdoRqxLJoIvHZsVGKX4WdZRHLhigAHiPxZeNTQAhx4EKEiE9G8XkDAbDJVC/kaTqF5M1697UjWFrMY4yphg0d63rY6lDbIraFdYMYmlH5Vp1HLJPmslqlLFaucBfIxxstEMGK9XvAmAgjiGPurohhSGOn+x2YRrBGsWlEnR5xbGKa2NCJrt+7oAEEAsKAT2dxpyeiiE2T1LERpQ/ReoAQJsSxtFwWGHvw2QkK9CzqvS+Gxt5k2bvFQesAAHHEZ7Oo0wXGiG0Ty5Sumfdd7CsAgcCmYdQqWNevyI9pj65LTjCIA76YRefnIghIMinXUHSnjqwYIQCIYmm+wAZ9PhsDD0Fajm24ppkGTaW0XNba3f76O4iFfDQM32lsOMK6gQ39PkYDXc6KZZMJHw35bAKRDzzaqHkTY6xrxDKfpdHa7ZYA02SCJNMQhhCHsEn6QTCxWsSdjvAD1ulGySSx7YuIHdxTVwPGGFGCNYqpJgcUEsemySRNJ2m6oaXTWjZ99d7xqnOSdIxqWaw84Xl8MsYLAptUk7GQewsZ1xfLZdRoYV2/zcTLZsXJGBNECDZ0YlvEsojj0GSCJBPByTnNpvVs5p5czQABCOGv4m4HopgkE8SysGncpBrp9m4YgjEhNJs1d7cR5wghpe0UtzOJ7yHrGIUIPNbtIC5Yq40M42KGOzxEThOAOAnxux9pMvl0hB0CAIa44KspRAEb9mX1DLofq30hQHAkhIgDiAMQ8U16ajA2TZpOfb2qk0WqLGL/f3vf2dxYkiQZESmehFYkqIvdPWr3bs/O7P7/b7hbu7Xdve3pLl3UIMRTmRn3AWBVzQwFwAIBgnxuNtZjYz1VQCIz0jOE++WJHQ9R6enNsYo8xKyDwbki5yJjkwFbZvvAxv36o0hJQfBg1f+VA30tKrGo13gydsloLrt6di4b8Xlury9QSBRqHWmYGw0IIlQeBgEFgWw2Za+jel3V3/Ls9qOJXbC/69IMiOzVoHj7dj4uwuwKyJwpMpeMzPkXlHo1/pW3GqahFKg1ao/iWNQbslmXW11vp8+7fbbO318JrWHr8hGfGnt1jkIiiRXFjVv3iRCy1XGThAKfAn8puv8lSqyZlRRJcfrJDC5RqtkA3Bp0T2YjLKJaQ629g93NKcVOk67owFlrM0hnAXs1EfuGxfFNSmSO8jkCoESS5MeiUnmkmdjf/GqGizGY5JsyEq5swyz63SUKhdIX1SqFQXn8Hyo7+qJWla2WGw5xeAXpPP1kzDZnW0Ax+VbqWqMiCSmUHmnPnNfl5aW9vLKjMWcZGysbdRGHj2gtVc06ImbdjqjWUHrAht29zTTTOjU7cIU1KWS4umNyR5IKSKBQ5IdUqZt6XV4N3GhiJ4ntdexwKJuNJ2c2X/dJPlpp3LhNehSQuChkp22vhy7NliMPW6LEeomdKzgzkI++5TNwfVJsycicnbkk3SzniZsRCl75zMnjmm1UQEFFtjqy1VwCv5l9d/v8Z61IBSKqi0ZLbfXE+i2rnztEGMhmQ2717NWVPTtFREZ8OCXMf0Oyed2iGsDW2ZydhaJwo6EdXNvzi+LzF7W9rftbnBeLZu90uwXWynpVNOoirtsRg8nY5vetzLfAwMDrXhZEYAJnnLNsDacJTybualB8+pxv9fTOtt7ZNlcD2agvffTk2e2TqRskEpvCWTPThi0FB0u8DCn1ZxOH2Ro29n7hZVn+ZD/aRO1HstXV+3uy2xavKXFFfiR7W/rwUO/2ZUnsHvbhDWSrqfpjc3KKfgBAABbm4XbPSi3NFeAsO8tZgtcX9uKs+PxR/LWh3xy65A/ka0BcNEGle11Zq8pmQzSabI2bMNtiYwQkmAFmSuacGM4mbjQwp19Qe3m7Wxwd2uuhS/aA4WmJ3fPUnX7RZgwlSkCpY/fyKB0gkdCi2lC7O/r4je51V++mt1ZiF4pORx8dqK0uxWG5Ix4idr5s1HSWFd2OaDTp4sTlE7AFg9mYrMbXTglr2eZQgMsTSkZ2cAnWTHVEXZK6NA2OFnNxFdWK7HXUzg44Z6xhk7Jj2BRN/ymrcw7AsAWYFogRXZaAs2AtWwtCiDj8gQbcjTVXKaldiRIlsdsYS0GSKD3yI9nr6aND/5djvd0T0WviN54vmw2911fNhgjKHjt4qObY5KJgx3pn25ycuNG1uTx342suxhsmb/qd1D67wuWA1povX0AIl6Tm/MI/PkIhFiIxslrxdndckjKzS1OXjnjmO+w2bVkA2AICMLpsbM9OcuvYWhSCPM/lhaxVX4OIN6+vIbREiRIlsXu0kYAmLxK1pur3/ePD8I8/iSh6Rb4LCOR5otHQ/W3ZrJeDb3Mx4e2et90zF5fm8spNUiBRFNPBCN5gKytXAFszOHV5Yk5P7GAAgLJWBRL+7vb8GTtvfwek4Cy35xfm8gStYTCbquk/VasxmRle2GTEppiqlwMDIkLpzlKiRImS2D0vx08kJElhVba6qt/XB3t6Z3vR2tNLeJI7x3nuktTlRbkv5ofutu3+LhcFMHOes8nZZFN6tHkkhhnAMlsuHNvcTYaodN6oZ63mtEDp7/bnTGeCtUjCnF8Vn77Yyws7uHDZmE26SUm7fxD+ZmPZpOZc0fs4DQIAJE8Fx4evKFqWKFGiJHbPPE2FJFEoVIHqbevjY+/nN/6bQ9V+jU9wNx4VHz8l//YfnB2QUsHRfrlB5jpytaq328epIh07QLSDSze5dsUEcAOnCPlGE92Zmd/Xu/cUhmwNSDknsQMA3esws+73zE9HXBTFu7fFySc7zsHxJs2X3Faz5nxivnwGxwBAlSh9+/71NNuVKFGiJHbP/gVKElUg4pra2wv+6c/Rv/xF1qqvM0zb8bB4+2566cpGDaAkdvMyGN3rJLUqECEAIBbvVGENmAQYN7Ysy8CO2dnJED99TK0FQtmoL/RHeFtdOxpzUZBSiRQuSdxkwGABN9tk3ZmMB2duMgQi1euYn9+Up6BEiRIlsVvjcBcCAJBAlCiUiOpUa8hu1zs+8o8P4n/+86tdG84Tc3HKzspux1wdlptlIQQHu26ScJ4zAwoJwHACnCdsixvLk43KVPHNf0xmry/ZGNFsmour/ORsIaM5Wa+BMUDksswOR5znbjKcqe+6qRuKg41L4LFhY61J7NlJ8fkk/3wy8TxZr73Ellz+u1nh8qSXKFESu+dYfEUkVCEFMUUVtb0t+31vb9d7c6Bet4kW29wlI2C255fmcpCfnOtu2RW+yNlr1L29HVSKfA8Dn+KKuTh3gwuXDNkZdmYj81TOuDwBdvbyylwNzPVwIWI3bbYDRE4zdk5UYnN6Zq8u3fXApWNXJGyz76WJN6sm69LEnJ1lv71FKQHgxRE7/qZuMjNuZy65XYkSJbF7drImSICCwli2urLX83469n859o+PZCX29/rwqoldAeysLezlpb0amOEQgBe6xV85vK2Ot9VJG7Wph2zebOR//T3/ndgUUKQAjjdQuJ/Zgs2cM+56YK8GdnCdfvjk72zDgqVqkFJUK/lOP3v7vvjtbfHxgz0/gyE7Z5jNxk5T5Pb8Iv/1d9KeeIGal/i9VTkwg+PSeaJEiVdP7GalT0QSgAKFBFy56/nUyhoJEFFqVAq1Jzs9td2T29v+8ZF/fBT/+Zen+/pIEkkCEsDKnYadZbbsLICbheYHpC4csLWjkbkaFGcX05HP8lAtBH9vBwBRSfI9VAqlJN+34xFnicszcBYcAzuA9SU/nGVngKeV0Ad3xXRO1rnJ2Fxe5V9OUKuMaFFBnPD4MPU9UatQ6JPvURgUlSqdn7nrK5fnbA04O6v2rWtZ2AE7dhZ4uj48F7G7HhSfPolaVW1387ML3W4ucVR/GjbXEDe+OhkjAZKo1EWlgr6HSiJRecZLbPyDBcW3exlxrbrbLKKqiCNUaoMydogogARKn4JYRBXUHiAC4Qrn8xGVRKVRKQpDigKKItFsqFZTtpqq11HNxtNJAyBJ0jEFMfo+EAGJ1el8MnOa2GQ87fSCeVIjU72uNLEXl8Wnzygo+/jF65eadotyuz6wI6XI92WzURzs2eHQDcduMuYs5zznIp85bzpeXUiZ9kixc1nqJiOXjMFkwIZnjOqBXeHy1J5fZL+/R6nI82BxpUN/ZzsTAgDI91Wrac4vzMWlHQzceOImCacpWwvWsnMrr1kjOMtFwUXh0olLRlBM2BUPfgp2xk1G5uysOGvbwdCl6dJih/DIj0UYo9YgJQq5Dm6HSAREotWS21uyXqMwQK3KA15i84cmNQUVEVXQ81EIIAG48pEunj4mmSoV2e3cb0wvn2NPGynyI9nuqa0exTEQIa2EIyMCESBS4FMQUBiIWk3WKqJepTAQYSjCYFGP80dM3VJUke0u1eooJSqFglZjiQTA9vIKz8/N4BzyhA0Dz+V2xVlqLi/zj58pDOUTsd4Xz+32d2F/N/3wyR0d2PHYXI/s9bW9HrrR2I7GbpKwKdhasG5lLk3MDOzAOju4Nqcn5vzUJcAGAOYiUpxn9uI8//0dBcGi47Hw3Zyst9XNPp+4gz07Gtnh2F4PzeDaXg3s9YjzjIuCjf07i+4nF2ZD4KJwk9QlE3t5ac/QXGcAxTy5T5eO4Qrs+YW9vnZJujTHahXIekt0OhRF5AfoKURag2odISCJes3b68tmXYSh97obkUu8kI4spUW9pXo9qlZRa1QKCWe9s7zK9ifLzlEYqIdsruSzE7QkgUJRGMluRx8eiGYdSaAQT3+bISACIhJiEIjApzAQtaqsVlah0IY3RWChqVKX/b7qdtHT5Olpn/XTX+EAwOb80tTrdFaz52d2cG6TfK4rvMjdcGTOL2yvw1lexoHH07ubXrTs04kdjexwZL8RO8PGsrPAq8rFMLNjcM5cXlG1QlFkz8/s4NJOrtgVD0Y0NoUdDs2XE9Npu8kEfqgZsTv9L/mXUzuZ2Ouhuby2o5HLMs4Nm69lUF7JyxMAkIvcJakdT8yXk5yITeESYlfcX5NltmAyl7IbDe144rJsSXGL0PNFs6l2+rLRoCikIFjBg/CuECriSHXbsl575V3IJZbWGzXbWuv7CNKTjYba25WtFgUeeh6SWGHY+aooZdk69LTe6t7fpPsMS7EEQlIQynZLH+ypbhuFQCFgBb0aeNNhpzV5CrUWQeDtbK3U00JqUa/r3R29v0uBT4F/fyl9eSk7AAY7HJqrazsYpP/+//L//HebDoDtHM8Iw8nEDq7dOOGidKGAZZiPdfMzSYEvqhWXppwXbCw7B+xW56w+HWx0zo7GaqtnLnbz397lv/6X+5BC7pjdA3LKznA6sVdX7nro0gyWJAEIANmHTxSGLkm/J7srnhBgYznPXZbnrSYqCc7ZsxM7GXI+hnsaGJiBLZvcpSlnOefFonIwd9Ep1P7M36/bkdUKReEKHoR3fRb0PFGJZbVSHuQSSyrjEdLC3G5ZyTREIqWpXlf9bd3fojAg30cpVt0Awgzs2DFKqdrN+5mJfGYtigBIKBVFkey0vf1dvbNFUqIUgKshdgCAy+loXpzWASAoLRt1vbcT/HQkopCiEJVenXtAnrsk4yxFre3lBXz5bb45SOOSxF0PbZJwYcpAtBwS8w+bMD87X/mMIQODy3I7mbjxZNJocJ6Zsy/WZA8OPLKzLktxOLDD0XJSU19Z79/O2K5hWRDAMTsH1mWtJhJyXuQAfMpsUr6vgcGxY0DLecbZTR15CSGL0PdFs6H6297OtmzURCVeF7FbU/ws8bJtPGddUrhYf9HXf/zwJ1CebNT1zpa/vyfiiMIAlVzDxPc0BYP4oFLS8+yxI1QKw0BUK8GrMXXgWbaQ0PdFJZaNuoijdQ2Zpr/+LuIKomC0D798nOOicGkKec7WLvGG4DUrufFNkXqh/tan0mXV63auM4Pr9D/qqDQiASLf75PBjk3hspTT9Enp/nqXxVmjzs6KLx07uHbDoR0JuMcoY9aUw2AtW8vWsXNLOSwkJfm+qESiVpH1WjmcXmI5z32E1ZUI7gvDDI+akVpaMBZidi/Xqv7h3vP/7ehZV9bFKxuV//q8QASiNUZn9DzUCoVEFA9vkumps4btElwBEP4+h7vOn2MqabHAl+JZa9pLBAU+ao3iRovn4aWwYA0bA0uhL89zTbSmMBTVClVi9PS8OYVZ88NSXy6ISIRrjRslAF6oOuH62B1bB8ZwYcAsGIqX3mOABBvCSUqRoWdlxXPzNGEG5vzsYm1nWQpUCr7J9tx/STlwjo0F535cVIy/zZKssjH1zg4zcIvcvlO9/RfKY0gplBKEmIfYTYdq2Rp2ll8usUMhyPdEJaYoQu0t3DHCS08wrzNulHiRGm43N8CamJ11rii4KNjaxRIH/HrVsUti96zSdd/vxXVuSiSaUbr5MhB84yC0vI+93lgCdpKY66G9uLLDIWf5vDECAejFZprNcOTS9EZeZK5hICCBJFanQ7n6U1sULk3taMyTCef5zXTLIs1DS7FmXXfXQomXbZiOgLimHWbHY3N+Zc4v3GQMzs7f0wVSoBCvUyK7tBQrsTTxRFi0I+05k5irQfHlNH//wZ6euWQM4OZkxCikt/3SJJrTdx/N1VXx8Yu9vOI8ZWf4IQaDUy8EPa3pi5e67+14Ys4ui/cfi8+f3eianZ2LYc36wRERy9hRYhPSduv5m7NPX8zFVf7hY/H+g726ZJPPp7kDKAQpReolB5+S2JV4LFd7lWnv9N0Hc3FVfD4p3r0356cuHc9bYiZE+dLiSH52bi4usvef8g8f7cWlyxN2ZqqB/kCEFZK0j76/ngnN1RC70bg4Oc3fvjOfP9nxNTsz76G54XZloClR4i64JDXnF+b9h+LDB3d9xbaY84ENUqDSqNXLC8glsSvxQ2XhNaXfmJ3hIuPRuDg5S397Ny0N80pahG2a2tHYjcbpf/01f/venp+68TWb7IESG94MdE81F+/iix8+ufEEHMPzrpvhtx+Cgbm4uMw/fMrff8x++91cnrOZFhz5odAqyQ9EtSrimHzvTtZ4cmYnyXTAgjcm48tsLeeFy/Lst7f57+/s6YkbX3ORPrRPEJAQBXr+TL9+KbcOs0sTc36Rv/8IxorLQf7lBIVc+xZCT4s4elCaocTfIft84vKc85yNu68GzwAI5Ong6OBJHvbOcZHZ0dicnWfvPqDnyZOzm/4BfGIfZsdFwXlRnJymv/5efPrsri9dPmFn5unfQRLk+SIKRRSS1ks4YHlmLi6zdx+BIf98QmGwzvOFgNN8v5QiDHS3UxK7Eo/u4ll8qPXRLeC2cOnEXJzn//UrOJv9/g4Jn9rrHQEBwaWpG0/ceFx8OTWfP9nRgIsUnHm4VxUJScB0tuA2TP7j1/Svv+fvPrCxz5y/3IyuTGdHnL0embNzc3Zmz8/s1QXYYlZ2f2CqQFIYi1ZLNOoU3G5rmH34nL57n3/45MaJK4rvPCSe/akwhrOc08ycnuXv3prrS2dS4IfqsEgoPJSa4piiUPie7rSXcmDceFi8ew/M+bsPFIXo+ett9JyWmEWj7h/sAa5fqWdTkH74ZC4ui4srezUwV4P7TOeYgRkQZbNhLq4q//O/P4HPQeHSCVxe5G8lOFd8OaXAX0Jj6DxwzmU5Z7kdDIq378zZF5dN7ZjdHHJpApWiKBT1iqxV9Q+b2jE7l0yKd+8TIfL3H9DzSOt1jsciohAopYhCvbPt0tzf3ymJXYl5xzvn53XTYfDlZewKlzNf2/y3wl6cYxCuZKAEAQDyzKWJSxLOEpenbFJm+3DZERFJACmU6q5e3fzzl8n/+b/p//5Xl+fPvtEdv6m9WOfS1E1GLhlxkbF9wDXrG4SiOBadjmzWxR1+1cXlVfqfvyb/+m92MJiaMSw2fLDGw2EKzjKe7pZ0wsVknvI0okDpiSAWlaqIo3sSmYu9vJx1yXXx8a0dXKL2UUmQct3dewgIqt8HY1S3BSWxmw/m8ip9+yF/96H48Kn4/NkNh/fpszkHRGp3B4VQvY6/u1wDN2ZnXDZhazlP7eUl/forSnnjqvfkEiczEe8sdenYZRO22XzyQAhIqDRF4VJY3Sx/mI2Lj+/ccIB+AGLdA2FIqBRqJer14J/+RIFfErsST2OMvswZVgZnp2IZduhcmqCUNxrJ/NQmoGALZ3I2ObBldnN0kk0PmiIdURiJep1C/9Z/xw5Hxecvxfu3Ls9W7R39uKWAG8GX6ZrYfJaRmpPrKy1qdb2zrbodiqM7GmiS4vyi+PjRXly4NOU85Q0hduAsm5xtAc7MRf2/ladD0WiKVlNUYvK85ZWGczu5dnmKJACnI+3r3kKI4Ngc7ru09I+eO1E1SezVwJycFh8/FR/e29HgfqVrRAJCc3XFefEU1qTsCjDOTgqXJ3itVrevnGNr2BTgCuCpbaCbS81B+eTHotEUtSrd66a64OcpXHLNRQpfVTzXyOumxE55bjxWWz07TqAsxZZYgZLlD1twTGMKAGTAlgv6Fsue7rKe9sk5y2xn2Ze5R0JQ+qLelN0t1d8SldstMjnPeTKxkyGb/JkXHGdLMRtzZmbHzgAvJiJF2hOthre/q7e78q41MZaT1I3HbjJyacJFthkZu6l2I1twlmGmOjnX/01Iiiuy05XdjqhWUevlKdg5tAU7xzhtwFkzrWNAAHDjkUtStqXN4PzqOcalqZsk00PB6fjurcUAwEhuknCWL18q8lscZmRmdmDylQ3HMjA4C+x4FnbcfAonksKqbPXU7q5qNZf5cHIWoAB2YGjtVhyMhIVCVaDnuSQBY0piV2JDZjeQp71D7AwCfk0TTW+s77NGX++wW//Hx/zLNy6D89NI8nzZ6njHR3pnW9buIjHGpSnnCdv8kR/sx7/a3H/C92s+W5AFySh6nmw1vcM93eve1T7P1ro8d0ni0oTz5Kba8vhvsZrF+XufmLlXBoUScVVu9VS3I6uVpU0VMEzNawENzA7IA195NduMk4nLcrCuDGnzID89Z2M5yzlNOUlcNnFFAsB3/RbT4j7n2VM1p87iMDIzsOGbGbGnPm6zv+Jb4XXuKgFJUamrnR19sCfbzeW0OtxwXJ7m5r/7OusJOwCIxM6gc5QmfIeNZ0nsSjzbmY0Zu+J7Rzl4kYmPhf7luQVmicJYdjr6YE/1OiKO75zzspadvXWwi3/40y73T3j8mpBAUii1aLRkq6ka9fvoi2OwDqwFZ9iZuwouz21xHpXKJkAkLxStlt7b0ds9Wa8+pbz5j37lH11JBAZga2dtFSXmzwRPA4U1YA2wuZ/VMAE4y5afqgjwXRyeP0o80d57SJRAoPJFs6X2d72DPdVseFvdJbt98mLR8qmOGzpEAmfYGLbu1vaVktiVKPEDTawkkSRVqrLb1rs7qtMSUXivLOALv+RQeCKsiVpD7fRls+HtbC/on/AiQUgSSFJcUd2Od7ind7ZlrQovf5i+pHSP6U3Er5OnPFfR8tWvMwIKFIr8SHY63sGef7gnm43XLFZRErsSJX6E2ClUnqhWZbft7fVVo37fHNYrEKNF6YlGS+/t6b2duWMrvvzxIpIkNVUqstf1D/fDX47h1QxVleYaixk8rEZP5IVtNRIoNEax7Lb9w/34v/3lla9ISexKlHikfyJJX8QN0Wip3V3V68p6bY7penzByUsgIasNtb2tj9/ovR3ZqJc3znSfUNwQtaY+OND9rVexLLhmK6oN3jCIZZ5zkfMFKBQFNVGt691dtb0lW41yYUpiV6LE41o6kIJY9nf08bH387HudZfZ0rF5vE6iDsiPZG9LH+z7P7/xdvtLbiPbyEuaAImCqtrZ93469n851jtbpRNDiRLLisNIhCqQ7a7eP/R+OfZ2+3c2w5TErkSJEg/pMRNFVX2wH/3LP3u7fb3dfdVLQpL8WDZaqt/XhwfBz8eq3Xz1DGaqgy+pUvOODuP/9T+8w33VbJbnp0SJJTkwEKAgL1Bbff8vfwz+9Ive7nnbvXJp5KqcR7+O7fCrU+54zDd+BmvF836MqdgZ/OMI6/cyW8wvotooAAWqgPyQglD/9JN3fOQd7qlW09/ffZXPZYlCodCi2pS9Lbm97f30xtvrv2pWh4gkp1qp6McURvrwyDs68Pb3dK+zDA+xjWrxvmtekx8VEvnZmvQsQ3Gcb4zCyjnieQyXhUIvEkEst7b0m0PvcN/rb801kzRdYccvmI2sithNL35+jayOmefzQvnGgta/376GmPkD1j3E3boXEK2QJKqAvEA0O2prW+5sewd7/tGB7rT/0dHlIa78IvriEXHaZVhvyv623t+fznvqrd6CrI5fUoBFEig81IGsTcnulnd04L05kM36K2J1D2/1xUUtnl0AYQAG59g5XhJL4KnXiyu53f1OqQqlJ4Kq6G6p/rbe3/PfHHo727JRm+uIMYN1zI5fRsZhLcRuls15tTv16wuM56N0X4WD1vyc4Kmp19z7nvnur8mOgTf88kZAocgPRbWhDw/9P/8x/Kc/qXZT1qqvNPM/fTd7oWh39eGB9+bQ/+lN8PNRcHSw8NX44hRfUAeiUpf9He+Xn4I//qx3+rrTWraV54arMiyq/jN7Zj6z3TJlBs4trSjBDI55gcD7CkEoPPJj0Wp7x2/8P/3Bf3OgO63wjz/Pb/3Kzk5/NSgzdo99vxJ6CoMAdYDue9M3vP3u9AL0QwwC0hru8FPfoMc7CIFSoueh56P0vpsW+4dXCCIgkR+S76GUSLTGoXeUknwPdUhIwI6dvXOoE2H6k1EQoKdRiFv+OIGgFPo+yuDOX/+Z3EPfNBpmne9IAoREqUSlLlot2Wl7x0fBz2/8o31/LpG2r96pinwfVQAkNqMlAf+2p3C6n0kgEkhF2kPty05X7e95R/ve/p6311+Q1QFKSZ6HfoB+gAhQ0IaEWr45m7NjC0RIEoREISmKRaMpW221t+MfH/lHB6rd9BbZKtPLC6VArVH5aLI748bz3jnoB6g1Crr9CypJykPhPTBAi4heiEFAgY+eBiF0u/mEt5WW6HvkB1xkaCW7W530eOb864U0DX1a3R76Fs1FSYlake/T7MY0twUK/pv0sO+jVvPelUKQp9EPyA8cMAHe6KXjs9xC07hDQAQoUEiUCj1fVGui3pBbPf/nN/7xobfbF3e4Ud8RdhR5Hvk++QHpwH0T+MWNyVlKjVKTH5CnUcp1EDshRBiKWk1UGmCm+vJ8F69DpdAPRVwRcYy+j1IAbPTTnVBK8jSFAcUVGlQA6VaZIgQEIiSiao3imDyNTxm/5jD61FSJRbXBWcrOfjMtue1Xo0pNVGtUrVIYola3HiQRBKJSEWGVmdfroPzAfU3ThneBQoCUIJUIAopjiiui1VTdtuq2Va+rex1/wauafI8qFVFpuDzdvNoiCRAClULtkdYUx6JWo3p9uhpqq6taDbW4IigqiVEoajW2FpXPecrsNqcghLObWHmoNQUhxRHFsajXZasp2y3VbalO+zGsbrrmWlEYiCAG54Bodf7rS4x/1TpF0a0XDwpJvo9hRON4yozvesciIkUVUa2JSkWEIS3NYPf2iD07p9U6AIAp2JpbkmcMAIxSUhCJSo1qNRFFqH70MtXtZqKViEJRrYhqzY2Gd9K1G/1nRKK4Inz/dvZ861MqDES14kY1lMplHlv7LPfVzfkiQqlAKfICqsQUV0S9KhoN2ayrdkv1urrXDg73FgvFgUdxJKpVV61xmoCQz/dKukO1D5VGpalWoygipdbRYycEhaGo10S9CdawMezcTDDiVmIXBCKOqVqhwEex2UO7uts2wxF6HkWRqMQuqoIQIAQg3Ra9CIlEvUFxRJ63hPffj2wdrUSlIppNTlK2Zkbsbo28iKJaFbWaqFVFGOJtm4ykpCigWlVU68zPWoETiVAIEBK1Jt9DzxONhuq05ZTSddq6237EPT0ldqJWEbUGFvmGNNvhTR5doNKoFQUBRRFFkey09VZP9XuqURfVSnC0/8i/QCkRRVSrCcecppxny/cyf8IJCUIi9DwMIxFHolGX7ZbqtGW7pVoN1f6heRoURFpTGFJcAQQQEoTYHN3a2c4R9TpF4e3ETgr0PYoiGldASFTylqj4NcLEsajXqFq56+m4xNsKPU9UYqrXgYhNcbsNK/OM2IWxqFZFvUbR7aFv4SjhaYoiqlZEo+4mY7jzBmRgAOeQSFSrGARz3hckJYWhqNbcJHGeh2nK1j7HfYU4FR4AqSjwMQhEtSo7bbnV1Z22bDZUqyGqlccpTJHviUos6jU7Gos8A6VmCZeNeWkTSoWeFvU6xdGtJ+LJmRN5nuq2vDdHFARsDFsLzt1BkBGlIN/HIFBbXdVqimWZ+K4PwvdFraJ2ttx4THEMQiAJoDtKsUSiXp8ayXv9dXZuiUpF7/bt1R9cloH9mrG77VdDpDgScSyqFdVr36oh5O1sqXbLOzqYtRs+T2LHswsVhEAhUGv0PPK1rNdkqynbTdmoq0Zddx/Z/y7rNX2w59KMi2JzejtwRuy0QqUo8CkMRRSJZl13O6rbFpVItx8//SriSG33vNHYDoec5Zznm7EyDECIRECEnqYwpCiUtapsNVWrIRt1Was+ep98fROmtZre33WTiZskKMVGEbvZzlHdjt7uURDcljXx9VbP+/ln0WyhFCAV0p2lWApD0airZl312qISP+VtpWW9pvd2gMGOxzC9sO7K2AmBYSDiSLZaqtsWYbCEwBvHqtNia1FrimM3Ht83m+IYCNVWT3Xb5M11V1IYqF7bvjmgasxpxnnO1j3HIiTirHiiJPk++j5VY9VuqXZLthqyWvmRjlVZraheB5jR922j7pJkw9w+EFEpVFJUq3q7d+uJeHJip9tNs7ONQpi9HXCWv5+iwFvqtiglai2rseq059Dxf+7wdrYAAI6PZBybwdG03no7qUUAJAoD3Wuv3edONWr+8SEF/izD6vjuJgQkX09bFmSreVfyRve3AFBt9QCeaymWb1p/phe2EKgkSinCkKJQxKEIwx+5rVWnHfzhZ1mvs7WbMzEw7azDWauokqQ1eZqiUMTxohWQW6JPreof7okodEnKxrDZhJXh7y+eaVOUJq0p8EUciiiiMFiK1IvutvhPv4hGjfNiuic3sBQbe9s9f/eWDLe/t2Mur1AKOxoDEYp7UiZInqIwFGEoahVVrz3lbdVykxSYVaflshysvWXclb9zANYaPS3iSDYb/t7Oj3+AqVqHiELdbdvR2GXZvdbKDIiiVvF2+3Pelf7+jh1PyPftaMzGsDH3xvb1l2JBECmFSpHvURyKOBZR+INS8LLRABKyWtX9LTsac1F8zTFvDLMThEJQ4KtOW93mZIMrm77Jz86BH5I2QATENfaWPe0KfDm9u6A5+8ezUv/Kzy4eVjxBAKQ5f7L85GxDXCXgRxJR963A6fkzVuS6b3jiqU9lfna+SaPTuKKVyU/PwPGtvSvPf30e1J7Izy7gnjaPxSPMSi+sJ/5g+dkFzNGZ8OjX5rM+cd/O11OF4m8BeeNmY/HhyIPlWHWJEiVKlChRosTLAJVLUKJEiRIlSpQoURK7EiVKlChRokSJEiWxK1GiRIkSJUqUKFESuxIlSpQoUaJEiRK34v8Dmx0MXGnGD4gAAAAASUVORK5CYII=";document.getElementById('logoImg').src=LOGO;document.getElementById('logoImg2').src=LOGO;</script>
+<script type="module">
+import * as THREE from 'three';
+import { Sky } from 'three/addons/objects/Sky.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+{
+const $ = id => document.getElementById(id);
+const loadEl = $('load');
+const setLoad = t => { loadEl.textContent = t; };
+const nextFrame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+const MOBILE = matchMedia('(pointer:coarse)').matches;
+const PI = Math.PI, H = PI / 2;
+
+/* ---------- Renderer / Szene ---------- */
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const PR = Math.min(devicePixelRatio, MOBILE ? 1.4 : 2); renderer.setPixelRatio(PR);
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.62;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xc4d2de, 700, 5200);
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.08, 9000);
+const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+/* ---------- Himmel & Licht ---------- */
+const sunDir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - 36), THREE.MathUtils.degToRad(38));
+function makeSky(scale) {
+  const s = new Sky(); s.scale.setScalar(scale);
+  const u = s.material.uniforms;
+  u.turbidity.value = 5.5; u.rayleigh.value = 1.35; u.mieCoefficient.value = 0.004; u.mieDirectionalG.value = 0.82;
+  u.sunPosition.value.copy(sunDir);
+  return s;
+}
+scene.add(makeSky(8000));
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envSc = new THREE.Scene(); envSc.add(makeSky(900));
+const ENV_OUT = pmrem.fromScene(envSc, 0, 1, 2000).texture;
+const ENV_IN = pmrem.fromScene(new RoomEnvironment(renderer), 0.03).texture;
+scene.environment = ENV_OUT;
+const hemi = new THREE.HemisphereLight(0xe9edf2, 0x6f6655, 0.42); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff0dc, 3.4);
+sun.position.copy(sunDir).multiplyScalar(320); sun.target.position.set(0, 0, 0);
+sun.castShadow = true;
+const SC = sun.shadow.camera; SC.left = -175; SC.right = 175; SC.top = 175; SC.bottom = -175; SC.near = 10; SC.far = 800;
+sun.shadow.mapSize.set(MOBILE ? 2048 : 4096, MOBILE ? 2048 : 4096);
+sun.shadow.bias = -0.00025; sun.shadow.normalBias = 0.04; sun.shadow.radius = 2;
+scene.add(sun, sun.target);
+
+/* ---------- Prozedurale Texturen ---------- */
+function rnd(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const R = rnd(7);
+function ctex(size, draw, tile = 1, srgb = true, h = size) {
+  const c = document.createElement('canvas'); c.width = size; c.height = h;
+  const g = c.getContext('2d'); draw(g, size, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  const tw = Array.isArray(tile) ? tile : [tile, tile];
+  t.repeat.set(1 / tw[0], 1 / tw[1]);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = ANISO;
+  return t;
+}
+function speck(g, w, h, n, lo, hi, a, sz) {
+  for (let i = 0; i < n; i++) { const v = lo + R() * (hi - lo) | 0; g.fillStyle = `rgba(${v},${v},${v},${a})`; const s = sz * (0.4 + R()); g.fillRect(R() * w, R() * h, s, s); }
+}
+function blotch(g, w, h, n, col, r0, r1) {
+  for (let i = 0; i < n; i++) { const x = R() * w, y = R() * h, r = r0 + R() * (r1 - r0); const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+}
+function normalFromHeight(hf, size, strength) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d');
+  const img = g.createImageData(size, size);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const dx = (hf((x + 1) % size, y) - hf((x - 1 + size) % size, y)) * strength;
+    const dy = (hf(x, (y + 1) % size) - hf(x, (y - 1 + size) % size)) * strength;
+    const l = Math.hypot(dx, dy, 1), i = (y * size + x) * 4;
+    img.data[i] = (-dx / l * .5 + .5) * 255; img.data[i + 1] = (dy / l * .5 + .5) * 255; img.data[i + 2] = (1 / l * .5 + .5) * 255; img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+const T = {};
+T.asphalt = ctex(512, (g, w, h) => { g.fillStyle = '#4a4c4f'; g.fillRect(0, 0, w, h); blotch(g, w, h, 50, 'rgba(25,25,28,.13)', 20, 110); blotch(g, w, h, 30, 'rgba(140,140,138,.06)', 10, 60); speck(g, w, h, 30000, 20, 120, .5, 1.6); speck(g, w, h, 2500, 150, 200, .35, 1.2); }, 6);
+T.paving = ctex(512, (g, w, h) => { g.fillStyle = '#a9a6a0'; g.fillRect(0, 0, w, h); const n = 8, s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n * 2; j++) { const v = 150 + R() * 30 | 0; g.fillStyle = `rgb(${v},${v - 3},${v - 8})`; g.fillRect(i * s + ((j % 2) * s / 2) % s + 2, j * s / 2 + 2, s - 4, s / 2 - 4); } speck(g, w, h, 9000, 90, 200, .25, 1.4); g.strokeStyle = 'rgba(70,68,64,.6)'; g.lineWidth = 3; }, 4);
+T.grass = ctex(512, (g, w, h) => { g.fillStyle = '#5d7337'; g.fillRect(0, 0, w, h); blotch(g, w, h, 60, 'rgba(120,140,60,.25)', 20, 90); blotch(g, w, h, 40, 'rgba(40,60,25,.25)', 20, 80); for (let i = 0; i < 26000; i++) { const v = R(); g.strokeStyle = v < .5 ? `rgba(${70 + R() * 50 | 0},${100 + R() * 50 | 0},${40 + R() * 20 | 0},.6)` : `rgba(${110 + R() * 40 | 0},${120 + R() * 40 | 0},${60 + R() * 30 | 0},.45)`; const x = R() * w, y = R() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R() - .5) * 3, y - 2 - R() * 4); g.stroke(); } }, 5);
+T.epoxy = ctex(512, (g, w, h) => { g.fillStyle = '#9da1a4'; g.fillRect(0, 0, w, h); blotch(g, w, h, 40, 'rgba(255,255,255,.05)', 30, 120); blotch(g, w, h, 30, 'rgba(0,0,0,.05)', 30, 120); speck(g, w, h, 5000, 120, 190, .18, 1.2); }, 8);
+T.polished = ctex(512, (g, w, h) => { g.fillStyle = '#7d7f80'; g.fillRect(0, 0, w, h); blotch(g, w, h, 70, 'rgba(255,255,255,.06)', 20, 120); blotch(g, w, h, 50, 'rgba(40,40,40,.08)', 20, 100); speck(g, w, h, 9000, 60, 200, .22, 1.6); g.strokeStyle = 'rgba(50,50,50,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 1); g.lineTo(w, 1); g.moveTo(1, 0); g.lineTo(1, h); g.stroke(); }, 6);
+T.carpetA = ctex(256, (g, w, h) => { g.fillStyle = '#3b3d41'; g.fillRect(0, 0, w, h); speck(g, w, h, 16000, 30, 110, .5, 1.2); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2); }, 0.6);
+T.carpetD = ctex(256, (g, w, h) => { g.fillStyle = '#1e1b1a'; g.fillRect(0, 0, w, h); speck(g, w, h, 18000, 10, 70, .55, 1.1); }, 1.2);
+function woodTex(base, dark, tile) { return ctex(512, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h); for (let i = 0; i < 160; i++) { const y = R() * h; g.strokeStyle = dark; g.globalAlpha = .08 + R() * .22; g.lineWidth = .5 + R() * 2.5; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 16) g.lineTo(x, y + Math.sin(x / 60 + i) * 3 + (R() - .5) * 1.5); g.stroke(); } g.globalAlpha = 1; }, tile); }
+T.oak = woodTex('#c49a68', '#6d4a28', 1.6);
+T.walnut = woodTex('#4a3224', '#1d120c', 1.4);
+T.parquet = ctex(512, (g, w, h) => { const n = 8, s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n * 4; j++) { const v = R(); g.fillStyle = `rgb(${66 + v * 22 | 0},${44 + v * 14 | 0},${30 + v * 10 | 0})`; g.fillRect(i * s, j * s / 4, s - 1, s / 4 - 1); } }, 2.4);
+T.cladH = (x) => { const p = (x % 64) / 64; return p < .2 ? 1 : p < .3 ? 1 - (p - .2) * 10 : p < .8 ? 0 : (p - .8) * 5; };
+T.clad = ctex(256, (g, w, h) => { for (let x = 0; x < w; x++) { const v = T.cladH(x); const c = 36 + v * 12 | 0; g.fillStyle = `rgb(${c},${c + 1},${c + 3})`; g.fillRect(x, 0, 1, h); } speck(g, w, h, 1500, 20, 70, .15, 1); }, 1);
+T.cladN = normalFromHeight((x) => T.cladH(x), 256, 3); T.cladN.repeat.set(1, 1);
+T.belt = ctex(256, (g, w, h) => { g.fillStyle = '#1a1b1d'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 32) { g.fillStyle = '#2c2e31'; g.fillRect(x, 0, 22, h); g.fillStyle = '#0d0d0e'; g.fillRect(x + 22, 0, 3, h); } }, 0.8);
+T.solar = ctex(256, (g, w, h) => { g.fillStyle = '#16233a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7c8aa0'; g.lineWidth = 1.2; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * w / 8, 0); g.lineTo(i * w / 8, h); g.stroke(); } for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(0, i * h / 4); g.lineTo(w, i * h / 4); g.stroke(); } g.strokeStyle = '#ccd'; g.lineWidth = 4; g.strokeRect(0, 0, w, h); }, [2, 1]);
+T.screen = ctex(512, (g, w, h) => { g.fillStyle = '#0f1620'; g.fillRect(0, 0, w, h); g.fillStyle = '#1b2533'; g.fillRect(0, 0, w, 34); g.fillStyle = '#d7303a'; g.fillRect(12, 10, 70, 14); for (let r = 0; r < 7; r++) { g.fillStyle = r % 2 ? '#16202c' : '#121b26'; g.fillRect(12, 50 + r * 26, 230, 24); g.fillStyle = '#9fb3c8'; g.fillRect(20, 58 + r * 26, 60 + R() * 120, 6); } g.strokeStyle = '#3fb6ff'; g.lineWidth = 3; g.beginPath(); for (let x = 0; x < 230; x += 10) g.lineTo(265 + x, 200 - Math.sin(x / 30) * 40 - x * .35 - R() * 15); g.stroke(); g.fillStyle = '#d7303a'; for (let i = 0; i < 8; i++) { const bh = 20 + R() * 60; g.fillRect(270 + i * 27, 290 - bh, 18, bh); } }, [0.58, 0.34], true, 300);
+T.art = ctex(512, (g, w, h) => { g.fillStyle = '#efece6'; g.fillRect(0, 0, w, h); g.fillStyle = '#141414'; g.fillRect(40, 60, 260, 230); g.fillStyle = '#d7303a'; g.beginPath(); g.arc(330, 170, 110, 0, 7); g.fill(); g.fillStyle = '#7c7c7c'; g.fillRect(250, 240, 200, 26); g.strokeStyle = '#141414'; g.lineWidth = 6; g.beginPath(); g.moveTo(60, 320); g.bezierCurveTo(200, 250, 300, 330, 470, 280); g.stroke(); }, [1.6, 1.1], true, 352);
+T.books = ctex(512, (g, w, h) => { g.fillStyle = '#20160f'; g.fillRect(0, 0, w, h); const shelf = h / 5; const cols = ['#5a1e1e', '#2a2f3a', '#6b5a3c', '#1f3328', '#8a7b5e', '#3c2a22', '#b8b0a0', '#202020']; for (let r = 0; r < 5; r++) { let x = 4; while (x < w - 8) { const bw = 6 + R() * 12, bh = shelf * (0.62 + R() * .3); g.fillStyle = cols[R() * cols.length | 0]; g.fillRect(x, r * shelf + shelf - bh - 6, bw, bh); x += bw + 1; } g.fillStyle = '#3a2618'; g.fillRect(0, r * shelf + shelf - 6, w, 6); } }, [2, 2]);
+T.fence = ctex(128, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = '#1b1c1e'; g.lineWidth = 3; for (let x = 0; x <= w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y <= h; y += 64) { g.lineWidth = 5; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } }, [0.5, 1]);
+T.brush = ctex(256, (g, w, h) => { for (let x = 0; x < w; x++) { const v = R(); g.fillStyle = (x % 64 < 32) ? `rgb(${170 + v * 50 | 0},${25 + v * 20 | 0},${30 + v * 20 | 0})` : `rgb(${25 + v * 25 | 0},${25 + v * 25 | 0},${28 + v * 25 | 0})`; g.fillRect(x, 0, 1, h); } speck(g, w, h, 4000, 0, 255, .15, 1.5); }, 1);
+T.fields = ctex(2048, (g, w, h) => {
+  const pal = ['#7d8c45', '#96a052', '#a89c5e', '#6e7e3b', '#8b7a52', '#9fae5c', '#c2b06a', '#5f7434', '#7a6a48'];
+  g.fillStyle = '#7a8a44'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 420; i++) {
+    const x = R() * w, y = R() * h, fw = 40 + R() * 160, fh = 30 + R() * 120, a = (R() - .5) * .5;
+    g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = pal[R() * pal.length | 0]; g.fillRect(-fw / 2, -fh / 2, fw, fh);
+    g.globalAlpha = .18; g.strokeStyle = R() < .5 ? '#3d4a22' : '#d8cf9a'; g.lineWidth = 1; for (let s = -fw / 2; s < fw / 2; s += 3) { g.beginPath(); g.moveTo(s, -fh / 2); g.lineTo(s, fh / 2); g.stroke(); } g.restore();
+  }
+  for (let i = 0; i < 70; i++) { blotch(g, w, h, 1, 'rgba(38,58,32,.85)', 12, 40); }
+}, 1);
+T.fields.repeat.set(1, 1);
+
+/* ---------- Materialien ---------- */
+function M(o, interior) { const m = new THREE.MeshStandardMaterial(o); if (interior) { m.envMap = ENV_IN; m.envMapIntensity = o.envMapIntensity ?? 0.85; } else m.envMapIntensity = o.envMapIntensity ?? 0.55; return m; }
+const RED = 0xd7303a;
+let _hw; function HW() { if (!_hw) { _hw = new THREE.TextureLoader().load('../tex/hardwood2_diffuse.jpg'); _hw.wrapS = _hw.wrapT = THREE.RepeatWrapping; _hw.repeat.set(.8, .8); _hw.colorSpace = THREE.SRGBColorSpace; _hw.anisotropy = ANISO; } return _hw; }
+const MAT = {
+  asphalt: M({ map: T.asphalt, roughness: .92 }),
+  paving: M({ map: T.paving, roughness: .85 }),
+  grass: M({ map: (() => { const t = new THREE.TextureLoader().load('../tex/grasslight-big.jpg'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(.22, .22); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; return t; })(), color: 0xb8c4a8, roughness: 1 }),
+  concrete: M({ color: 0xb4b2ad, roughness: .85 }),
+  curb: M({ color: 0xc9c6bf, roughness: .8 }),
+  paint: M({ color: 0xf2f2ee, roughness: .7 }),
+  paintY: M({ color: 0xf0c419, roughness: .6 }, true),
+  paintR: M({ color: RED, roughness: .6 }),
+  clad: M({ map: T.clad, normalMap: T.cladN, normalScale: new THREE.Vector2(.9, .9), color: 0xffffff, roughness: .55, metalness: .45 }),
+  red: M({ color: RED, roughness: .38, metalness: .2 }),
+  alu: M({ color: 0x1c1d1f, roughness: .35, metalness: .75 }),
+  slab: M({ color: 0x2a2b2d, roughness: .5, metalness: .3 }),
+  roof: M({ color: 0x8d8f91, roughness: .9 }),
+  solar: M({ map: T.solar, roughness: .2, metalness: .5 }),
+  steel: M({ color: 0xa7abaf, roughness: .35, metalness: .85 }),
+  dark: M({ color: 0x232426, roughness: .6, metalness: .3 }),
+  glassF: new THREE.MeshPhysicalMaterial({ color: 0x4f6774, metalness: .65, roughness: .03, transparent: true, opacity: .52, envMapIntensity: 1.5, side: THREE.DoubleSide, depthWrite: false }),
+  glassSky: new THREE.MeshPhysicalMaterial({ color: 0xcfe0ea, metalness: .3, roughness: .1, transparent: true, opacity: .3, side: THREE.DoubleSide, depthWrite: false }),
+  glassIn: M({ color: 0xe3ecef, metalness: .3, roughness: .03, transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.2 }, true),
+  epoxy: M({ map: T.epoxy, roughness: .32, metalness: .05 }, true),
+  belt: M({ map: T.belt, roughness: .7 }, true),
+  steelIn: M({ color: 0xb9bcc0, roughness: .3, metalness: .85 }, true),
+  darkIn: M({ color: 0x1e1f21, roughness: .5, metalness: .4 }, true),
+  tunnel: M({ color: 0xe9ebec, roughness: .35, metalness: .2 }, true),
+  machine: M({ color: 0xf2f2f2, roughness: .4, metalness: .1 }, true),
+  studio: M({ color: 0xffffff, roughness: 1, emissive: 0xffffff, emissiveIntensity: .25 }, true),
+  rackUp: M({ color: RED, roughness: .45, metalness: .3 }, true),
+  rackBeam: M({ color: 0x3a3c40, roughness: .45, metalness: .5 }, true),
+  polished: M({ map: T.polished, roughness: .22, metalness: .05, envMapIntensity: 1 }, true),
+  ceilBlack: M({ color: 0x141415, roughness: .9 }, true),
+  duct: M({ color: 0xa9adb1, roughness: .3, metalness: .9 }, true),
+  led: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff6ea, emissiveIntensity: 2.4 }),
+  oak: M({ map: HW(), color: 0xd9c2a6, roughness: .45 }, true),
+  walnut: M({ map: HW(), color: 0x55382a, roughness: .35 }, true),
+  parquet: M({ map: HW(), color: 0x7a5640, roughness: .3 }, true),
+  black: M({ color: 0x161617, roughness: .45, metalness: .2 }, true),
+  leather: M({ color: 0x151515, roughness: .38 }, true),
+  cognac: M({ color: 0x6b3a1f, roughness: .42 }, true),
+  fabric: M({ color: 0x5b5d60, roughness: .95 }, true),
+  carpetA: M({ map: T.carpetA, roughness: 1 }, true),
+  carpetD: M({ map: T.carpetD, roughness: 1 }, true),
+  rug: M({ color: 0x4a4644, roughness: 1 }, true),
+  wallW: M({ color: 0xecebe7, roughness: .92 }, true),
+  wallDark: M({ color: 0x3a332e, roughness: .8 }, true),
+  walnutWall: M({ map: HW(), color: 0x4a3024, roughness: .4 }, true),
+  core: M({ color: 0x9c9a96, roughness: .9 }, true),
+  brushed: M({ color: 0xc4c7ca, roughness: .25, metalness: .9 }, true),
+  screen: new THREE.MeshStandardMaterial({ map: T.screen, emissiveMap: T.screen, emissive: 0xffffff, emissiveIntensity: .9, roughness: .2 }),
+  curtain: M({ color: 0x1c1c22, roughness: .95, side: THREE.DoubleSide }, true),
+  art: M({ map: T.art, roughness: .8 }, true),
+  books: M({ map: T.books, roughness: .85 }, true),
+  brass: M({ color: 0xc9a14a, roughness: .22, metalness: 1 }, true),
+  leaf: M({ color: 0x3d6b34, roughness: .8 }, true),
+  pot: M({ color: 0x1b1b1c, roughness: .6 }, true),
+  person: M({ color: 0x2b2d31, roughness: .8 }, true),
+  personW: M({ color: 0xd9dde2, roughness: .8 }, true),
+  personB: M({ color: 0x1f2a40, roughness: .8 }, true),
+  personR: M({ color: 0xb8262f, roughness: .7 }, true),
+  skin: M({ color: 0xc8a38a, roughness: .7 }, true),
+  bottle: M({ color: 0x8a4a14, roughness: .1, metalness: .2, transparent: true, opacity: .85 }, true),
+  nWhite: M({ color: 0xd9dad8, roughness: .8 }),
+  nGrey: M({ color: 0x9fa3a6, roughness: .75, metalness: .2 }),
+  nDark: M({ color: 0x55595d, roughness: .7, metalness: .3 }),
+  nRoofRed: M({ color: 0x9a4a3a, roughness: .85 }),
+  nWood: M({ color: 0xb18a5e, roughness: .8 }),
+  fence: M({ map: T.fence, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .6, metalness: .4 }),
+  pin: new THREE.MeshStandardMaterial({ color: RED, emissive: RED, emissiveIntensity: .8 }),
+  white: M({ color: 0xffffff, roughness: .5 }, true),
+};
+MAT.studioLight = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.4 });
+MAT.ledRed = new THREE.MeshStandardMaterial({ color: RED, emissive: RED, emissiveIntensity: 1.6 });
+const NOSHADOW = new Set(['glassF', 'glassSky', 'glassIn', 'led', 'paint', 'paintY', 'paintR', 'studioLight', 'ledRed', 'screen', 'curtain', 'rug', 'grass', 'asphalt', 'paving', 'epoxy', 'polished', 'carpetA', 'carpetD', 'parquet', 'fence', 'belt']);
+
+/* ---------- Geometrie-Baukasten (alles wird pro Material zusammengefasst) ---------- */
+const BK = {};
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1);
+function put(key, g, x, y, z, ry = 0, rx = 0, rz = 0) {
+  _e.set(rx, ry, rz, 'YXZ'); _q.setFromEuler(_e); _p.set(x, y, z); _m.compose(_p, _q, _s); g.applyMatrix4(_m);
+  (BK[key] || (BK[key] = [])).push(g);
+}
+const BOXUV = (w, h, d) => [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+function box(key, w, h, d, x, y, z, ry = 0, rx = 0) {
+  const g = new THREE.BoxGeometry(w, h, d); const uv = g.attributes.uv; const dm = BOXUV(w, h, d);
+  for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dm[f][0], uv.getY(k) * dm[f][1]); }
+  put(key, g, x, y + h / 2, z, ry, rx);
+}
+function cyl(key, r, h, x, y, z, seg = 16, rx = 0, rz = 0, r2 = r) {
+  const g = new THREE.CylinderGeometry(r2, r, h, seg); const uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2 * PI * r, uv.getY(i) * h);
+  if (rx || rz) put(key, g, x, y, z, 0, rx, rz); else put(key, g, x, y + h / 2, z);
+}
+function plane(key, w, d, x, y, z) { const g = new THREE.PlaneGeometry(w, d); g.rotateX(-H); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w, uv.getY(i) * d); put(key, g, x, y, z); }
+function vplane(key, w, h, x, y, z, ry) { const g = new THREE.PlaneGeometry(w, h); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w, uv.getY(i) * h); put(key, g, x, y + h / 2, z, ry); }
+function sph(key, r, x, y, z, sx = 1, sy = 1, sz = 1, seg = 10) { const g = new THREE.SphereGeometry(r, seg, Math.max(6, seg * .7 | 0)); g.scale(sx, sy, sz); put(key, g, x, y, z); }
+function flush() {
+  for (const k in BK) {
+    const geo = mergeGeometries(BK[k], false);
+    if (!geo) { console.warn('merge failed', k); continue; }
+    const mesh = new THREE.Mesh(geo, MAT[k]); mesh.name = k; MAT[k].name = k;
+    mesh.castShadow = !NOSHADOW.has(k); mesh.receiveShadow = true;
+    mesh.matrixAutoUpdate = false;
+    if (k.startsWith('glass')) mesh.renderOrder = 2;
+    scene.add(mesh);
+    BK[k].forEach(g => g.dispose()); delete BK[k];
+  }
+}
+/* Kollisionen: je Etage AABB-Liste [x0,x1,z0,z1] */
+const COL = [[], [], [], [], []];
+const col = (f, x0, x1, z0, z1) => COL[f].push([Math.min(x0, x1), Math.max(x0, x1), Math.min(z0, z1), Math.max(z0, z1)]);
+const solid = (key, w, h, d, x, y, z, f) => { box(key, w, h, d, x, y, z); if (f != null) col(f, x - w / 2, x + w / 2, z - d / 2, z + d / 2); };
+function wallX(key, z, x0, x1, y0, h, t, f, gaps = []) {
+  let cur = x0;
+  const seg = (a, b) => { if (b - a < 0.01) return; box(key, b - a, h, t, (a + b) / 2, y0, z); if (f != null) col(f, a, b, z - t / 2, z + t / 2); };
+  for (const [a, b, gh] of [...gaps].sort((p, q) => p[0] - q[0])) { seg(cur, a); if (gh != null && gh < h) box(key, b - a, h - gh, t, (a + b) / 2, y0 + gh, z); cur = b; }
+  seg(cur, x1);
+}
+function wallZ(key, x, z0, z1, y0, h, t, f, gaps = []) {
+  let cur = z0;
+  const seg = (a, b) => { if (b - a < 0.01) return; box(key, t, h, b - a, x, y0, (a + b) / 2); if (f != null) col(f, x - t / 2, x + t / 2, a, b); };
+  for (const [a, b, gh] of [...gaps].sort((p, q) => p[0] - q[0])) { seg(cur, a); if (gh != null && gh < h) box(key, t, h - gh, b - a, x, y0 + gh, (a + b) / 2); cur = b; }
+  seg(cur, z1);
+}
+/* Glaswände mit Profilen */
+function glassX(z, x0, x1, y0, h, f, gaps = [], fk = 'black', gk = 'glassIn', step = 1.25, prof = .05) {
+  wallX(gk, z, x0, x1, y0, h, .02, f, gaps.map(g => [g[0], g[1], g[2] ?? 2.3]));
+  for (let x = x0; x <= x1 + .01; x += step) { if (gaps.some(g => x > g[0] + .01 && x < g[1] - .01)) continue; box(fk, prof, h, prof * 1.6, x, y0, z); }
+  for (const g of gaps) { box(fk, prof, h, prof * 1.6, g[0], y0, z); box(fk, prof, h, prof * 1.6, g[1], y0, z); box(fk, g[1] - g[0], prof, prof * 1.6, (g[0] + g[1]) / 2, y0 + (g[2] ?? 2.3), z); }
+  box(fk, x1 - x0, prof, prof * 1.6, (x0 + x1) / 2, y0 + h - prof, z); box(fk, x1 - x0, prof, prof * 1.6, (x0 + x1) / 2, y0, z);
+}
+function glassZ(x, z0, z1, y0, h, f, gaps = [], fk = 'black', gk = 'glassIn', step = 1.25, prof = .05) {
+  wallZ(gk, x, z0, z1, y0, h, .02, f, gaps.map(g => [g[0], g[1], g[2] ?? 2.3]));
+  for (let z = z0; z <= z1 + .01; z += step) { if (gaps.some(g => z > g[0] + .01 && z < g[1] - .01)) continue; box(fk, prof * 1.6, h, prof, x, y0, z); }
+  for (const g of gaps) { box(fk, prof * 1.6, h, prof, x, y0, g[0]); box(fk, prof * 1.6, h, prof, x, y0, g[1]); box(fk, prof * 1.6, prof, g[1] - g[0], x, y0 + (g[2] ?? 2.3), (g[0] + g[1]) / 2); }
+  box(fk, prof * 1.6, prof, z1 - z0, x, y0 + h - prof, (z0 + z1) / 2); box(fk, prof * 1.6, prof, z1 - z0, x, y0, (z0 + z1) / 2);
+}
+
+/* ---------- Schilder (Canvas-Text) ---------- */
+function signTex(lines, w, h, o = {}) {
+  const ppm = o.ppm || 180; const cw = Math.min(2048, Math.round(w * ppm)), ch = Math.min(1024, Math.round(h * ppm));
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d');
+  g.fillStyle = o.bg || '#111'; g.fillRect(0, 0, cw, ch);
+  if (o.bar !== false) { g.fillStyle = o.accent || '#d7303a'; if (o.barLeft) g.fillRect(0, 0, ch * .08, ch); else g.fillRect(0, ch - ch * .08, cw, ch * .08); }
+  g.fillStyle = o.fg || '#fff'; g.textBaseline = 'middle'; g.textAlign = o.align || 'center';
+  const L = Array.isArray(lines) ? lines : [lines];
+  const sizes = L.map((_, i) => i === 0 ? (o.size || .62) : (o.size2 || .3));
+  const tot = sizes.reduce((a, b) => a + b, 0);
+  let y = ch * (1 - tot * .82) / 2 - ch * .02;
+  L.forEach((t, i) => {
+    const fs = ch * sizes[i] * .82; g.font = `${i === 0 ? 800 : 600} ${fs}px "Barlow Condensed", Barlow, sans-serif`;
+    g.fillStyle = i === 0 ? (o.fg || '#fff') : (o.fg2 || '#cfcfd2');
+    let s = fs; while (g.measureText(t).width > cw * .9 && s > 8) { s *= .92; g.font = `${i === 0 ? 800 : 600} ${s}px "Barlow Condensed", Barlow, sans-serif`; }
+    const x = o.align === 'left' ? cw * .07 : cw / 2;
+    g.fillText(t, x, y + fs * .5); y += fs * 1.0;
+  });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; return t;
+}
+function sign(lines, w, h, x, y, z, ry = 0, o = {}) {
+  const tex = signTex(lines, w, h, o);
+  const m = new THREE.MeshStandardMaterial({ map: tex, roughness: .5, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: o.glow ?? .35 });
+  if (o.interior !== false) { m.envMap = ENV_IN; m.envMapIntensity = .4; }
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); mesh.position.set(x, y, z); mesh.rotation.y = ry; scene.add(mesh);
+  if (o.double) { const b = mesh.clone(); b.rotation.y = ry + PI; b.position.x -= Math.sin(ry) * .02; b.position.z -= Math.cos(ry) * .02; scene.add(b); box('black', w + .06, h + .06, .05, x - Math.sin(ry) * .01, y - h / 2 - .03, z - Math.cos(ry) * .01, ry); }
+  return mesh;
+}
+
+/* ---------- Logo ---------- */
+const logoTex = new THREE.TextureLoader().load(window.LOGO); logoTex.colorSpace = THREE.SRGBColorSpace; logoTex.anisotropy = ANISO;
+const LOGO_AR = 840 / 245;
+function logoPanel(w, x, y, z, ry, glow = .55) {
+  const h = w / LOGO_AR;
+  const m = new THREE.MeshStandardMaterial({ map: logoTex, emissive: 0xffffff, emissiveMap: logoTex, emissiveIntensity: glow, roughness: .45 });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); mesh.position.set(x, y + h / 2, z); mesh.rotation.y = ry; scene.add(mesh);
+  box('black', w + .5, h + .5, .25, x - Math.sin(ry) * .14, y - .25, z - Math.cos(ry) * .14, ry);
+  return h;
+}
+
+/* ---------- Konstanten / Layout Sindelfingen (Meter; x = Osten, z = Süden) ---------- */
+const GL = -3.4;                                                  // Niveau Weiherstraße / Parkdeck unten
+const NB = { x0: -61, x1: 5.7, z0: -46.6, z1: -15, h: 7.5 };      // Nordhalle → Aufbereitung
+const OBI = { x0: -34, x1: 2.8, z0: -9.7, z1: 29.5, hN: 9.5, hS: 16 }; // Verkaufshalle (Pultdach)
+const LOW = { x0: -34, x1: 2.8, z0: 29.5, z1: 45.5, h: 6 };       // flacher Südteil → Beratung
+const ANX = { x0: -45.5, x1: -34, z0: -14.5, z1: 45.5, h: 5.2 };  // Anbau West
+const ANN = { x0: -45.5, x1: 2.8, z0: -14.5, z1: -9.7, h: 5.2 };  // Anbau Nord
+const DECK = { x0: 6, x1: 57, z0: -20.5, z1: 46.6 };
+const CAN = { x0: 6.3, x1: 23.5, z0: 2, z1: 38 };
+const YARD = { x0: 11.4, x1: 57, z0: -46.6, z1: -20.5 };
+const BLK = { x0: -34, x1: -12, z0: 18.5, z1: 29.2 };             // Haus-in-Haus Bürotrakt
+const LV = [0, 3.4, 6.8, 10.2, GL], ROOF = 13.6;
+const FLOORNAMES = ['Erdgeschoss · Verkauf', '1. OG · Einkauf', '2. OG · Führungsetage', '3. OG · Chefetage', 'Parkdeck · untere Ebene'];
+const roofY = z => OBI.hN + (OBI.hS - OBI.hN) * (z - OBI.z0) / (OBI.z1 - OBI.z0);
+const onUpper = (x, z) => !(z > DECK.z1) && !(x > DECK.x1 && z > -32);
+const inLower = (x, z) => (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) || (z >= DECK.z1 && z < 74 && x > -140 && x < 140) || (x >= DECK.x1 && x < 95 && z > -31.5 && z < 74);
+
+/* ---------- Autos ---------- */
+const CARTYPES = [
+  { n: 'kombi', L: 4.75, W: 1.84, gy: .3, wr: .34, wb: 2.85, hood: .93, trunk: 1.02, belt: .98, roof: 1.47, cf: .95, rf: .12, rr: -1.95, cr: -2.2 },
+  { n: 'suv', L: 4.62, W: 1.9, gy: .4, wr: .38, wb: 2.75, hood: 1.12, trunk: 1.16, belt: 1.13, roof: 1.69, cf: .98, rf: .22, rr: -1.72, cr: -2.08 },
+  { n: 'kompakt', L: 4.2, W: 1.8, gy: .3, wr: .32, wb: 2.62, hood: .9, trunk: 1.0, belt: .96, roof: 1.47, cf: .86, rf: .05, rr: -1.4, cr: -1.92 },
+  { n: 'limo', L: 4.85, W: 1.85, gy: .28, wr: .34, wb: 2.92, hood: .9, trunk: .99, belt: .96, roof: 1.43, cf: 1.0, rf: .12, rr: -.92, cr: -1.55 },
+];
+function colorize(g, hex) { const c = new THREE.Color(hex); const n = g.attributes.position.count; const a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; }
+function tbox(w, h, d, x, y, z, rz = 0) { const g = new THREE.BoxGeometry(w, h, d); g.rotateZ(rz); g.translate(x, y, z); return g; }
+function makeCarGeo(t) {
+  const hx = t.L / 2, ax = t.wb / 2, ar = t.wr + .07, wy = t.wr;
+  const s = new THREE.Shape();
+  s.moveTo(-hx + .1, t.gy);
+  s.lineTo(-ax - ar, t.gy); s.lineTo(-ax - ar, wy); s.absarc(-ax, wy, ar, PI, 0, true); s.lineTo(-ax + ar, t.gy);
+  s.lineTo(ax - ar, t.gy); s.lineTo(ax - ar, wy); s.absarc(ax, wy, ar, PI, 0, true); s.lineTo(ax + ar, t.gy);
+  s.lineTo(hx - .12, t.gy); s.quadraticCurveTo(hx + .02, t.gy + .05, hx + .02, t.gy + .25);
+  s.lineTo(hx, t.hood - .2); s.quadraticCurveTo(hx - .02, t.hood, hx - .3, t.hood);
+  s.lineTo(t.cf, t.belt); s.lineTo(t.cr, t.belt);
+  s.lineTo(-hx + .18, t.trunk); s.quadraticCurveTo(-hx - .02, t.trunk, -hx - .02, t.trunk - .22);
+  s.lineTo(-hx, t.gy + .2); s.quadraticCurveTo(-hx, t.gy, -hx + .1, t.gy);
+  const bt = .11, depth = t.W - 2 * bt;
+  const body = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: bt, bevelSize: .055, bevelSegments: 3, curveSegments: 10 });
+  body.translate(0, 0, -depth / 2);
+  const cs = new THREE.Shape(); const cw = t.W * .86;
+  cs.moveTo(t.cf - .02, t.belt - .03); cs.lineTo(t.rf, t.roof); cs.lineTo(t.rr, t.roof); cs.lineTo(t.cr + .03, t.belt - .03);
+  const cab = new THREE.ExtrudeGeometry(cs, { depth: cw - .06, bevelEnabled: true, bevelThickness: .03, bevelSize: .025, bevelSegments: 1 });
+  cab.translate(0, 0, -(cw - .06) / 2);
+  const parts = [body];
+  const roofL = t.rf - t.rr + .06;
+  parts.push(tbox(roofL, .06, cw + .05, (t.rf + t.rr) / 2, t.roof + .045, 0).toNonIndexed());
+  const pil = (x0, y0, x1, y1, th) => { const L = Math.hypot(x1 - x0, y1 - y0), a = Math.atan2(y1 - y0, x1 - x0); for (const sz of [-1, 1]) parts.push(tbox(L, th, .05, (x0 + x1) / 2, (y0 + y1) / 2, sz * (cw / 2 + .015), a).toNonIndexed()); };
+  pil(t.cf - .02, t.belt, t.rf, t.roof + .02, .09);
+  pil(t.cr + .03, t.belt, t.rr, t.roof + .02, .16);
+  const bx = (t.rf + t.rr) / 2 + (t.rr < -1.5 ? .25 : 0);
+  for (const sz of [-1, 1]) parts.push(tbox(.11, t.roof - t.belt + .02, .05, bx, (t.roof + t.belt) / 2, sz * (cw / 2 + .015)).toNonIndexed());
+  for (const sz of [-1, 1]) parts.push(tbox(.16, .1, .14, t.cf - .08, t.belt + .07, sz * (t.W / 2 + .03)).toNonIndexed());
+  const bodyG = mergeGeometries(parts.map(g => { g.deleteAttribute('uv'); return g; }));
+  cab.deleteAttribute('uv');
+  const trim = [];
+  for (const sz of [-1, 1]) {
+    trim.push(colorize(tbox(.1, .11, .44, hx - .03, t.hood - .24, sz * (t.W / 2 - .3)), 0xe8edf2));
+    trim.push(colorize(tbox(.08, .12, .48, -hx + .01, t.trunk - .15, sz * (t.W / 2 - .28)), 0x9c0f16));
+    for (const sx of [-1, 1]) {
+      const tire = new THREE.CylinderGeometry(t.wr, t.wr, .24, 18); tire.rotateX(H); tire.translate(sx * ax, wy, sz * (t.W / 2 - .17)); trim.push(colorize(tire, 0x151515));
+      const rim = new THREE.CylinderGeometry(t.wr * .64, t.wr * .64, .25, 14); rim.rotateX(H); rim.translate(sx * ax, wy, sz * (t.W / 2 - .17)); trim.push(colorize(rim, 0xaeb2b8));
+    }
+  }
+  trim.push(colorize(tbox(.06, .22, t.W * .55, hx + .005, t.gy + .32, 0), 0x0d0d0e));
+  trim.push(colorize(tbox(.03, .12, .52, hx + .03, t.gy + .14, 0), 0xf0f0f0));
+  trim.push(colorize(tbox(.03, .12, .52, -hx - .02, t.trunk - .42, 0), 0xf0f0f0));
+  const trimG = mergeGeometries(trim.map(g => { g.deleteAttribute('uv'); return g; }));
+  return { body: bodyG, glass: cab, trim: trimG };
+}
+const CARGEO = CARTYPES.map(makeCarGeo);
+const carBodyMat = new THREE.MeshPhysicalMaterial({ roughness: .38, metalness: .35, clearcoat: .8, clearcoatRoughness: .08, envMapIntensity: .75 });
+const carGlassMat = new THREE.MeshStandardMaterial({ color: 0x07090c, roughness: .12, metalness: .6, envMapIntensity: .7 });
+const carTrimMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, metalness: .3 });
+const CARCOL = [['#f1f1ee', 22], ['#1a1b1e', 18], ['#a9aeb4', 13], ['#5c6066', 15], ['#1d2c48', 8], ['#33435f', 4], ['#8e1219', 5], ['#e5e1d6', 5], ['#3d443e', 3], ['#6a5240', 2], ['#c2c6cb', 5]];
+const CARCOLSUM = CARCOL.reduce((a, b) => a + b[1], 0);
+function carColor() { let r = R() * CARCOLSUM; for (const [c, w] of CARCOL) { if ((r -= w) <= 0) return c; } return '#fff'; }
+function carMesh(type, color) {
+  const g = new THREE.Group(); const G = CARGEO[type];
+  const bm = carBodyMat.clone(); bm.color.set(color);
+  const parts = [new THREE.Mesh(G.body, bm), new THREE.Mesh(G.glass, carGlassMat), new THREE.Mesh(G.trim, carTrimMat)];
+  parts.forEach(p => { p.castShadow = true; p.receiveShadow = true; g.add(p); });
+  return g;
+}
+
+/* ================= AUFBAU SINDELFINGEN ================= */
+const STATS = { bays: 0, tires: 0 };
+const BAYS = [];
+const ANIMBAYS = [];
+const spinners = [];
+const LINES = new Set();
+MAT.cladS = MAT.clad; MAT.grassRoof = MAT.grass;
+function beam(key, a, b, r, seg = 6) {
+  const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const L = d.length();
+  const g = new THREE.CylinderGeometry(r, r, L, seg); const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  g.applyQuaternion(q); g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); (BK[key] || (BK[key] = [])).push(g);
+}
+/* schräge Wand (Pultdach-Halle): Querschnitt in (z,y), extrudiert in x */
+function slopeWall(key, x, z0, z1, h0, h1, t, holes = []) {
+  const s = new THREE.Shape(); s.moveTo(z0, 0); s.lineTo(z1, 0); s.lineTo(z1, h1); s.lineTo(z0, h0); s.lineTo(z0, 0);
+  for (const [a, b, y0, y1] of holes) { const p = new THREE.Path(); p.moveTo(a, y0); p.lineTo(a, y1); p.lineTo(b, y1); p.lineTo(b, y0); p.lineTo(a, y0); s.holes.push(p); }
+  const g = new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false }); g.rotateY(-H); g.translate(x + t / 2, 0, 0);
+  (BK[key] || (BK[key] = [])).push(g);
+}
+function buildGround() {
+  const vn = (x, z) => { const xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi; const hh = (a, b) => { let n = (Math.imul(a, 374761393) + Math.imul(b, 668265263)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; }; const sm = t => t * t * (3 - 2 * t); const u = sm(xf), v = sm(zf); const a = hh(xi, zi) + (hh(xi + 1, zi) - hh(xi, zi)) * u, b = hh(xi, zi + 1) + (hh(xi + 1, zi + 1) - hh(xi, zi + 1)) * u; return a + (b - a) * v; };
+  const fbm = (x, z) => { let a = 0, f = 1, am = .5; for (let i = 0; i < 5; i++) { a += am * vn(x * f, z * f); f *= 2.03; am *= .5; } return a; };
+  // Untere Grundebene (Weiherstraße-Niveau)
+  const fg = new THREE.CircleGeometry(650, 72); fg.rotateX(-H); const uv = fg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 1300, uv.getY(i) * 1300);
+  const fmesh = new THREE.Mesh(fg, MAT.grass); fmesh.position.y = GL - .03; fmesh.receiveShadow = true; fmesh.name = 'grassLow'; scene.add(fmesh);
+  // Hochplateau (Grundstücksniveau) – Seitenflächen = Stützmauern
+  for (const [x0, x1, z0, z1] of [[-450, 6, -450, 46.6], [6, 57, -450, -20.5], [57, 450, -450, -32]]) { box('concrete', x1 - x0, -GL - .02, z1 - z0, (x0 + x1) / 2, GL, (z0 + z1) / 2); }
+  for (const [x0, x1, z0, z1] of [[-450, 6, -450, 46.6], [6, 57, -450, -20.5], [57, 450, -450, -32]]) plane('grass', x1 - x0, z1 - z0, (x0 + x1) / 2, .002, (z0 + z1) / 2);
+  // Fernes Gelände (sanfte Hügel, Wald – Schönbuch)
+  const tg = new THREE.PlaneGeometry(9000, 9000, 200, 200); tg.rotateX(-H);
+  const pos = tg.attributes.position, cols = new Float32Array(pos.count * 3);
+  const cF = [new THREE.Color('#7d8b47'), new THREE.Color('#96a055'), new THREE.Color('#a59a62'), new THREE.Color('#6b7b3c')], cW = new THREE.Color('#2c4227'), cT = new THREE.Color('#b9b2a4');
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i), r = Math.hypot(x, z); const n = fbm(x / 650 + 10, z / 650 + 3);
+    let h = r < 660 ? -8 : (() => { const t = Math.min(1, (r - 660) / 1800); return t * t * (3 - 2 * t) * (30 + 110 * n) - 3; })();
+    pos.setY(i, h);
+    let c = cF[Math.floor(vn(x / 170, z / 170) * 4) % 4].clone();
+    if (n > .52) c = cW.clone(); if (r < 1400 && vn(x / 90, z / 90) > .5) c = cT.clone();
+    c.multiplyScalar(.85 + vn(x / 40, z / 40) * .25); cols.set([c.r, c.g, c.b], i * 3);
+  }
+  tg.setAttribute('color', new THREE.BufferAttribute(cols, 3)); tg.computeVertexNormals();
+  const tmesh = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, name: 'terrain' })); tmesh.name = 'terrain'; scene.add(tmesh);
+  // Stadt ringsum (Sindelfingen)
+  const hg = new THREE.BoxGeometry(1, 1, 1); hg.translate(0, .5, 0);
+  const list = [];
+  for (let gx = -620; gx <= 620; gx += 36) for (let gz = -620; gz <= 620; gz += 34) {
+    const x = gx + (R() - .5) * 10, z = gz + (R() - .5) * 10, r = Math.hypot(x, z);
+    if (r > 640 || (x > -130 && x < 135 && z > -140 && z < 115)) continue;
+    if (Math.abs(z + 63) < 22 || Math.abs(z - 53) < 18) continue;
+    if (R() < .18) continue;
+    const w = 12 + R() * 22, d = 10 + R() * 20, hh = R() < .12 ? 18 + R() * 22 : 6 + R() * 12;
+    const y = onUpper(x, z) ? 0 : GL;
+    list.push([x, y, z, w, hh, d, R() < .5 ? '#d8d8d4' : R() < .5 ? '#a7abae' : R() < .6 ? '#c9c2b4' : '#6d7175']);
+  }
+  const near = [[-100, -68, -46, -8, 10, '#5c6064'], [-100, -70, -2, 42, 8, '#d0d1cf'], [-122, -88, -112, -80, 32, '#e1e2df'], [-80, -40, -110, -78, 11, '#b8bbbd'], [-30, 30, -118, -80, 9, '#d6d4cf'], [40, 90, -112, -78, 14, '#9ea3a7'], [72, 118, -56, -36, 12, '#e0e0dc'], [78, 128, 0, 44, 10, '#cfd0cc'], [-110, -60, 62, 100, 12, '#d9d9d5'], [-40, 10, 64, 104, 9, '#a9adb0'], [20, 70, 64, 100, 14, '#e2e1dc'], [90, 130, 70, 104, 8, '#bdbfbf']];
+  for (const [x0, x1, z0, z1, hh, c] of near) { const x = (x0 + x1) / 2, z = (z0 + z1) / 2; list.push([x, onUpper(x, z) ? 0 : GL, z, x1 - x0, hh, z1 - z0, c]); if (Math.abs(x) < 140 && Math.abs(z) < 120) col(onUpper(x, z) ? 0 : 4, x0, x1, z0, z1); }
+  const im = new THREE.InstancedMesh(hg, M({ color: 0xffffff, roughness: .8 }), list.length); const dm = new THREE.Object3D(); const cc = new THREE.Color();
+  list.forEach(([x, y, z, w, hh, d, c], i) => { dm.position.set(x, y, z); dm.scale.set(w, hh, d); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); im.setColorAt(i, cc.set(c)); });
+  im.castShadow = true; im.receiveShadow = true; im.userData.inst = { kind: 'city' }; scene.add(im);
+  for (const [x, y, z, w, hh, d] of list) if (Math.abs(x) < 400 && Math.abs(z) < 400) box('roof', w + .3, .5, d + .3, x, y + hh, z);
+}
+function buildRoads() {
+  // Mahdentalstraße (Plateau)
+  plane('asphalt', 1200, 5.6, 0, .01, -66.2); plane('asphalt', 1200, 5.6, 0, .01, -59.8); plane('grass', 1200, 1.4, 0, .012, -63);
+  box('curb', 1200, .14, .25, 0, 0, -63.7); box('curb', 1200, .14, .25, 0, 0, -62.3);
+  plane('paving', 1200, 2.6, 0, .012, -55.7); plane('paving', 1200, 2.4, 0, .012, -70.2);
+  box('curb', 1200, .14, .25, 0, 0, -57); box('curb', 1200, .14, .25, 0, 0, -69);
+  for (let x = -590; x < 590; x += 9) { box('paint', 3, .01, .14, x, .012, -66.2); box('paint', 3, .01, .14, x, .012, -59.8); }
+  for (let x = -590; x < 590; x += 12) tree(x, -63, .75);
+  for (let x = -100; x < 140; x += 10) if (x < -66 || x > 60) tree(x, -52, .9);
+  // Weiherstraße (unten)
+  plane('asphalt', 1200, 7.6, 0, GL + .01, 52.8); plane('paving', 1200, 2.4, 0, GL + .012, 47.8); plane('paving', 1200, 2.4, 0, GL + .012, 57.8);
+  box('curb', 1200, .14, .25, 0, GL, 49); box('curb', 1200, .14, .25, 0, GL, 56.6);
+  for (let x = -590; x < 590; x += 9) box('paint', 3, .01, .14, x, GL + .012, 52.8);
+  for (let x = -120; x < 140; x += 11) tree(x, 60.5, 1);
+  // Gasse West, Zufahrten, Lieferweg
+  plane('asphalt', 5, 104, -63.5, .01, -5); plane('asphalt', 72, 7.8, -30, .011, -50.7);
+  plane('asphalt', 6, 9, 9, .011, -51); plane('asphalt', 8, 9, 52, .011, -51);
+  // Geländer an den Abbruchkanten
+  const rail = (x0, z0, x1, z1, y = 0) => { const L = Math.hypot(x1 - x0, z1 - z0), a = Math.atan2(z1 - z0, x1 - x0); for (let t = 0; t <= L; t += 2) box('steel', .06, 1.05, .06, x0 + (x1 - x0) * t / L, y, z0 + (z1 - z0) * t / L); for (const hy of [.5, 1.02]) box('steel', L, .05, .05, (x0 + x1) / 2, y + hy, (z0 + z1) / 2, -a); };
+  rail(-140, 46.7, 6, 46.7); rail(57.1, -32, 140, -32); rail(57.1, -32, 57.1, -20.5);
+  // Grünstreifen östlich (unten) mit Bäumen
+  for (let z = -28; z < 46; z += 9) tree(62 + (R() - .5) * 3, z, 1.1);
+}
+function pylon(x, z, y0) {
+  const H_ = 44, b = 4.2, t = 1.1;
+  const leg = (sx, sz) => [[x + sx * b, y0, z + sz * b], [x + sx * t, y0 + H_, z + sz * t]];
+  const L = [leg(-1, -1), leg(1, -1), leg(1, 1), leg(-1, 1)];
+  L.forEach(([a, c]) => beam('steel', a, c, .12));
+  const at = (l, f) => [l[0][0] + (l[1][0] - l[0][0]) * f, l[0][1] + (l[1][1] - l[0][1]) * f, l[0][2] + (l[1][2] - l[0][2]) * f];
+  for (let k = 0; k < 9; k++) {
+    const f0 = k / 9, f1 = (k + 1) / 9;
+    for (let s = 0; s < 4; s++) { const A = L[s], B = L[(s + 1) % 4]; beam('steel', at(A, f0), at(B, f1), .05); beam('steel', at(B, f0), at(A, f1), .05); beam('steel', at(A, f1), at(B, f1), .06); }
+  }
+  for (const [hy, w] of [[30, 9], [36, 7.5], [41.5, 6]]) {
+    beam('steel', [x - w, y0 + hy, z], [x + w, y0 + hy, z], .15); beam('steel', [x - w, y0 + hy, z], [x - 1.2, y0 + hy + 1.6, z], .07); beam('steel', [x + w, y0 + hy, z], [x + 1.2, y0 + hy + 1.6, z], .07);
+    for (const s of [-1, 1]) { cyl('dark', .12, 2.2, x + s * (w - .3), y0 + hy - 2.2, z, 8); }
+  }
+  return [[30, 9], [36, 7.5], [41.5, 6]].flatMap(([hy, w]) => [[x - w + .3, y0 + hy - 2.2, z], [x + w - .3, y0 + hy - 2.2, z]]);
+}
+function buildNeighbors() {
+  const a = pylon(78, -150, 0), b = pylon(78, 12, GL), c = pylon(78, 190, GL);
+  for (let i = 0; i < a.length; i++) { beam('dark', a[i], b[i], .025, 4); beam('dark', b[i], c[i], .025, 4); }
+  beam('dark', [78, 44 - 0 + 0, -150], [78, GL + 44, 12], .03, 4); beam('dark', [78, GL + 44, 12], [78, GL + 44, 190], .03, 4);
+}
+const TREES = [];
+function tree(x, z, s = 1) { TREES.push([x, z, s]); }
+function buildTrees() {
+  const n = TREES.length;
+  const trunkG = new THREE.CylinderGeometry(.14, .22, 3.2, 7); trunkG.translate(0, 1.6, 0);
+  const NQ = MOBILE ? 500 : 1100, pos = [], nor = [], col = [];
+  const cc = new THREE.Vector3(0, 4.9, 0), q = new THREE.Vector3(), u = new THREE.Vector3(), w = new THREE.Vector3(), nn = new THREE.Vector3();
+  for (let i = 0; i < NQ; i++) {
+    let x, y, z, d; do { x = R() * 2 - 1; y = R() * 2 - 1; z = R() * 2 - 1; d = x * x + y * y + z * z; } while (d > 1 || d < .35);
+    q.set(x * 2.5, 4.9 + y * 2.6, z * 2.5); const s = .22 + R() * .16, a = R() * 6.28;
+    u.set(Math.cos(a), (R() - .5) * .6, Math.sin(a)).normalize().multiplyScalar(s); w.set(-Math.sin(a) * .5, 1, Math.cos(a) * .5).normalize().multiplyScalar(s * .75);
+    nn.copy(q).sub(cc).normalize(); const g = .75 + R() * .45, tint = [.55 * g, .75 * g, .35 * g];
+    const P4 = [q.clone().sub(u).sub(w), q.clone().add(u).sub(w), q.clone().add(u).add(w), q.clone().sub(u).add(w)];
+    for (const k of [0, 1, 2, 0, 2, 3]) { pos.push(P4[k].x, P4[k].y, P4[k].z); nor.push(nn.x, nn.y, nn.z); col.push(...tint); }
+  }
+  const crownG = new THREE.BufferGeometry(); crownG.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); crownG.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); crownG.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  const tm = new THREE.InstancedMesh(trunkG, M({ color: 0x4a3b2e, roughness: .9 }), n);
+  const cm = new THREE.InstancedMesh(crownG, M({ color: 0xffffff, vertexColors: true, roughness: .75, side: THREE.DoubleSide }), n);
+  const d = new THREE.Object3D(); const c = new THREE.Color();
+  TREES.forEach(([x, z, s], i) => { d.position.set(x, onUpper(x, z) ? 0 : GL, z); d.rotation.set(0, R() * 6, 0); d.scale.setScalar(s * (.85 + R() * .35)); d.updateMatrix(); tm.setMatrixAt(i, d.matrix); cm.setMatrixAt(i, d.matrix); c.setHSL(.22 + R() * .06, .35 + R() * .15, .42 + R() * .1); cm.setColorAt(i, c); });
+  tm.castShadow = cm.castShadow = true; cm.receiveShadow = true; tm.userData.inst = { kind: 'trunk' }; cm.userData.inst = { kind: 'crown' }; scene.add(tm, cm);
+}
+const FLAGS = [];
+const flagTex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 672; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 672); g.fillStyle = '#d7303a'; g.fillRect(0, 600, 256, 72); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const img = new Image(); img.onload = () => { g.save(); g.translate(128, 300); g.rotate(-H); g.drawImage(img, -230, -67, 460, 134); g.restore(); t.needsUpdate = true; }; img.src = window.LOGO; return t; })();
+function stele(x, y, z, ry, sub) {
+  box('black', 2.6, 8.5, .9, x, y, z, ry); const [lx, lz] = rot(x, z, 0, .46, ry); logoPanel(2.4, lx, y + 6.4, lz, ry, .5);
+  const [sx, sz] = rot(x, z, 0, .47, ry); sign(sub, 2.3, 1.2, sx, y + 3.4, sz, ry, { interior: false, glow: .3 });
+}
+function buildPlot() {
+  // Vorplatz Ost (zwischen Halle und Parkdeck)
+  plane('paving', 3.2, 55.2, 4.4, .015, 17.9);
+  plane('paving', 41, 1.2, -15.6, .015, 46);
+  // Fahnen an der Zufahrt Mahdentalstraße
+  for (const [i, x] of [14, 17, 20].entries()) { cyl('steel', .07, 10, x, 0, -48.6, 10); const fg = new THREE.PlaneGeometry(1.6, 4.2, 4, 18); const m = new THREE.MeshStandardMaterial({ map: flagTex, side: THREE.DoubleSide, roughness: .8 }); const fl = new THREE.Mesh(fg, m); fl.position.set(x - .8, 7.6, -48.6); fl.rotation.y = PI; fl.castShadow = true; scene.add(fl); FLAGS.push({ mesh: fl, base: fg.attributes.position.array.slice(), ph: i }); }
+  stele(9, 0, -53.2, PI, ['Autowelt Prusseit', 'Einfahrt · Kunden & Anlieferung']);
+  stele(51, GL, 48.4, PI, ['Parkdeck', 'Einfahrt Weiherstraße']);
+  for (const x of [26, 32, 38, 44]) tree(x, -48.5, .8);
+}
+function bayRow(L, lvl, x0, x1, nose, zFrom, zTo, opts = {}) {
+  const y = lvl === 4 ? GL : 0, cx = (x0 + x1) / 2; let num = 0; const out = [];
+  for (let zc = zFrom; zc <= zTo; zc += 2.5) {
+    if (zc > 12 && zc < 19) continue;
+    if (opts.skip && opts.skip(zc)) continue;
+    for (const lz of [zc - 1.25, zc + 1.25]) { const key = `${lvl}|${x0}|${lz.toFixed(2)}`; if (!LINES.has(key)) { LINES.add(key); box('paint', 5, .012, .12, cx, y + .01, lz); } }
+    num++;
+    const bay = { id: `${lvl === 4 ? 'U' : ''}${L}-${String(num).padStart(2, '0')}`, x: cx, z: zc, y, f: lvl, ry: nose, occ: false };
+    BAYS.push(bay); STATS.bays++; out.push(bay);
+  }
+  return out;
+}
+const CARINST = CARTYPES.map(() => []);
+function park(bay, p = .86, colr) {
+  if (R() > p) return;
+  const t = R() < .3 ? 1 : R() < .45 ? 2 : R() < .5 ? 3 : 0;
+  CARINST[t].push([bay.x + (R() - .5) * .25, bay.y, bay.z + (R() - .5) * .15, bay.ry + (R() < .2 ? PI : 0) + (R() - .5) * .03, colr || carColor()]);
+  bay.occ = true; col(bay.f, bay.x - 2.35, bay.x + 2.35, bay.z - .95, bay.z + .95);
+}
+function buildParking() {
+  const D = DECK;
+  // Parkdeck: Platte, Belag, Stützen, Brüstung
+  box('concrete', D.x1 - D.x0, .45, D.z1 - D.z0, (D.x0 + D.x1) / 2, -.45, (D.z0 + D.z1) / 2);
+  plane('asphalt', D.x1 - D.x0, D.z1 - D.z0, (D.x0 + D.x1) / 2, .01, (D.z0 + D.z1) / 2);
+  plane('asphalt', D.x1 - D.x0, D.z1 - D.z0, (D.x0 + D.x1) / 2, GL + .01, (D.z0 + D.z1) / 2);
+  box('concrete', D.x1 - D.x0 + .3, .9, .3, (D.x0 + D.x1) / 2, -.75, D.z1); box('concrete', .3, .9, D.z1 - D.z0, D.x1, -.75, (D.z0 + D.z1) / 2);
+  const rail = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), a = Math.atan2(z1 - z0, x1 - x0); for (let t = 0; t <= L; t += 2.5) box('steel', .07, 1.1, .07, x0 + (x1 - x0) * t / L, 0, z0 + (z1 - z0) * t / L); for (const hy of [.45, 1.05]) box('steel', L, .06, .06, (x0 + x1) / 2, hy, (z0 + z1) / 2, -a); };
+  rail(D.x0 + 3.8, D.z1 - .1, D.x1, D.z1 - .1); rail(D.x1 - .1, D.z0, D.x1 - .1, D.z1); col(0, D.x0 + 3.8, D.x1, D.z1 - .3, D.z1 + .2); col(0, D.x1 - .3, D.x1 + .2, D.z0, D.z1);
+  col(4, D.x0 - .3, D.x0, D.z0, D.z1); col(4, D.x0, D.x1, D.z0 - .3, D.z0);
+  const colX = [11.75, 18.25, 28.25, 34.75, 44.75, 51.25, 56.6];
+  for (const x of colX) for (let z = -17.5; z <= 45; z += 7.5) { if (x === 11.75 && z > 36) continue; box('concrete', .5, -GL - .45, .5, x, GL, z); col(4, x - .3, x + .3, z - .3, z + .3); }
+  for (const x of [15, 31.5, 48]) for (let z = -18; z < 45; z += 6) box('led', .12, .04, 2.6, x, -.5, z);
+  // Treppenhaus Südwest
+  box('concrete', .25, -GL + 1.2, 6, 6.4, GL, 43.5); box('concrete', 3.8, -GL + 1.2, .25, 8.3, GL, 46.5); box('concrete', .25, 1.2, 6, 10.2, 0, 43.5);
+  for (let i = 0; i < 18; i++) box('concrete', 3.4, .2, .3, 8.3, GL + i * .19, 46.1 - i * .3);
+  col(0, 6.2, 10.4, 40.6, 46.7); col(4, 6.2, 10.4, 40.6, 46.7);
+  sign(['Treppe', 'Parkdeck oben ↔ unten'], 1.8, .7, 8.3, 2.3, 40.45, PI, { interior: false, size: .55, size2: .32 });
+  sign(['Treppe', 'Parkdeck oben ↔ unten'], 1.8, .7, 8.3, GL + 2.0, 40.45, PI, { size: .55, size2: .32 });
+  // Reihen (beide Ebenen)
+  const ROWS = [['A', 6.75, 11.75, PI], ['B', 18.25, 23.25, 0], ['C', 23.25, 28.25, PI], ['D', 34.75, 39.75, 0], ['E', 39.75, 44.75, PI], ['F', 51.25, 56.25, 0]];
+  for (const lvl of [0, 4]) for (const [L, x0, x1, nose] of ROWS) {
+    const bays = bayRow(L, lvl, x0, x1, nose, -18.75, 45, { skip: zc => L === 'A' && zc > 35.5 });
+    for (const b of bays) {
+      const underCan = lvl === 0 && (L === 'A' || L === 'B') && b.z > CAN.z0 && b.z < CAN.z1;
+      if (lvl === 0 && L === 'B' && b.z < 1) { ANIMBAYS.push(b); continue; }
+      if (underCan) { if (b.z % 5 < 2.6) park(b, 1, ['#111214', '#f3f3f1', '#9c1018', '#3a3f46'][(b.z / 2.5 | 0) % 4]); continue; }
+      park(b, lvl === 4 ? .9 : .84);
+    }
+  }
+  // Hof Nord: Kunden + Bestand
+  const Y1 = [], Y2 = [];
+  for (let x = 12.6; x + 1.25 <= 56.5; x += 2.5) {
+    for (const lx of [x - 1.25, x + 1.25]) { if (!LINES.has('y1' + lx)) { LINES.add('y1' + lx); box('paint', .12, .012, 5, lx, .01, -43); } if (!LINES.has('y2' + lx)) { LINES.add('y2' + lx); box('paint', .12, .012, 5, lx, .01, -31.5); } }
+    const b1 = { id: `K-${String(Y1.length + 1).padStart(2, '0')}`, x, z: -43, y: 0, f: 0, ry: H, occ: false }, b2 = { id: `N-${String(Y2.length + 1).padStart(2, '0')}`, x, z: -31.5, y: 0, f: 0, ry: -H, occ: false };
+    Y1.push(b1); Y2.push(b2); BAYS.push(b1, b2); STATS.bays += 2;
+    if (R() < .45) { const t = R() * 4 | 0; CARINST[t].push([x, 0, -43, H + (R() < .2 ? PI : 0), carColor()]); b1.occ = true; col(0, x - .95, x + .95, -45.4, -40.6); }
+    park(b2, .85);
+  }
+  box('paint', 44, .012, .12, 34.6, .01, -40.5); box('paint', 44, .012, .12, 34.6, .01, -34);
+  sign(['Kundenparkplätze'], 3.2, .8, 34, 2.4, -45.9, 0, { interior: false, double: true }); box('dark', .1, 2.4, .1, 34, 0, -45.95);
+  plane('asphalt', 45.6, 26.1, 34.2, .009, -33.55);
+  plane('asphalt', 5.4, 26.1, 8.7, .009, -33.55);
+  // Bodenpfeile
+  for (let z = -10; z < 44; z += 14) for (const x of [15, 31.5, 48]) { for (const lv of [0, GL]) { box('paint', .35, .012, 2.2, x, lv + .01, z); box('paint', .35, .012, .9, x - .3, lv + .01, z - 1, PI / 4); box('paint', .35, .012, .9, x + .3, lv + .01, z - 1, -PI / 4); } }
+  // GPS-Zonenschilder
+  for (const [L, , x1] of ROWS) { const x = L === 'A' ? 9.25 : L === 'F' ? 53.75 : x1; if (L === 'C' || L === 'E') continue; const lab = L === 'A' ? 'A' : L === 'B' ? 'B | C' : L === 'D' ? 'D | E' : 'F';
+    box('dark', .12, 3.2, .12, x, 0, -19.6); sign([lab, 'GPS-Zone'], 1.4, .9, x, 3.0, -19.6, PI, { interior: false, double: true, size: .58, size2: .3 });
+    sign(['U ' + lab, 'GPS-Zone'], 1.4, .8, x, GL + 1.85, -19.9, PI, { double: true, size: .55, size2: .3 }); }
+  // Schranke Einfahrt Weiherstraße
+  box('dark', .5, 1.1, .5, 40.5, GL, 47.6); box('red', 6.5, .12, .12, 43.9, GL + .95, 47.6);
+  for (let x = 41; x < 47; x += .8) box('white', .4, .125, .125, x, GL + .95, 47.6);
+  sign(['3,0 m'], .9, .9, 47.8, GL + 2.6, 47.4, PI, { interior: false, bar: false, bg: '#ffffff', fg: '#111', size: .5 });
+  box('steel', .08, 3.2, .08, 47.8, GL, 47.5);
+  // Instanzen Fahrzeuge
+  const d = new THREE.Object3D();
+  CARINST.forEach((list, t) => {
+    if (!list.length) return;
+    const G = CARGEO[t];
+    const mb = new THREE.InstancedMesh(G.body, carBodyMat, list.length), mg = new THREE.InstancedMesh(G.glass, carGlassMat, list.length), mt = new THREE.InstancedMesh(G.trim, carTrimMat, list.length);
+    const c = new THREE.Color();
+    list.forEach(([x, y, z, ry, colr], i) => { d.position.set(x, y, z); d.rotation.set(0, ry, 0); d.updateMatrix(); mb.setMatrixAt(i, d.matrix); mg.setMatrixAt(i, d.matrix); mt.setMatrixAt(i, d.matrix); mb.setColorAt(i, c.set(colr)); });
+    [mb, mg, mt].forEach((m, pi) => { m.castShadow = true; m.receiveShadow = true; m.userData.inst = { kind: 'car', t, part: ['body', 'glass', 'trim'][pi] }; scene.add(m); });
+  });
+  // Überdachte Premium-Ausstellung (ehem. Gartencenter)
+  const C = CAN;
+  for (const x of [C.x0 + .2, 14.9, C.x1 - .2]) for (let z = C.z0 + .2; z <= C.z1; z += 6) { box('alu', .3, 5.6, .3, x, 0, z); col(0, x - .2, x + .2, z - .2, z + .2); }
+  box('glassSky', C.x1 - C.x0, .06, C.z1 - C.z0, (C.x0 + C.x1) / 2, 5.85, (C.z0 + C.z1) / 2);
+  for (let z = C.z0; z <= C.z1; z += 3) box('alu', C.x1 - C.x0, .25, .12, (C.x0 + C.x1) / 2, 5.6, z);
+  for (const [w, d2, x, z] of [[C.x1 - C.x0 + .4, .4, (C.x0 + C.x1) / 2, C.z0], [C.x1 - C.x0 + .4, .4, (C.x0 + C.x1) / 2, C.z1], [.4, C.z1 - C.z0, C.x1, (C.z0 + C.z1) / 2]]) { box('black', w, .9, d2, x, 5.2, z); }
+  box('red', .42, .18, C.z1 - C.z0, C.x1 + .01, 5.25, (C.z0 + C.z1) / 2);
+  for (let z = C.z0 + 3; z < C.z1; z += 6) box('led', C.x1 - C.x0 - 1, .04, .12, (C.x0 + C.x1) / 2, 5.5, z);
+  sign(['PREMIUM-AUSSTELLUNG'], 9, .75, C.x1 + .22, 5.65 - .375 + .02, 20, H, { interior: false, glow: .5, bar: false, bg: '#0d0d0e' });
+}
+
+/* ---------- Nordhalle: Aufbereitung am Förderband ---------- */
+function buildWorkshop() {
+  const { x0, x1, z0, z1, h } = NB, len = x1 - x0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  box('epoxy', len, .03, z1 - z0, cx, 0, cz);
+  wallX('clad', z0, x0, x1, 0, h, .3, 0, [[-20, -18.8, 2.3]]);
+  wallX('clad', z1, x0, x1, 0, h, .3, 0);
+  wallZ('clad', x0, z0, z1, 0, h, .3, 0, [[-40, -32, 5.2]]);
+  wallZ('clad', x1, z0, z1, 0, h, .3, 0, [[-40, -32, 5.2], [-25, -23.8, 2.3]]);
+  for (const [w, d, x, z] of [[len + .3, .36, cx, z0], [len + .3, .36, cx, z1], [.36, z1 - z0, x0, cz], [.36, z1 - z0, x1, cz]]) box('red', w, .35, d, x, h - .5, z);
+  box('alu', .6, .6, 8.4, x0 - .1, 5.2, -36); box('alu', .6, .6, 8.4, x1 + .1, 5.2, -36);
+  sign(['ANLIEFERUNG · CHECK-IN'], 7.5, .9, x0 - .21, 6.0, -36, -H, { interior: false, glow: .4 });
+  sign(['AUSFAHRT', 'GPS weist den Stellplatz zu'], 5, 1.2, x1 + .22, 6.15, -36, H, { interior: false });
+  logoPanel(13, cx - 4, 2.2, z0 - .25, PI, .6);
+  // Dach mit drei Sheds (Lichtbänder)
+  const strips = [-42, -31.8, -21.6]; let cur = z0;
+  for (const s of strips) { box('roof', len + .4, .4, s - 2 - cur, cx, h, (cur + s - 2) / 2); box('glassSky', len - 1, 1.3, 4, cx, h + .2, s); box('alu', len, .15, 4.2, cx, h + 1.5, s); cur = s + 2; }
+  box('roof', len + .4, .4, z1 - cur, cx, h, (cur + z1) / 2);
+  box('clad', len + .3, .8, .25, cx, h + .35, z0); box('clad', len + .3, .8, .25, cx, h + .35, z1);
+  for (let x = x0 + 4; x < x1; x += 8) { box('darkIn', .3, .7, z1 - z0, x, h - .7, cz); }
+  for (const z of [-40, -32, -26, -19]) for (let x = x0 + 3; x < x1 - 3; x += 7) { box('led', 5.2, .06, .14, x + 2.6, 5.9, z); box('darkIn', 5.3, .1, .22, x + 2.6, 5.95, z); }
+  // Förderband
+  const BZ = -36;
+  for (const zz of [BZ - .85, BZ + .85]) { box('belt', len, .12, .55, cx, 0, zz); box('steelIn', len, .16, .08, cx, 0, zz - .31); box('steelIn', len, .16, .08, cx, 0, zz + .31); }
+  box('darkIn', len, .05, 1.1, cx, 0, BZ);
+  box('paintY', len - 1, .012, .15, cx, .031, -41); box('paintY', len - 1, .012, .15, cx, .031, -31); box('paintY', len - 1, .012, .15, cx, .031, -29.6);
+  for (let x = x0 + 2; x < x1; x += 1.2) box('paintY', .5, .012, 1.2, x, .031, -30.3);
+  sign(['FÖRDERBAND'], 2.6, .5, x0 + 4, 2.6, -40.8, 0);
+  // 1 Check-in
+  { const xx = -53; box('black', .45, 4.2, .45, xx, 0, -39.7); box('black', .45, 4.2, .45, xx, 0, -32.3); box('black', .5, .55, 8, xx, 4.2, BZ); box('led', .06, 3.6, .12, xx + .23, .3, -39.7); box('led', .06, 3.6, .12, xx + .23, .3, -32.3); box('led', .06, .1, 7, xx + .26, 4.25, BZ);
+    sign(['SCHADENS-SCAN'], 3, .45, xx, 4.92, BZ, -H, { double: true }); }
+  box('black', 6, 1.05, .9, -55, 0, -28.6); box('oak', 6.1, .05, 1, -55, 1.05, -28.6); col(0, -58, -52, -29.1, -28.1);
+  for (const x of [-57, -53]) { box('black', .04, .25, .02, x, 1.1, -28.9, 0, -.3); box('screen', .3, .2, .01, x, 1.15, -28.88, 0, -.3); }
+  sign(['1', 'Check-in'], 4.2, 1.6, -54, 5.3, BZ, -H, { double: true, size: .58, size2: .3 });
+  // 2 Innenreinigung + Waschtunnel
+  for (const zz of [-40.6, -31.4]) for (const xx of [-46, -42.5]) { box('black', .25, 3.2, .25, xx, 0, zz); box('steelIn', .1, .1, 2.6, xx, 3.1, zz + (zz < BZ ? 1.2 : -1.2)); cyl('darkIn', .04, 2.4, xx, .8, zz + (zz < BZ ? 2.4 : -2.4), 8); box('machine', .7, 1.2, .6, xx + .8, 0, zz); }
+  sign(['INNENREINIGUNG'], 4, .5, -44, 4.0, -40.5, 0);
+  const t0 = -40, t1 = -20, th = 4.4;
+  wallX('tunnel', -41, t0, t1, 0, th, .25, 0); wallX('tunnel', -31, t0, t1, 0, th, .25, 0);
+  box('red', t1 - t0, .4, .28, (t0 + t1) / 2, 3.5, -41.02); box('red', t1 - t0, .4, .28, (t0 + t1) / 2, 3.5, -30.98);
+  box('tunnel', t1 - t0, .25, 10.25, (t0 + t1) / 2, th, BZ);
+  for (let x = t0 + 2; x < t1; x += 5.5) box('led', 3.5, .04, .25, x + 1.5, th - .05, BZ);
+  for (const x of [t0, t1]) box('black', .6, 1, 10.5, x, th - .4, BZ);
+  sign(['AUFBEREITUNG'], 7, 1.1, t0 - .32, th + .15, BZ, -H, { glow: .6 });
+  sign(['2', 'Aufbereitung'], 4.2, 1.6, (t0 + t1) / 2, 5.6, BZ, -H, { double: true, size: .58, size2: .3 });
+  for (const x of [-38, -24]) { box('steelIn', .16, 3.8, .16, x, 0, -40.4); box('steelIn', .16, 3.8, .16, x, 0, -31.6); box('steelIn', .16, .16, 9, x, 3.7, BZ); for (let z = -39.7; z < -32; z += .5) cyl('darkIn', .03, .15, x, 3.55, z, 6); }
+  const brushG = new THREE.CylinderGeometry(.62, .62, 2.6, 28, 6); const bp = brushG.attributes.position; for (let i = 0; i < bp.count; i++) { const a = Math.atan2(bp.getZ(i), bp.getX(i)); const r = Math.hypot(bp.getX(i), bp.getZ(i)); if (r > .3) { const k = 1 + Math.sin(a * 14) * .06 + (R() - .5) * .06; bp.setX(i, bp.getX(i) * k); bp.setZ(i, bp.getZ(i) * k); } } brushG.computeVertexNormals();
+  const brushM = M({ map: T.brush, roughness: .95 }, true); T.brush.repeat.set(1, 1);
+  for (const x of [-34, -28]) for (const z of [BZ - 2.75, BZ + 2.75]) { const b = new THREE.Mesh(brushG, brushM); b.position.set(x, 1.5, z); b.castShadow = true; scene.add(b); spinners.push({ m: b, ax: 'y', x }); box('steelIn', .1, .2, .1, x, 2.8, z); }
+  const tb = new THREE.Mesh(brushG, brushM); tb.rotation.x = H; tb.scale.set(.85, 2.6, .85); tb.position.set(-31, 2.35, BZ); scene.add(tb); spinners.push({ m: tb, ax: 'x', x: -31 });
+  for (const z of [BZ - 4, BZ + 4]) box('steelIn', .2, 3, .2, -31, 0, z); box('steelIn', .2, .2, 8.4, -31, 3.1, BZ);
+  box('machine', .9, 3.9, .7, -22.5, 0, BZ - 4); box('machine', .9, 3.9, .7, -22.5, 0, BZ + 4); box('machine', 1, .9, 9, -22.5, 3.3, BZ); box('black', .9, .12, 7, -22.5, 3.18, BZ); sign(['TROCKNUNG'], 2.6, .45, -23.02, 3.8, BZ, -H);
+  // 3 Fotostudio
+  const s0 = -17, s1 = -3;
+  wallX('studio', -42.5, s0, s1, 0, 6, .2, 0); wallX('studio', -29.5, s0, s1, 0, 6, .2, 0, [[-11, -9, 2.4]]);
+  box('studio', s1 - s0, .2, 13, (s0 + s1) / 2, 6, BZ); box('studioLight', s1 - s0 - 3, .05, 9, (s0 + s1) / 2, 5.94, BZ);
+  box('white', s1 - s0, .03, 12.6, (s0 + s1) / 2, .03, BZ); cyl('darkIn', 3.2, .06, -10, .03, BZ, 48);
+  for (const [x, z] of [[-15, -40.6], [-5, -40.6], [-15, -31.4], [-5, -31.4]]) { box('black', .06, 2.2, .06, x, 0, z); box('studioLight', 1.1, 1.4, .1, x, 2.2, z + (z < BZ ? .1 : -.1)); box('black', 1.2, 1.5, .2, x, 2.15, z + (z < BZ ? -.05 : .05)); }
+  box('black', .04, 1.5, .04, -10, 0, -30.4); box('black', .25, .16, .14, -10, 1.5, -30.4);
+  sign(['3', 'Fotostudio'], 4.2, 1.6, -10, 6.85, BZ, -H, { double: true, size: .58, size2: .3 });
+  sign(['FOTOSTUDIO'], 5, .8, -10, 4.6, -29.38, 0);
+  // 4 Auszeichnung
+  for (let x = -1; x < 5; x += 1.6) { box('steelIn', .04, 1.1, .04, x, 0, -41.6); box('white', .6, .8, .02, x, 1.1, -41.6); }
+  box('black', 2.4, .95, .8, 1.5, 0, -29); box('oak', 2.5, .04, .85, 1.5, .95, -29); box('black', .55, .32, .4, .8, .99, -29); box('black', .04, .3, .02, 2.1, 1, -29.1); box('screen', .5, .3, .01, 2.1, 1.15, -29.12);
+  sign(['4', 'Auszeichnung'], 4.2, 1.6, 2, 5.3, BZ, -H, { double: true, size: .58, size2: .3 });
+  // 5 Räder: Wäsche, Foto, Reifenhotel
+  box('machine', 4, 2.4, 3, -55, 0, -21); box('glassIn', 1.6, 1.1, .02, -55, .9, -22.52); box('red', 4.02, .3, 3.02, -55, 2.1, -21); col(0, -57, -53, -22.5, -19.5);
+  sign(['RÄDERWÄSCHE'], 3.4, .55, -55, 3.2, -22.55, 0);
+  wallX('studio', -26.2, -50, -45, 0, 2.8, .1, 0, [[-48.8, -46.2]]); wallZ('studio', -50, -26.2, -20.9, 0, 2.8, .1, 0); wallZ('studio', -45, -26.2, -20.9, 0, 2.8, .1, 0); box('studio', 5, .1, 5.3, -47.5, 2.8, -23.55); box('studioLight', 4, .03, 4, -47.5, 2.77, -23.55); cyl('darkIn', 1, .05, -47.5, 0, -22.8, 24);
+  for (let i = 0; i < 4; i++) TIREPOS.push([-47.5, .4 + i * .22, -22.8, 0]);
+  sign(['RÄDER-FOTO'], 3, .55, -47.5, 3.25, -26.28, 0);
+  box('steelIn', 3, .1, 1.4, -59, .25, -24); for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) TIREPOS.push([-60.1 + i * .72, .7, -24.3 + j * .7, 1]);
+  const rx0 = -40, rx1 = 4.5, bay = 2.7;
+  const rows = [[-27.4, 1.1], [-23, 2.2], [-16.2, 1.1]], lv = [.15, 1.45, 2.75, 4.05];
+  for (const [zc, dep] of rows) {
+    for (let x = rx0; x <= rx1 + .01; x += bay) { box('rackUp', .1, 5.2, .1, x, 0, zc - dep / 2); box('rackUp', .1, 5.2, .1, x, 0, zc + dep / 2); }
+    col(0, rx0, rx1, zc - dep / 2, zc + dep / 2);
+    for (const y of lv) { box('rackBeam', rx1 - rx0, .12, .06, (rx0 + rx1) / 2, y, zc - dep / 2); box('rackBeam', rx1 - rx0, .12, .06, (rx0 + rx1) / 2, y, zc + dep / 2); box('steelIn', rx1 - rx0, .02, dep, (rx0 + rx1) / 2, y + .1, zc); }
+    for (let x = rx0; x < rx1 - .1; x += bay) for (const y of lv) for (let s = 0; s < 3; s++) for (let dz = 0; dz < dep / 1.1 - .01; dz++) {
+      if (R() < .12) continue; const tx = x + .48 + s * .87, tz = zc - dep / 2 + .55 + dz * 1.1; const n = R() < .2 ? 2 : 4;
+      for (let k = 0; k < n; k++) TIREPOS.push([tx, y + .23 + k * .22, tz, 0]); STATS.tires++;
+    }
+  }
+  sign(['REIFENHOTEL'], 6, 1, -18, 6.2, -20.1, PI, { glow: .5 }); sign(['REIFENHOTEL'], 6, 1, -18, 6.2, -20.08, 0, { glow: .5 });
+  sign(['5', 'Räder & Reifenhotel'], 5, 1.6, -52, 5.6, -29.4, 0, { size: .58, size2: .3, double: true });
+  person(-55, -29.3, PI); person(-44.7, -40.2, -H, true); person(-42, -31.6, H, true); person(-57, -35.5, -H, true); person(1, -29.6, PI, true); person(-47, -24.5, PI, true); person(-25, -24.6, H, true);
+  for (let x = x0 + 9; x < x1; x += 16) { cyl('red', .1, .55, x, .5, z0 + .35, 10); }
+  // Anbauten (Bestand, Gründach)
+  for (const A of [ANX, ANN]) {
+    const w = A.x1 - A.x0, d = A.z1 - A.z0, ax = (A.x0 + A.x1) / 2, az = (A.z0 + A.z1) / 2;
+    solid('clad', w, A.h, d, ax, 0, az, 0); box('roof', w + .3, .3, d + .3, ax, A.h, az); plane('grass', w - .4, d - .4, ax, A.h + .31, az);
+    box('red', w + .32, .25, d + .32, ax, A.h - .45, az);
+    for (let i = 0; i < Math.floor((w * d) / 140); i++) box('white', 1.4, .5, 1.4, A.x0 + 1.5 + R() * (w - 3), A.h + .3, A.z0 + 1.5 + R() * (d - 3));
+  }
+  sign(['REIFENHOTEL · LAGER'], 6, .9, ANX.x0 - .18, 3.4, 10, -H, { interior: false, glow: .3 });
+}
+const TIREPOS = [];
+function buildTires() {
+  const g = new THREE.CylinderGeometry(.33, .33, .21, 14); const g2 = g.clone(); g2.rotateX(H);
+  const flat = TIREPOS.filter(t => !t[3]), up = TIREPOS.filter(t => t[3]);
+  const m = M({ color: 0x18181a, roughness: .85 }, true);
+  for (const [list, geo] of [[flat, g], [up, g2]]) {
+    if (!list.length) continue;
+    const im = new THREE.InstancedMesh(geo, m, list.length); const d = new THREE.Object3D();
+    list.forEach(([x, y, z], i) => { d.position.set(x, y, z); d.rotation.set(0, R(), 0); d.updateMatrix(); im.setMatrixAt(i, d.matrix); });
+    im.castShadow = true; im.receiveShadow = true; im.userData.inst = { kind: 'tire', up: geo === g2 }; scene.add(im);
+  }
+}
+
+/* ---------- Möbel ---------- */
+function rot(x, z, ox, oz, ry) { const c = Math.cos(ry), s = Math.sin(ry); return [x + ox * c + oz * s, z - ox * s + oz * c]; }
+function chair(x, y, z, ry, key = 'black', exec = false) {
+  const [bx, bz] = rot(x, z, 0, .24, ry);
+  cyl('steelIn', .28, .03, x, y + .04, z, 10); cyl('steelIn', .03, .38, x, y + .06, z, 6);
+  box(key, .5, .1, .5, x, y + .44, z, ry); box(key, .48, exec ? .85 : .55, .08, bx, y + .54, bz, ry);
+}
+function person(x, z, ry, worker = false, y = 0) {
+  const k = worker ? 'personR' : ['person', 'personW', 'personB'][R() * 3 | 0];
+  const g = new THREE.CapsuleGeometry(.19, .5, 4, 10); g.scale(1.15, 1, .7); put(k, g, x, y + 1.15, z, ry);
+  sph(k, .2, x, y + 1.36, z, 1.3, .55, .8, 10);
+  sph('skin', .115, x, y + 1.72, z, 1, 1.18, 1, 10); cyl('skin', .05, .12, x, y + 1.56, z, 8);
+  cyl('person', .075, .76, ...rot(x, z, .09, 0, ry).flatMap((v, i) => i === 0 ? [v, y] : [v]), 6); cyl('person', .075, .76, ...rot(x, z, -.09, 0, ry).flatMap((v, i) => i === 0 ? [v, y] : [v]), 6);
+}
+function deskSet(x, y, z, ry, o = {}) {
+  const w = o.w || 1.6, d = o.d || .8, top = o.top || 'oak';
+  box(top, w, .04, d, x, y + .72, z, ry);
+  for (const s of [-1, 1]) { const [lx, lz] = rot(x, z, s * (w / 2 - .05), 0, ry); box('black', .05, .72, d - .1, lx, y, lz, ry); }
+  if (o.mon !== false) { const n = o.mon || 1; for (let i = 0; i < n; i++) { const ox = n === 1 ? 0 : (i - (n - 1) / 2) * .64; const [mx, mz] = rot(x, z, ox, -d / 2 + .2, ry); box('black', .04, .2, .04, mx, y + .76, mz, ry); box('black', .62, .37, .03, mx, y + .95, mz, ry); const [sx, sz] = rot(x, z, ox, -d / 2 + .222, ry); box('screen', .58, .33, .005, sx, y + .97, sz, ry); } }
+  if (o.chair !== false) { const [cx, cz] = rot(x, z, 0, d / 2 + .35, ry); chair(cx, y, cz, ry, o.ck || 'black', o.exec); }
+}
+function laptop(x, y, z, ry) { box('steelIn', .32, .015, .22, x, y, z, ry); const [sx, sz] = rot(x, z, 0, -.11, ry); box('steelIn', .32, .21, .008, sx, y + .01, sz, ry, -.25); const [qx, qz] = rot(x, z, 0, -.104, ry); box('screen', .29, .18, .003, qx, y + .025, qz, ry, -.25); }
+function plant(x, y, z, s = 1) { cyl('pot', .28 * s, .6 * s, x, y, z, 14, 0, 0, .34 * s); sph('leaf', .45 * s, x, y + .95 * s, z, 1, 1.5, 1, 9); sph('leaf', .35 * s, x + .2 * s, y + 1.35 * s, z - .1 * s, 1, 1.3, 1, 8); }
+function sofa(x, y, z, ry, w = 2.2, key = 'leather') { const [bx, bz] = rot(x, z, 0, .38, ry); box(key, w, .42, .9, x, y + .08, z, ry); box(key, w, .5, .2, bx, y + .45, bz, ry); for (const s of [-1, 1]) { const [ax, az] = rot(x, z, s * (w / 2 - .1), 0, ry); box(key, .2, .62, .9, ax, y + .08, az, ry); } }
+function curtain(x, y, z, ry, w = 1.6, h = 3.2) { const g = new THREE.PlaneGeometry(w, h, 24, 1); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) / w * 24) * .07); g.computeVertexNormals(); put('curtain', g, x, y + h / 2, z, ry); }
+function lightsGrid(y, x0, x1, z0, z1, sx = 4, sz = 4, w = .12, l = 1.4) { for (let x = x0; x <= x1; x += sx) for (let z = z0; z <= z1; z += sz) box('led', l, .03, w, x, y, z); }
+
+/* ---------- Verkaufshalle (ehem. OBI), Beratung, Bürotrakt ---------- */
+function buildOffice() {
+  const O = OBI, W = O.x1 - O.x0, cx = (O.x0 + O.x1) / 2, cz = (O.z0 + O.z1) / 2, D = O.z1 - O.z0;
+  // Hülle mit Pultdach
+  box('polished', W, .03, D, cx, 0, cz);
+  wallX('clad', O.z0, O.x0, O.x1, 0, O.hN, .3, 0);
+  slopeWall('cladS', O.x0 - .15, O.z0, O.z1, O.hN, O.hS, .3); col(0, O.x0 - .3, O.x0, O.z0, O.z1);
+  slopeWall('cladS', O.x1 - .15, O.z0, O.z1, O.hN, O.hS, .3, [[-6, 4, 0, 6.2], [6, 12, 0, 4.6]]);
+  col(0, O.x1 - .3, O.x1, O.z0, -6); col(0, O.x1 - .3, O.x1, -6, 4); col(0, O.x1 - .3, O.x1, 12, O.z1);
+  box('glassF', .04, 6.2, 10, O.x1, 0, -1); for (let z = -6; z <= 4.01; z += 2) box('alu', .25, 6.2, .1, O.x1, 0, z); box('alu', .25, .12, 10, O.x1, 3.1, -1);
+  box('glassF', .03, 2.7, 2, O.x1 + .02, 0, 7.1); box('glassF', .03, 2.7, 2, O.x1 + .02, 0, 10.9); box('alu', .3, 1.9, 6.2, O.x1, 2.7, 9); box('alu', .3, .2, 6, O.x1, 4.4, 9);
+  // Südwand: unten innen (Übergang zur Beratung), oben Fassade mit Fensterband für den Bürotrakt
+  wallX('clad', O.z1, O.x0, O.x1, 0, 6, .3, 0, [[-8, -3, 3]]);
+  wallX('clad', O.z1, O.x0, O.x1, 6, O.hS - 6, .3, null, [[-33.6, -12.4, 7.2]]);
+  box('clad', 21.2, O.hS - 6 - 7.2, .3, -23, 13.2, O.z1); box('clad', 21.2, .8, .3, -23, 6, O.z1);
+  box('glassF', 21.2, 6.4, .04, -23, 6.8, O.z1 + .1); for (let x = -33.6; x <= -12.39; x += 2.12) box('alu', .1, 6.4, .25, x, 6.8, O.z1 + .1); box('alu', 21.2, .12, .25, -23, 10.2, O.z1 + .1);
+  // Dach
+  const ang = Math.atan2(O.hS - O.hN, D), Ld = Math.hypot(D, O.hS - O.hN);
+  box('roof', W + .8, .45, Ld + .3, cx, (O.hN + O.hS) / 2 - .2, cz, 0, -ang);
+  box('red', .4, .5, Ld + .3, O.x1 + .05, (O.hN + O.hS) / 2 - .35, cz, 0, -ang); box('red', .4, .5, Ld + .3, O.x0 - .05, (O.hN + O.hS) / 2 - .35, cz, 0, -ang);
+  box('red', W + .8, .5, .4, cx, O.hS - .3, O.z1 + .05); box('red', W + .8, .5, .4, cx, O.hN - .3, O.z0 - .05);
+  for (let z = O.z0 + 4; z < O.z1; z += 6) { box('darkIn', W - .4, .8, .3, cx, roofY(z) - 1.1, z); }
+  for (let z = O.z0 + 3; z < 18; z += 4.5) for (let x = O.x0 + 4; x < O.x1 - 3; x += 8) { box('led', 6, .05, .1, x + 3, 6.2, z); box('black', .02, roofY(z) - 7.3, .02, x, 6.25, z); box('black', .02, roofY(z) - 7.3, .02, x + 6, 6.25, z); }
+  logoPanel(16, O.x1 + .35, 6.6, 15.5, H, .7);
+  logoPanel(12, -5, 7.6, O.z1 + .35, 0, .7);
+  sign(['VERKAUF'], 3.6, .8, O.x1 + .52, 4.55 - .8 + .4, 9, H, { interior: false, glow: .5 });
+  box('black', 4, .45, 9, O.x1 + 2, 4.6, 9); box('red', 4.02, .12, 9.02, O.x1 + 2, 4.95, 9); box('led', 3, .02, .2, O.x1 + 2, 4.59, 9);
+  // Empfang
+  solid('black', 1.1, 1.1, 6, -3.5, 0, 9, 0); box('oak', 1.25, .06, 6.2, -3.5, 1.1, 9); box('red', .02, .12, 6.02, -2.94, .2, 9);
+  for (const z of [7, 9.5, 11.5]) { box('black', .03, .34, .56, -3.9, 1.3, z); box('screen', .005, .3, .52, -3.92, 1.32, z); chair(-4.6, 0, z, -H, 'black'); }
+  person(-4.8, 7.3, H); person(-4.8, 11.2, H);
+  sign(['Willkommen bei der Autowelt Prusseit'], 9, .7, -3.5, 4.3, 9, -H, { double: true, glow: .4 });
+  // Stehtische
+  for (const tx of [-11, -20]) for (const tz of [0, 6, 12]) {
+    solid('oak', 5.6, .06, 1.25, tx, 1.0, tz, null); col(0, tx - 2.8, tx + 2.8, tz - .62, tz + .62);
+    for (const s of [-1, 1]) box('black', .1, 1.0, .9, tx + s * 2.4, 0, tz);
+    for (let i = 0; i < 3; i++) laptop(tx - 1.8 + i * 1.8, 1.06, tz + (i % 2 ? .25 : -.25), (i % 2) ? 0 : PI);
+  }
+  person(-11.6, -.9, 0); person(-11.3, .9, PI); person(-20, 5.1, 0); person(-19.4, 6.9, PI); person(-10.5, 12.9, PI);
+  sign(['Fahrzeugberatung'], 4, .6, -15.5, 4.2, 6, 0, { double: true });
+  // LED-Wand Bestand
+  ledEG = ledWall(16, 2.4, -15, 3.2, O.z0 + .35, 0); box('black', 16.4, 2.8, .2, -15, 3.0, O.z0 + .22);
+  // Ausstellungsfahrzeuge
+  for (const [x, z, c, t, r] of [[-4.5, -5.5, '#b2141c', 1, PI * .75], [-28, -4, '#f2f2ef', 0, PI * .3], [-28, 9, '#16171a', 3, -PI * .2]]) { cyl('darkIn', 2.9, .08, x, 0, z, 48); const car = carMesh(t, c); car.position.set(x, .08, z); car.rotation.y = r; scene.add(car); col(0, x - 2.4, x + 2.4, z - 2.4, z + 2.4); box('led', 3, .02, .2, x, 6.1, z); }
+  for (const p of [[1.5, -8.5], [1.5, 14.5], [-32.8, -8.5], [-8.5, 28.5], [-2.5, 28.5]]) plant(p[0], 0, p[1], 1.2);
+  solid('black', 4, 1.05, .8, -7, 0, 16, 0); box('oak', 4.1, .05, .9, -7, 1.05, 16); box('steelIn', .4, .5, .4, -8.5, 1.1, 16); sign(['Kaffeebar'], 2, .45, -7, 2.2, 16.42, 0);
+  // ===== Beratung im flachen Südteil (15 Büros) =====
+  const L_ = LOW, lw = L_.x1 - L_.x0, lcx = (L_.x0 + L_.x1) / 2, lcz = (L_.z0 + L_.z1) / 2;
+  box('carpetA', lw, .03, L_.z1 - L_.z0, lcx, 0, lcz);
+  wallZ('clad', L_.x1, L_.z0, L_.z1, 0, L_.h, .3, 0);
+  wallX('clad', L_.z1, L_.x0, L_.x1, 0, .9, .3, 0); wallX('clad', L_.z1, L_.x0, L_.x1, 2.9, L_.h - 2.9, .3, null);
+  box('glassF', lw, 2, .04, lcx, .9, L_.z1 + .05); for (let x = L_.x0; x <= L_.x1; x += 4.03) box('alu', .1, 2, .2, x, .9, L_.z1 + .05);
+  box('roof', lw + .3, .3, L_.z1 - L_.z0 + .3, lcx, L_.h, lcz); plane('grass', lw - .4, L_.z1 - L_.z0 - .4, lcx, L_.h + .31, lcz);
+  box('red', lw + .32, .25, L_.z1 - L_.z0 + .32, lcx, L_.h - .45, lcz);
+  for (let i = 0; i < 5; i++) box('white', 1.4, .5, 1.4, L_.x0 + 4 + i * 7.5, L_.h + .3, 38.2);
+  box('wallW', lw, .03, L_.z1 - L_.z0, lcx, 3.2, lcz);
+  for (let x = L_.x0 + 3; x < L_.x1; x += 4) box('led', 1.4, .03, .12, x, 3.17, 38.25);
+  // Nordreihe (6) mit Durchgang, Südreihe (9)
+  const nOff = [], sOff = [];
+  const nA = [[-33.7, -29.1], [-29.1, -24.4], [-24.4, -19.7], [-19.7, -15], [-15, -10.3], [-10.3, -8], [-3, 2.5]];
+  glassX(37, -33.7, -8, 0, 3.2, 0, [[-32.8, -31.8], [-28.2, -27.2], [-23.5, -22.5], [-18.8, -17.8], [-14.1, -13.1]]);
+  glassX(37, -3, 2.5, 0, 3.2, 0, [[-2.1, -1.1]]);
+  for (const x of [-29.1, -24.4, -19.7, -15, -10.3]) wallZ('wallW', x, 29.8, 37, 0, 3.2, .12, 0);
+  wallZ('wallW', -8, 29.8, 37, 0, 3.2, .12, 0); wallZ('wallW', -3, 29.8, 37, 0, 3.2, .12, 0);
+  for (const [a, b] of [[-33.7, -29.1], [-29.1, -24.4], [-24.4, -19.7], [-19.7, -15], [-15, -10.3], [-3, 2.5]]) nOff.push({ x: (a + b) / 2, z: 32.8, ry: PI, w: b - a });
+  const sw = (2.5 + 33.7) / 9; const sg = []; for (let k = 0; k < 9; k++) sg.push([-33.7 + k * sw + .3, -33.7 + k * sw + 1.3]);
+  glassX(39.5, -33.7, 2.5, 0, 3.2, 0, sg);
+  for (let k = 1; k < 9; k++) wallZ('wallW', -33.7 + k * sw, 39.5, 45.2, 0, 3.2, .12, 0);
+  for (let k = 0; k < 9; k++) sOff.push({ x: -33.7 + (k + .5) * sw, z: 42.7, ry: 0, w: sw });
+  let n = 1;
+  for (const o of [...nOff, ...sOff]) {
+    const nn = String(n).padStart(2, '0');
+    cyl('black', .05, .72, o.x, 0, o.z, 8); cyl('oak', .62, .04, o.x, .72, o.z, 28);
+    for (let a = 0; a < 3; a++) { const an = o.ry + PI + (a - 1) * 1.15; chair(o.x + Math.sin(an) * .95, 0, o.z + Math.cos(an) * .95, an, a === 1 ? 'black' : 'fabric'); }
+    laptop(o.x, .76, o.z, o.ry);
+    const wz = o.ry === 0 ? 45.1 : 29.95, dz = o.ry === 0 ? -.03 : .03;
+    box('black', 1.4, .8, .04, o.x, 1.4, wz); box('screen', 1.34, .74, .01, o.x, 1.43, wz + dz);
+    sign([`Beratung ${nn}`], .95, .24, o.x + (o.ry === 0 ? .8 : -.8), 2.55, o.ry === 0 ? 39.47 : 37.03, o.ry === 0 ? PI : 0, { size: .7, bar: false, glow: .3 });
+    if (n % 3 === 1) person(o.x + .2, o.z + (o.ry === 0 ? -1.05 : 1.05), o.ry === 0 ? PI : 0);
+    n++;
+  }
+  sign(['Beratungsbüros 01 – 15'], 4, .55, -5.5, 3.55, 29.3, PI, { glow: .4 });
+  // ===== Bürotrakt Haus-in-Haus =====
+  const B = BLK, bw = B.x1 - B.x0, bcx = (B.x0 + B.x1) / 2, bcz = (B.z0 + B.z1) / 2;
+  const FIN = [null, 'carpetA', 'carpetD', 'parquet'];
+  for (let i = 1; i < 4; i++) { box('slab', bw, .3, B.z1 - B.z0, bcx, LV[i] - .3, bcz); box(FIN[i], bw, .02, B.z1 - B.z0, bcx, LV[i], bcz); box('wallW', bw, .02, B.z1 - B.z0, bcx, LV[i] - .33, bcz); }
+  box('slab', bw + .3, .4, B.z1 - B.z0 + .3, bcx, ROOF, bcz); box('red', bw + .32, .2, .2, bcx, ROOF + .2, B.z0);
+  // Nordfassade Glas (alle Etagen), Ost: Kern + Glas
+  for (let i = 0; i < 4; i++) {
+    const y0 = LV[i], h = (i < 3 ? LV[i + 1] - .3 : ROOF) - y0;
+    const gaps = i === 0 ? [[-30, -27.6, 2.4], [-20, -17.6, 2.4]] : [];
+    glassX(B.z0, B.x0 + .2, -16, y0, h, i, gaps, 'black', 'glassIn', 1.5, .07);
+    if (i > 0) { box('black', 18, .05, .05, -25, y0 + 1.05, B.z0 - .05); glassZ(-12, B.z0, 22, y0, h, i, [], 'black', 'glassIn', 1.5, .07); }
+    box('black', bw + .2, .3, .2, bcx, y0 + h, B.z0);
+  }
+  wallZ('core', -16, 22, B.z1, 0, ROOF, .3, null); wallX('core', 22, -16, -12, 0, ROOF, .3, null); wallZ('core', -12, 22, B.z1, 0, ROOF, .3, null);
+  for (let f = 0; f < 4; f++) {
+    col(f, -16.2, -11.8, 22, B.z1);
+    box('black', 3.4, 2.5, .02, -14, LV[f] + .02, 21.83);
+    for (const x of [-14.85, -13.15]) box('brushed', 1.5, 2.3, .04, x, LV[f] + .03, 21.8);
+    sign([['EG', '1.OG', '2.OG', '3.OG'][f], FLOORNAMES[f].split('· ')[1]], 1.4, .5, -14, LV[f] + 2.75, 21.78, PI, { size: .58, size2: .32 });
+  }
+  col(0, B.x0, -16.2, B.z1 - .15, B.z1); col(0, -16.2, -16, 22, B.z1);
+  // EG: Kunden-Lounge & Übergabe
+  sofa(-30, 0, 26.5, PI, 2.6, 'cognac'); sofa(-30, 0, 21.5, 0, 2.6, 'cognac'); box('walnut', 1.4, .42, .9, -30, 0, 24); box('rug', 4.5, .012, 6, -30, .035, 24);
+  sofa(-23, 0, 27.5, PI, 2.6, 'leather'); box('walnut', 1.2, .42, .8, -23, 0, 26);
+  plant(-33, 0, 28.5, 1.1); plant(-17, 0, 19.3, 1); sign(['Kunden-Lounge & Fahrzeugübergabe'], 6, .55, -25, 3.0, B.z0 - .06, PI, { glow: .4 });
+  lightsGrid(3.05, -32, -18, 20, 28, 4, 4, .3, .3);
+  // 1.OG Einkauf
+  const y1 = LV[1];
+  for (const zc of [21.8, 26.4]) {
+    box('black', 14, .72, .2, -25.5, y1, zc); box('walnut', 14.2, .05, 1.7, -25.5, y1 + .72, zc); col(1, -32.6, -18.4, zc - .85, zc + .85);
+    for (let i = 0; i < 5; i++) { const x = -31 + i * 2.75; for (const s of [-1, 1]) { const cz2 = zc + s * 1.2; if (cz2 > 28.6 || cz2 < 19.1) continue; chair(x, y1, cz2, s > 0 ? 0 : PI, 'black'); for (const ox of [-.33, .33]) { box('black', .04, .2, .04, x + ox, y1 + .76, zc + s * .25); box('black', .62, .37, .03, x + ox, y1 + .95, zc + s * .25); box('screen', .58, .33, .005, x + ox, y1 + .97, zc + s * .27); } if ((i + (s > 0 ? 1 : 0)) % 2 === 0) person(x, cz2, s > 0 ? 0 : PI, false, y1); } }
+  }
+  ledOG = ledWall(9, 1.9, B.x0 + .3, y1 + .9, 23.9, H); box('black', .12, 2.2, 9.4, B.x0 + .22, y1 + .75, 23.9);
+  box('black', .3, 1.6, .3, -17.2, y1, 19.6); cyl('brass', .24, .3, -17.2, y1 + 1.75, 19.6, 20, 0, 0, .1); sph('brass', .09, -17.2, y1 + 2.08, 19.6); sign(['DEAL-GLOCKE'], 1.4, .32, -17.2, y1 + 1.25, 19.78, 0, { glow: .4 });
+  lightsGrid(y1 + 3.05, -32, -18, 20, 28, 4, 4, .12, 2.6);
+  // 2.OG Führung + 3.OG Chef: Flur an der Glasfront, Räume nach Süden (Fensterband)
+  for (const [y, rooms] of [[LV[2], [[-34, -28, 'Leitung Verkauf'], [-28, -22, 'Leitung Einkauf'], [-22, -16, 'Besprechung']]], [LV[3], [[-34, -21.5, 'Geschäftsführung'], [-21.5, -16, 'Konferenz']]]]) {
+    const f = y === LV[2] ? 2 : 3;
+    wallX('walnutWall', 20.4, B.x0 + .2, -16, y, 3, .15, f, rooms.map(([a, b]) => [b - 1.6, b - .5, 2.4]));
+    for (const [a] of rooms.slice(1)) wallZ('wallDark', a, 20.4, B.z1, y, 3, .15, f);
+    for (const [a, b, nm] of rooms) {
+      sign([nm], 1.5, .3, b - 1.05, y + 2.62, 20.3, PI, { size: .7, bar: false, bg: '#1a1612', fg: '#d9c39a', glow: .2 });
+      curtain(a + .9, y + .05, B.z1 - .3, PI, 1.3, 2.9); curtain(b - .9, y + .05, B.z1 - .3, PI, 1.3, 2.9);
+      for (let x = a + 1.5; x < b; x += 2.5) cyl('led', .12, .02, x, y + 2.97, 25, 14);
+      const w = b - a, rx = (a + b) / 2;
+      if (nm === 'Besprechung' || nm === 'Konferenz') {
+        box('walnut', Math.min(4, w - 2), .06, 1.5, rx, y + .74, 24.8); box('black', Math.min(3, w - 3), .74, .7, rx, y, 24.8); col(f, rx - 1.6, rx + 1.6, 24, 25.6);
+        for (let i = 0; i < 2; i++) { chair(rx - .8 + i * 1.6, y, 23.6, PI, 'leather', true); chair(rx - .8 + i * 1.6, y, 26, 0, 'leather', true); }
+        box('screen', .01, .9, 1.6, a + .1, y + 1.1, 24.8);
+      } else if (nm === 'Geschäftsführung') {
+        box('rug', 6, .012, 5, rx + 1.5, y + .04, 24.6);
+        deskSet(rx + 2.5, y, 26.6, PI, { w: 3, d: 1.2, top: 'walnut', mon: 1, ck: 'leather', exec: true }); col(f, rx + 1, rx + 4, 26, 27.2);
+        chair(rx + 1.8, y, 24.6, 0, 'cognac', true); chair(rx + 3.2, y, 24.6, 0, 'cognac', true);
+        sofa(a + 1.3, y, 24.3, -H, 2.8, 'cognac'); box('walnut', 1, .42, 1.8, a + 2.8, y, 24.3);
+        box('books', 4, 2.6, .4, rx - 2.6, y, 20.75); box('art', 1.6, 1.1, .03, rx + 2.5, y + 1.4, 20.6); plant(b - .8, y, 21.3, 1.1); plant(a + .8, y, 28.4, 1.1);
+      } else {
+        deskSet(rx - .4, y, 26.4, PI, { w: 2.2, d: 1, top: 'walnut', mon: 1, ck: 'leather', exec: true }); col(f, rx - 1.5, rx + .7, 25.9, 26.9);
+        chair(rx - .9, y, 24.9, 0, 'leather'); chair(rx + .1, y, 24.9, 0, 'leather');
+        box('rug', 3.4, .012, 2.6, rx, y + .04, 25.2); plant(a + .6, y, 21.2, .9); box('art', 1.6, 1.1, .03, rx, y + 1.3, 20.58);
+      }
+    }
+    box('rug', 17, .01, 1.4, -25, y + .03, 19.5);
+  }
+  sign(['FÜHRUNGSETAGE'], 3, .45, -14, LV[2] + 2.45, 19.2, 0, { bg: '#1a1612', fg: '#d9c39a', bar: false, glow: .3 });
+  sign(['CHEFETAGE'], 2.6, .45, -14, LV[3] + 2.45, 19.2, 0, { bg: '#1a1612', fg: '#d9c39a', bar: false, glow: .3 });
+}
+function roomExec() { }
+
+/* ---------- LED-Wände (dynamisch) ---------- */
+let ledEG, ledOG;
+function ledWall(w, h, x, y, z, ry) {
+  const c = document.createElement('canvas'); c.width = 2048; c.height = Math.round(2048 * h / w);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.MeshBasicMaterial({ map: t, toneMapped: false });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); mesh.position.set(x, y + h / 2, z); mesh.rotation.y = ry; scene.add(mesh);
+  return { c, g: c.getContext('2d'), t };
+}
+function drawLED(time) {
+  const F = '"Barlow Condensed", Barlow, sans-serif';
+  if (ledEG) {
+    const { c, g, t } = ledEG, W = c.width, Hh = c.height;
+    g.fillStyle = '#08080a'; g.fillRect(0, 0, W, Hh);
+    g.fillStyle = '#d7303a'; g.fillRect(0, 0, W, 14);
+    g.fillStyle = '#fff'; g.font = `800 ${Hh * .17}px ${F}`; g.textAlign = 'left'; g.textBaseline = 'top';
+    g.fillText('BESTAND LIVE', 70, 60);
+    const parked = BAYS.filter(b => b.occ).length;
+    const cells = [['Fahrzeuge auf dem Platz', String(parked)], ['heute aufbereitet', String(17 + (time / 9 | 0) % 40)], ['heute fotografiert', String(15 + (time / 9 | 0) % 40)], ['Beratungsbüros frei', String(4 + (time / 30 | 0) % 6) + ' / 15']];
+    cells.forEach(([l, v], i) => { const x = 70 + i * 490; g.fillStyle = '#9a9aa0'; g.font = `600 ${Hh * .065}px ${F}`; g.fillText(l, x, Hh * .42); g.fillStyle = i === 0 ? '#d7303a' : '#fff'; g.font = `800 ${Hh * .25}px ${F}`; g.fillText(v, x, Hh * .5); });
+    g.fillStyle = '#5c5c62'; g.font = `500 ${Hh * .05}px ${F}`; g.fillText('Beispielwerte · Konzept', 70, Hh * .87);
+    t.needsUpdate = true;
+  }
+  if (ledOG) {
+    const { c, g, t } = ledOG, W = c.width, Hh = c.height;
+    g.fillStyle = '#060608'; g.fillRect(0, 0, W, Hh);
+    g.textBaseline = 'top'; g.textAlign = 'left';
+    g.fillStyle = '#d7303a'; g.font = `800 ${Hh * .16}px ${F}`; g.fillText('EINKAUF LIVE', 60, 40);
+    const done = 31 + (time / 6 | 0) % 20, goal = 50;
+    g.fillStyle = '#fff'; g.font = `800 ${Hh * .3}px ${F}`; g.fillText(`${done}`, 60, Hh * .3);
+    g.fillStyle = '#9a9aa0'; g.font = `600 ${Hh * .07}px ${F}`; g.fillText(`von ${goal} Ankäufen – Tagesziel`, 60, Hh * .66);
+    g.fillStyle = '#26262b'; g.fillRect(60, Hh * .78, 760, 26); g.fillStyle = '#d7303a'; g.fillRect(60, Hh * .78, 760 * Math.min(1, done / goal), 26);
+    const teams = [['Team Nord', 12], ['Team Süd', 9], ['Team Online', 8], ['Team Leasing-Rückläufer', 6], ['Team Händler', 4]];
+    g.font = `700 ${Hh * .075}px ${F}`;
+    teams.forEach(([n, v], i) => { const yy = 60 + i * Hh * .15, vv = v + ((time / (8 + i * 3)) | 0) % 5; g.fillStyle = i === 0 ? '#d7303a' : '#fff'; g.fillText(`${i + 1}. ${n}`, 1000, yy); g.textAlign = 'right'; g.fillText(String(vv), 1960, yy); g.textAlign = 'left'; });
+    const tick = '   +++ Ankauf BMW 320d Touring +++ Ankauf VW Tiguan 2.0 TDI +++ Ankauf Audi A4 Avant +++ Ankauf Skoda Octavia Combi +++ Ankauf Mercedes C 220 d +++ Beispielwerte · Konzept';
+    g.fillStyle = '#d7303a'; g.fillRect(0, Hh - 70, W, 70); g.fillStyle = '#fff'; g.font = `700 ${46}px ${F}`;
+    const tw = g.measureText(tick).width; const off = (time * 140) % tw; g.fillText(tick, -off, Hh - 60); g.fillText(tick, tw - off, Hh - 60);
+    t.needsUpdate = true;
+  }
+}
+
+/* ---------- Animierter Prozess ---------- */
+const ANIM = []; let spawnT = 0, plateNo = 1203;
+const BELT_V = 1.9, BELT_Z = -36, BELT_END = 6;
+const PIN = (() => { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.ConeGeometry(.45, 1.3, 20), MAT.pin); c.rotation.x = PI; c.position.y = .65; const s = new THREE.Mesh(new THREE.SphereGeometry(.55, 20, 14), MAT.pin); s.position.y = 1.5; const d = new THREE.Mesh(new THREE.SphereGeometry(.22, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); d.position.set(0, 1.5, 0); d.scale.setScalar(1.05); g.add(c, s); g.visible = false; scene.add(g); return g; })();
+function spawnCar() {
+  let a = ANIM.find(c => c.st === 'idle');
+  if (!a) {
+    if (ANIM.length < 24) { const t = R() * 4 | 0; const m = carMesh(t, carColor()); scene.add(m); const tag = new THREE.Mesh(new THREE.PlaneGeometry(.5, .35), MAT.white); tag.position.set(.75, CARTYPES[t].belt + .12, 0); tag.rotation.y = -H; tag.rotation.order = 'YXZ'; tag.rotation.x = -.5; tag.visible = false; m.add(tag); a = { m, tag, t }; ANIM.push(a); }
+    else { a = ANIM.filter(c => c.st === 'parked').sort((p, q) => p.pt - q.pt)[0]; if (!a) return; a.bay.occ = false; a.bay.anim = false; }
+  }
+  a.st = 'belt'; a.x = -72; a.m.position.set(a.x, 0, BELT_Z); a.m.rotation.y = 0; a.m.visible = true; a.tag.visible = false; a.plate = `BB-AP ${plateNo++}`;
+}
+function assignBay(a) {
+  let free = ANIMBAYS.filter(b => !b.anim);
+  if (!free.length) { const old = ANIM.filter(c => c.st === 'parked').sort((p, q) => p.pt - q.pt)[0]; if (old) { old.st = 'idle'; old.m.visible = false; old.bay.anim = false; old.bay.occ = false; } free = ANIMBAYS.filter(b => !b.anim); }
+  const bay = free[R() * free.length | 0]; bay.anim = true; a.bay = bay;
+  const P = [[BELT_END, BELT_Z], [BELT_END + 2.8, -33], [9.2, -27], [12.5, -22], [15, -18], [15, bay.z - 3], [17.3, bay.z - .6], [bay.x, bay.z]];
+  a.curve = new THREE.CatmullRomCurve3(P.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal'); a.len = a.curve.getLength(); a.s = 0; a.st = 'drive';
+  gpsToast(`GPS-Leitsystem: ${a.plate} → Stellplatz ${bay.id}`); PIN.position.set(bay.x, 0, bay.z); PIN.visible = true; PIN.userData.bay = bay;
+}
+let gpsTimer = 0;
+function gpsToast(t) { $('gpsT').textContent = t; $('gps').classList.add('show'); gpsTimer = 5; }
+const _v = new THREE.Vector3();
+let flash = 0;
+function updateAnim(dt, time) {
+  spawnT -= dt;
+  const last = ANIM.filter(c => c.st === 'belt').reduce((m, c) => Math.min(m, c.x), 999);
+  if (spawnT <= 0 && last > -58) { spawnCar(); spawnT = 6.5; }
+  for (const a of ANIM) {
+    if (a.st === 'belt') {
+      a.x += BELT_V * dt; a.m.position.set(a.x, a.x > NB.x0 ? .12 : 0, BELT_Z);
+      if (a.x > -1) a.tag.visible = true;
+      if (a.x > -12 && a.x < -8) flash = Math.max(flash, 1);
+      if (a.x >= BELT_END) assignBay(a);
+    } else if (a.st === 'drive') {
+      a.s = Math.min(a.len, a.s + 4.2 * dt); const u = a.s / a.len; a.curve.getPointAt(u, _v); a.m.position.set(_v.x, 0, _v.z);
+      const tg = a.curve.getTangentAt(Math.min(.999, u)); a.m.rotation.y = Math.atan2(-tg.z, tg.x);
+      if (u >= 1) { a.st = 'parked'; a.pt = time; a.bay.occ = true; if (PIN.userData.bay === a.bay) PIN.visible = false; }
+    }
+  }
+  for (const s of spinners) { const near = ANIM.some(a => a.st === 'belt' && Math.abs(a.x - s.x) < 4); s.m.rotation[s.ax === 'y' ? 'y' : 'y'] += dt * (near ? 9 : 2); }
+  flash = Math.max(0, flash - dt * 2.5);
+  MAT.studioLight.emissiveIntensity = 1.4 + (Math.sin(time * 40) > .6 ? flash * 6 : 0);
+  T.belt.offset.x -= BELT_V * dt / .8;
+  if (PIN.visible) { PIN.position.y = 1.6 + Math.sin(time * 3) * .25; PIN.rotation.y += dt * 1.5; }
+  for (const f of FLAGS) { const p = f.mesh.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x0 = f.base[i * 3], y0 = f.base[i * 3 + 1]; const k = (x0 + .8) / 1.6; p.setZ(i, Math.sin(k * 5 - time * 3.2 + f.ph + y0 * .4) * .16 * k); } p.needsUpdate = true; f.mesh.geometry.computeVertexNormals(); }
+}
+
+/* ---------- Spieler / Steuerung ---------- */
+const P = { x: 20, z: -37.2, yaw: 2.6, pitch: -.03, f: 0 };
+const keys = {};
+let mode = 'walk', started = false;
+const orbit = new OrbitControls(camera, canvas); orbit.enabled = false; orbit.enableDamping = true; orbit.maxPolarAngle = 1.47; orbit.minDistance = 15; orbit.maxDistance = 650; orbit.target.set(0, 0, 0);
+function blocked(x, z, f) { const r = .3; for (const c of COL[f]) if (x > c[0] - r && x < c[1] + r && z > c[2] - r && z < c[3] + r) return true; return Math.abs(x) > 560 || Math.abs(z) > 560; }
+function inOffice(x, z) { return x > BLK.x0 && x < BLK.x1 && z > BLK.z0 - .1 && z < BLK.z1; }
+function move(dx, dz) {
+  const f = P.f; const was = blocked(P.x, P.z, f);
+  if (was) { P.x += dx; P.z += dz; return; }
+  if (!blocked(P.x + dx, P.z, f)) P.x += dx;
+  if (!blocked(P.x, P.z + dz, f)) P.z += dz;
+  if ((f > 0 && f < 4 && !inOffice(P.x, P.z)) || (f === 4 && !inLower(P.x, P.z)) || (f === 0 && !onUpper(P.x, P.z))) { P.x -= dx; P.z -= dz; }
+}
+const joy = { id: null, x: 0, y: 0, ox: 0, oy: 0 }, look = { id: null, lx: 0, ly: 0 };
+let drag = null;
+const yawPitch = (dx, dy, s) => { P.yaw -= dx * s; P.pitch = Math.max(-1.45, Math.min(1.45, P.pitch - dy * s)); };
+canvas.addEventListener('pointerdown', e => {
+  if (!started || mode !== 'walk') return;
+  canvas.focus();
+  if (e.pointerType === 'touch') {
+    if (e.clientX < innerWidth * .45 && joy.id === null) { joy.id = e.pointerId; joy.ox = e.clientX; joy.oy = e.clientY; joy.x = joy.y = 0; const j = $('joy'); j.style.display = 'block'; j.style.left = e.clientX + 'px'; j.style.top = e.clientY + 'px'; j.firstElementChild.style.transform = ''; }
+    else if (look.id === null) { look.id = e.pointerId; look.lx = e.clientX; look.ly = e.clientY; }
+    canvas.setPointerCapture(e.pointerId);
+  } else {
+    drag = { x: e.clientX, y: e.clientY };
+    if (!MOBILE && document.pointerLockElement !== canvas) { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => { }); } catch (_) { } }
+  }
+});
+addEventListener('pointermove', e => {
+  if (mode !== 'walk' || !started) return;
+  if (e.pointerType === 'touch') {
+    if (e.pointerId === joy.id) { let dx = e.clientX - joy.ox, dy = e.clientY - joy.oy; const l = Math.hypot(dx, dy); if (l > 55) { dx *= 55 / l; dy *= 55 / l; } joy.x = dx / 55; joy.y = dy / 55; $('joy').firstElementChild.style.transform = `translate(${dx}px,${dy}px)`; }
+    else if (e.pointerId === look.id) { yawPitch(e.clientX - look.lx, e.clientY - look.ly, .0055); look.lx = e.clientX; look.ly = e.clientY; }
+  } else if (document.pointerLockElement === canvas) yawPitch(e.movementX, e.movementY, .0022);
+  else if (drag) { yawPitch(e.clientX - drag.x, e.clientY - drag.y, .004); drag.x = e.clientX; drag.y = e.clientY; }
+});
+const endTouch = e => { if (e.pointerId === joy.id) { joy.id = null; joy.x = joy.y = 0; $('joy').style.display = 'none'; } if (e.pointerId === look.id) look.id = null; if (e.pointerType !== 'touch') drag = null; };
+addEventListener('pointerup', endTouch); addEventListener('pointercancel', endTouch);
+document.addEventListener('pointerlockchange', () => { $('hint').style.opacity = document.pointerLockElement === canvas ? 0 : 1; });
+addEventListener('keydown', e => {
+  keys[e.code] = true;
+  if (!started) return;
+  if (e.code === 'KeyV') toggleView();
+  if (e.code === 'KeyM') $('mapw').classList.toggle('hidden');
+  if (e.code === 'KeyF') fullscreen();
+  if (/^Digit[1-5]$/.test(e.code) && inLift()) { const L = inLift(); const f = L.floors[+e.code.slice(5) - 1]; if (f != null) goFloor(f); }
+  if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
+});
+addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+function fullscreen() { try { const d = document; if (d.fullscreenElement) d.exitFullscreen(); else { const p = d.documentElement.requestFullscreen?.(); p?.catch?.(() => { }); } } catch (_) { } }
+function fadeDo(fn) { const f = $('fade'); f.style.opacity = 1; setTimeout(() => { fn(); f.style.opacity = 0; }, 260); }
+const LIFTS = [{ name: 'Aufzug', x0: -16, x1: -12, z0: 18.9, z1: 21.8, floors: [0, 1, 2, 3], tx: -14, tz: 20.2, yaw: 0, labels: ['EG', '1', '2', '3'] }, { name: 'Treppe', x0: 6.3, x1: 10.3, z0: 36.4, z1: 40.5, floors: [0, 4], tx: 8.3, tz: 38.6, yaw: 0, labels: ['Oben', 'Unten'] }];
+function inLift() { if (mode !== 'walk') return null; return LIFTS.find(L => L.floors.includes(P.f) && P.x > L.x0 && P.x < L.x1 && P.z > L.z0 && P.z < L.z1) || null; }
+function goFloor(f) { const L = inLift(); if (!L || f === P.f) return; fadeDo(() => { P.f = f; P.x = L.tx; P.z = L.tz; P.yaw = L.yaw; }); }
+let liftShown = null;
+function renderLift(L) { $('liftBtns').innerHTML = L.floors.map((f, i) => `<button data-f="${f}"><b>${L.labels[i]}</b><span>${FLOORNAMES[f].split('· ')[1]}</span></button>`).join(''); document.querySelector('#lift h3').textContent = L.name; }
+function toggleView() {
+  if (mode === 'walk') {
+    mode = 'orbit'; orbit.enabled = true; document.exitPointerLock?.();
+    camera.position.set(115, 85, -125); orbit.target.set(0, 0, 0); orbit.update();
+    $('tView').textContent = 'Rundgang'; $('tView').classList.add('on'); $('cross').style.display = 'none'; $('hint').style.display = 'none';
+  } else {
+    mode = 'walk'; orbit.enabled = false; $('tView').textContent = 'Vogelperspektive'; $('tView').classList.remove('on'); $('cross').style.display = ''; $('hint').style.display = '';
+  }
+}
+/* Stationen */
+const SPOTS = [
+  ['Draußen', [
+    ['Einfahrt Mahdentalstraße', 0, 20, -37.2, 2.6, -.03],
+    ['Parkdeck oben', 0, 31.5, -12, PI * .82, -.02],
+    ['Premium-Ausstellung', 0, 15, 20, PI * .5, -.02],
+    ['Parkdeck unten', 4, 31.5, 6, PI, -.02],
+    ['Weiherstraße', 4, 30, 52, -PI * .25, .04],
+  ]],
+  ['Nordhalle – Prozess', [
+    ['1 · Check-in & Schadens-Scan', 0, -58, -30.5, -H + .3, -.05],
+    ['2 · Aufbereitung (Waschstraße)', 0, -43, -32.4, -H + .2, -.03],
+    ['3 · Fotostudio', 0, -11.5, -30.2, 0, -.05],
+    ['4 · Auszeichnung & Ausfahrt', 0, 1, -32, -.5, -.03],
+    ['5 · Räder & Reifenhotel', 0, -38, -25.2, -H, 0],
+  ]],
+  ['Verkaufshalle & Büros', [
+    ['EG · Empfang & Verkauf', 0, -1, 9, H, -.03],
+    ['EG · Beratungsbüros', 0, -14, 38.2, -H, -.03],
+    ['1. OG · Einkauf', 1, -17, 24, H, -.08],
+    ['2. OG · Führungsetage', 2, -17.5, 19.5, H, -.02],
+    ['3. OG · Chefetage', 3, -21.5, 27.5, H + .35, -.05],
+  ]],
+];
+function teleport(s) { if (mode !== 'walk') toggleView(); fadeDo(() => { P.f = s[1]; P.x = s[2]; P.z = s[3]; P.yaw = s[4]; P.pitch = s[5]; }); $('menu').classList.remove('show'); }
+$('menu').innerHTML = SPOTS.map(([h, l], gi) => `<h4>${h}</h4>` + l.map((s, i) => `<button data-g="${gi}" data-i="${i}">${s[0]}</button>`).join('')).join('') + `<h4>Ansicht</h4><button id="mOrbit">Vogelperspektive</button>`;
+$('menu').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'mOrbit') { $('menu').classList.remove('show'); if (mode === 'walk') toggleView(); return; } teleport(SPOTS[+b.dataset.g][1][+b.dataset.i]); });
+$('tMenu').onclick = () => $('menu').classList.toggle('show');
+$('tView').onclick = toggleView; $('tFull').onclick = fullscreen;
+$('liftBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (b) goFloor(+b.dataset.f); });
+
+/* Zonen-Infos */
+const ZONES = [
+  [0, -61, -48, -46.6, -29.6, 'Anlieferung & Check-in', 'Anlieferung über den Lieferweg an der Mahdentalstraße. Das Fahrzeug fährt aufs Förderband, das Team checkt ein – Daten, Schlüssel, Räder-Satz – und das Scanner-Portal dokumentiert jeden Schaden.', 'Nordhalle · Station 1'],
+  [0, -48, -19, -46.6, -29.6, 'Aufbereitung wie bei Mr. Wash', 'Innenreinigung an den Saugerstationen, dann zieht das Förderband das Auto durch Vorwäsche, Bürsten und Trocknung.', 'Nordhalle · Station 2'],
+  [0, -19, -2, -46.6, -29.6, 'Fotostudio', 'Direkt nach der Aufbereitung: weiße Studiobox, Drehteller, Licht von allen Seiten – die Bilder gehen sofort an Website und Börsen.', 'Nordhalle · Station 3'],
+  [0, -2, 5.7, -46.6, -29.6, 'Auszeichnung', 'Preisschild, Finanzierungsbeispiel und QR-Code ans Auto. Durchs Osttor raus – das GPS-Leitsystem weist direkt einen Stellplatz auf dem Parkdeck zu.', 'Nordhalle · Station 4'],
+  [0, -61, -42, -29.6, -15, 'Räderwäsche & Räder-Foto', 'Parallel zum Auto: Winterräder waschen, fotografieren, Profil messen – und ab ins Reifenhotel.', 'Nordhalle · Station 5'],
+  [0, -42, 5.7, -29.6, -15, 'Reifenhotel', '', 'Nordhalle · Station 5'],
+  [0, -34, -12, 18.5, 29.2, 'Kunden-Lounge & Übergabe', 'Im Erdgeschoss des Bürotrakts: Lounge für Kunden und die Fahrzeugübergabe. Darüber Einkauf, Führungs- und Chefetage – als Haus-in-Haus in die hohe Halle gestellt.', 'Erdgeschoss · Bürotrakt'],
+  [0, -34, 2.8, 29.5, 45.5, 'Beratungsbüros', '15 Beratungsbüros im flachen Südteil der Halle. Hierhin geht der Verkäufer mit dem Kunden, sobald es um Finanzierung, Inzahlungnahme und Vertrag geht.', 'Erdgeschoss'],
+  [0, -34, 2.8, -9.7, 29.5, 'Verkauf im Apple-Store-Stil', 'Die große Halle des ehemaligen OBI: Kunden werden am Empfang abgeholt, an den Stehtischen wird kurz in den Bestand geschaut und vorqualifiziert. Bis zu 16 m Raumhöhe, Pultdach, schwarzer Stahl.', 'Erdgeschoss'],
+  [0, 6.3, 23.5, 2, 38, 'Premium-Ausstellung', 'Das ehemalige Gartencenter wird zur überdachten Ausstellung direkt vor dem Eingang – Glasdach, Licht, die besten Fahrzeuge im Blick.', 'Parkdeck · obere Ebene'],
+  [0, 6, 57, -20.5, 46.6, 'Parkdeck · obere Ebene', 'Der Bestand auf dem Parkdeck. Jeder Stellplatz hat eine feste GPS-Koordinate – keine Lampen, keine Schilder pro Platz. Das System sagt dem Team per Handy, wo ein Auto hin soll.', 'Parkdeck'],
+  [0, 6, 57, -46.6, -20.5, 'Hof & Kundenparkplätze', 'Zufahrt von der Mahdentalstraße: vorne die Kundenparkplätze, dahinter weitere Bestandsplätze und die Auffahrt aufs Parkdeck.', 'Außen'],
+  [0, -999, 999, -999, 999, 'Umgebung', 'Rundherum: Mahdentalstraße im Norden, Weiherstraße im Süden. Das Grundstück liegt eine Ebene über der Weiherstraße – darum das Parkdeck mit zwei Ebenen.', 'Außen'],
+  [1, -999, 999, -999, 999, 'Einkauf', 'Das Einkaufsteam im 1. OG des Bürotrakts – mit Glasfront über der Verkaufshalle, Live-Board mit Tagesziel und Deal-Glocke.', '1. Obergeschoss'],
+  [2, -999, 999, -999, 999, 'Führungsetage', 'Repräsentative Büros mit dunklem Teppich, schweren Vorhängen und Nussbaum. Fenster nach Süden über das Gründach, Flur mit Glasfront zur Halle.', '2. Obergeschoss'],
+  [3, -999, 999, -999, 999, 'Chefetage', 'Ganz oben im Bürotrakt: das Büro der Geschäftsführung mit Blick nach Süden und über die Verkaufshalle, dazu der Konferenzraum.', '3. Obergeschoss'],
+  [4, 6, 57, -20.5, 46.6, 'Parkdeck · untere Ebene', 'Untere Ebene mit Einfahrt von der Weiherstraße. Auch hier hat jeder Platz seine GPS-Koordinate. Über die Treppe im Südwesten geht es nach oben.', 'Parkdeck'],
+  [4, -999, 999, -999, 999, 'Weiherstraße', 'Die Weiherstraße liegt eine Ebene tiefer – von hier fährt man direkt in die untere Ebene des Parkdecks.', 'Außen'],
+];
+let zoneKey = '';
+function updateZone() {
+  const f = P.f; let z = ZONES.find(Z => Z[0] === f && P.x >= Z[1] && P.x <= Z[2] && P.z >= Z[3] && P.z <= Z[4] && Z[5] !== 'lift');
+  if (!z) return;
+  let text = z[6];
+  if (z[5] === 'Reifenhotel') text = `Hochregale im Südteil der Nordhalle: Platz für rund ${Math.round(STATS.tires / 100) * 100} Radsätze – gewaschen, fotografiert, mit Profiltiefe im System.`;
+  const key = z[5] + f;
+  if (key !== zoneKey) { zoneKey = key; $('zFl').textContent = z[7]; $('zT').textContent = z[5]; $('zP').textContent = text; }
+  let bay = '';
+  { let best = null, bd = 9; for (const b of BAYS) { if (b.f !== f) continue; const d = Math.abs(b.x - P.x) + Math.abs(b.z - P.z); if (d < bd) { bd = d; best = b; } } if (best && bd < 4) bay = `Du stehst bei Stellplatz ${best.id}`; }
+  $('zB').textContent = bay;
+  const LL = inLift(); if (LL !== liftShown) { liftShown = LL; if (LL) renderLift(LL); } $('lift').classList.toggle('show', !!LL); [...$('liftBtns').children].forEach(b => b.classList.toggle('cur', +b.dataset.f === P.f));
+}
+
+/* Minikarte */
+const mapC = $('map'), mg = mapC.getContext('2d'); const MW = mapC.width, MH = mapC.height;
+const MX0 = -95, MX1 = 95, MZ0 = -82, MZ1 = 72; const msx = MW / (MX1 - MX0), msz = MH / (MZ1 - MZ0);
+const mx = x => (x - MX0) * msx, mz = z => (z - MZ0) * msz;
+let mapBase;
+function drawMapBase() {
+  mapBase = document.createElement('canvas'); mapBase.width = MW; mapBase.height = MH; const g = mapBase.getContext('2d');
+  g.fillStyle = '#4b5a33'; g.fillRect(0, 0, MW, MH);
+  const rect = (c, x0, x1, z0, z1) => { g.fillStyle = c; g.fillRect(mx(x0), mz(z0), (x1 - x0) * msx, (z1 - z0) * msz); };
+  rect('#2e2f31', -600, 600, -69, -57); rect('#2e2f31', -600, 600, 49, 56.6); rect('#2e2f31', -66, -61, -57, 46.6);
+  rect('#3c3d40', 6, 57, -46.6, -20.5); rect('#45474b', 6, 57, -20.5, 46.6);
+  g.fillStyle = '#5b5d62'; for (const b of BAYS) if (b.f === 0) g.fillRect(mx(b.x - 2.3), mz(b.z - 1.1), 4.6 * msx, 2.2 * msz);
+  rect('rgba(255,255,255,.18)', CAN.x0, CAN.x1, CAN.z0, CAN.z1);
+  rect('#18181a', NB.x0, NB.x1, NB.z0, NB.z1); rect('#2a2b2e', ANX.x0, ANX.x1, ANX.z0, ANX.z1); rect('#2a2b2e', ANN.x0, ANN.x1, ANN.z0, ANN.z1);
+  rect('#d7303a', OBI.x0, OBI.x1, OBI.z0, OBI.z1); rect('#a8242c', LOW.x0, LOW.x1, LOW.z0, LOW.z1);
+  g.fillStyle = '#fff'; g.font = '600 14px Barlow'; g.fillText('Mahdentalstraße', mx(-80), mz(-71)); g.fillText('Weiherstraße', mx(-80), mz(60)); g.fillText('Nordhalle', mx(-40), mz(-29)); g.fillText('Verkauf', mx(-26), mz(12)); g.fillText('Parkdeck', mx(22), mz(-6));
+}
+mapC.addEventListener('click', e => {
+  const r = mapC.getBoundingClientRect(); const x = MX0 + (e.clientX - r.left) / r.width * (MX1 - MX0), z = MZ0 + (e.clientY - r.top) / r.height * (MZ1 - MZ0);
+  if (mode !== 'walk') toggleView();
+  let f = inOffice(x, z) && P.f > 0 && P.f < 4 ? P.f : (onUpper(x, z) ? 0 : 4);
+  fadeDo(() => { P.f = f; P.x = x; P.z = z; });
+});
+function drawMap() {
+  if ($('mapw').classList.contains('hidden') || !mapBase) return;
+  mg.drawImage(mapBase, 0, 0);
+  mg.fillStyle = '#ff5a63'; for (const a of ANIM) if (a.st === 'belt' || a.st === 'drive') { mg.beginPath(); mg.arc(mx(a.m.position.x), mz(a.m.position.z), 3, 0, 7); mg.fill(); }
+  if (PIN.visible) { mg.strokeStyle = '#fff'; mg.lineWidth = 2; mg.beginPath(); mg.arc(mx(PIN.position.x), mz(PIN.position.z), 6, 0, 7); mg.stroke(); }
+  const px = mode === 'walk' ? P.x : camera.position.x, pz = mode === 'walk' ? P.z : camera.position.z, yw = mode === 'walk' ? P.yaw : Math.atan2(-(orbit.target.x - camera.position.x), -(orbit.target.z - camera.position.z));
+  mg.save(); mg.translate(mx(px), mz(pz)); mg.rotate(-yw);
+  mg.fillStyle = 'rgba(255,255,255,.18)'; mg.beginPath(); mg.moveTo(0, 0); mg.arc(0, 0, 34, -H - .5, -H + .5); mg.fill();
+  mg.fillStyle = '#fff'; mg.strokeStyle = '#d7303a'; mg.lineWidth = 2.5; mg.beginPath(); mg.moveTo(0, -9); mg.lineTo(6, 7); mg.lineTo(0, 3); mg.lineTo(-6, 7); mg.closePath(); mg.fill(); mg.stroke(); mg.restore();
+  $('mapFloor').textContent = (mode === 'walk' ? FLOORNAMES[P.f] : 'Vogelperspektive') + ' · Klick = hinspringen';
+}
+
+/* ---------- Loop ---------- */
+const clock = new THREE.Clock(); let time = 0, ledT = 0, frame = 0, bob = 0;
+function loop() {
+  requestAnimationFrame(loop);
+  const dt = Math.min(.05, clock.getDelta()); time += dt; frame++;
+  if (mode === 'walk') {
+    let ix = 0, iy = 0;
+    if (keys.KeyW || keys.ArrowUp) iy += 1; if (keys.KeyS || keys.ArrowDown) iy -= 1;
+    if (keys.KeyA || keys.ArrowLeft) ix -= 1; if (keys.KeyD || keys.ArrowRight) ix += 1;
+    if (joy.id !== null) { ix += joy.x; iy -= joy.y; }
+    const l = Math.hypot(ix, iy);
+    if (l > .05) {
+      if (l > 1) { ix /= l; iy /= l; }
+      const sp = (keys.ShiftLeft || keys.ShiftRight ? 9.5 : 4.3) * dt;
+      const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
+      move((fx * iy + rx * ix) * sp, (fz * iy + rz * ix) * sp); bob += dt * 9 * Math.min(1, l);
+    }
+    camera.position.set(P.x, LV[P.f] + 1.68 + Math.sin(bob) * .025, P.z);
+    camera.rotation.set(P.pitch, P.yaw, 0, 'YXZ');
+  } else orbit.update();
+  if (started) updateAnim(dt, time);
+  if (gpsTimer > 0) { gpsTimer -= dt; if (gpsTimer <= 0) $('gps').classList.remove('show'); }
+  ledT -= dt; if (ledT <= 0) { drawLED(time); ledT = .25; }
+  if (frame % 6 === 0) { updateZone(); }
+  if (frame % 2 === 0) drawMap();
+  renderer.shadowMap.needsUpdate = true;
+  if (composer && HQ) composer.render(); else renderer.render(scene, camera);
+}
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer?.setSize(innerWidth, innerHeight); });
+let composer = null, HQ = !MOBILE;
+function setupComposer() {
+  try {
+    const rt = new THREE.WebGLRenderTarget(innerWidth * PR, innerHeight * PR, { type: THREE.HalfFloatType, samples: 4 });
+    composer = new EffectComposer(renderer, rt); composer.setPixelRatio(PR); composer.setSize(innerWidth, innerHeight);
+    composer.addPass(new RenderPass(scene, camera));
+    const ao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+    ao.updateGtaoMaterial({ radius: .7, distanceExponent: 1.2, thickness: 1.5, scale: 1.15, samples: 12, distanceFallOff: 1, screenSpaceRadius: false });
+    ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 12 });
+    ao.blendIntensity = .9; composer.addPass(ao); composer.addPass(new OutputPass());
+  } catch (e) { console.warn(e); composer = null; }
+}
+$('tQ').onclick = () => { HQ = !HQ; if (HQ && !composer) setupComposer(); $('tQ').textContent = HQ ? 'Qualität: Hoch' : 'Qualität: Schnell'; };
+$('tQ').textContent = HQ ? 'Qualität: Hoch' : 'Qualität: Schnell';
+
+/* ---------- Start ---------- */
+async function build() {
+  try { await Promise.race([Promise.all([document.fonts.load('800 60px "Barlow Condensed"'), document.fonts.load('600 30px "Barlow Condensed"'), document.fonts.load('600 15px Barlow')]), new Promise(r => setTimeout(r, 2500))]); } catch (_) { }
+  setLoad('Baue Gelände und Umgebung …'); await nextFrame();
+  buildGround(); buildRoads(); buildNeighbors();
+  setLoad('Lege Stellplätze an und parke den Bestand …'); await nextFrame();
+  buildPlot(); buildParking();
+  setLoad('Baue die Halle mit Förderband, Waschstraße und Reifenhotel …'); await nextFrame();
+  buildWorkshop(); buildTires();
+  setLoad('Baue das Bürogebäude – Verkauf, Einkauf, Führungs- und Chefetage …'); await nextFrame();
+  buildOffice(); buildTrees();
+  setLoad('Fasse Geometrie zusammen …'); await nextFrame();
+  flush(); drawMapBase();
+  $('fBays').textContent = STATS.bays.toLocaleString('de-DE'); $('fTires').textContent = '≈ ' + (Math.round(STATS.tires / 100) * 100).toLocaleString('de-DE');
+  for (let i = 0; i < 7; i++) { spawnCar(); const a = ANIM[ANIM.length - 1]; a.x = -70 + i * 11; }
+  spawnT = 4;
+  renderer.compile(scene, camera); if (HQ) setupComposer();
+  setLoad('Fertig – viel Spaß beim Rundgang.');
+  const bw = $('bWalk'); bw.disabled = false; bw.textContent = 'Rundgang starten'; $('bOrbit').disabled = false;
+  window.__ready = true;
+  loop();
+}
+function start(orbitMode) {
+  started = true; $('intro').classList.add('hide'); $('hudAll').classList.remove('hidden');
+  if (orbitMode) toggleView(); else { canvas.focus(); if (!MOBILE) { try { const p = canvas.requestPointerLock(); p?.catch?.(() => { }); } catch (_) { } } }
+  if (MOBILE) $('hint').style.display = 'none';
+}
+$('bWalk').onclick = () => start(false);
+$('bOrbit').onclick = () => start(true);
+window.__dbg = { BAYS, COL, CARGEO, carBodyMat, carGlassMat, carTrimMat, PIN, ANIM, sunDir, P, camera, toggleView, teleport, SPOTS, scene, renderer, get started() { return started; }, set started(v) { started = v; }, start };
+build().catch(e => { console.error(e); setLoad('Fehler beim Aufbau: ' + e.message); });
+}
+</script>
+</body>
+</html>

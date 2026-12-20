@@ -14,7 +14,7 @@ window.STATIONS = [
     text: 'Von der tiefer liegenden Weiherstraße fährt man direkt in die untere Parkdeck-Ebene. Darüber die Südfassade der Halle mit dem Fensterband der Chefetage.' },
   { id: 'checkin', name: 'Check-in', area: 'Nordhalle · Station 1', x: -58, z: -30.5, y: 1.65, look: 75, lat: -2,
     text: 'Anlieferung über den Lieferweg an der Mahdentalstraße. Das Fahrzeug fährt aufs Förderband, das Team checkt ein und das Scanner-Portal dokumentiert jeden Schaden.' },
-  { id: 'waschstrasse', name: 'Aufbereitung', area: 'Nordhalle · Station 2', x: -37, z: -33, y: 1.65, look: 90, lat: -3,
+  { id: 'waschstrasse', name: 'Aufbereitung', area: 'Nordhalle · Station 2', x: -37, z: -33, y: 1.65, look: 62, lat: -3,
     text: 'Wie bei Mr. Wash: Innenreinigung an den Saugerstationen, dann zieht das Förderband das Auto durch Vorwäsche, Bürsten und Trocknung.' },
   { id: 'fotostudio', name: 'Fotostudio', area: 'Nordhalle · Station 3', x: -10.5, z: -30.3, y: 1.65, look: 0, lat: -6,
     text: 'Weiße Studiobox mit Drehteller direkt nach der Aufbereitung – die Fotos gehen sofort an Website und Börsen.' },
@@ -30,6 +30,6 @@ window.STATIONS = [
     text: 'Das Einkaufsteam im 1. OG des Bürotrakts – Glasfront über der Verkaufshalle, Live-Board mit Tagesziel und Deal-Glocke.' },
   { id: 'fuehrung', name: 'Führungsetage', area: '2. Obergeschoss · Bürotrakt', x: -31, z: 23.5, y: 8.45, look: 180, lat: -6,
     text: 'Repräsentative Büros mit dunklem Teppich, schweren Vorhängen und Nussbaum, Fenster nach Süden über das Gründach.' },
-  { id: 'chef', name: 'Chefetage', area: '3. Obergeschoss · Bürotrakt', x: -24, z: 23.2, y: 11.85, look: 150, lat: -4,
+  { id: 'chef', name: 'Chefetage', area: '3. Obergeschoss · Bürotrakt', x: -24, z: 23.2, y: 11.85, look: 195, lat: -7,
     text: 'Ganz oben: das Büro der Geschäftsführung mit Blick nach Süden und über die Verkaufshalle, daneben der Konferenzraum.' },
 ];

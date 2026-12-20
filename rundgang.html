@@ -49,7 +49,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 #hint small{display:block;color:#bbb;font-weight:500;margin-top:3px}
 #load{position:fixed;right:12px;bottom:calc(122px + env(safe-area-inset-bottom));z-index:6;font-size:12px;padding:5px 9px;border-radius:5px;opacity:0;transition:opacity .3s}
 #load.on{opacity:1}
-@media(max-width:640px){#brand b{display:none}.tb{padding:8px 10px;font-size:13px}.nav{display:none}#info h1{font-size:23px}#info p{font-size:13.5px}#info{bottom:calc(122px + env(safe-area-inset-bottom))}.st{width:112px}.st img{height:56px}}
+@media(max-width:640px){#info p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#info.open p{-webkit-line-clamp:unset}#brand b{display:none}.tb{padding:8px 10px;font-size:13px}.nav{display:none}#info h1{font-size:23px}#info p{font-size:13.5px}#info{bottom:calc(122px + env(safe-area-inset-bottom))}.st{width:112px}.st img{height:56px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -102,6 +102,7 @@ $('strip').addEventListener('click', e => { const b = e.target.closest('.st'); i
 $('prev').onclick = () => go((cur - 1 + S.length) % S.length);
 $('next').onclick = () => go((cur + 1) % S.length);
 $('tog').onclick = () => { const m = $('info').classList.toggle('min'); $('tog').textContent = m ? '+' : '–'; };
+$('iP').onclick = () => $('info').classList.toggle('open');
 /* Hotspots zu Nachbarstationen */
 const hsEls = [];
 function buildHotspots() {
